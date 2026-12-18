@@ -1,0 +1,88 @@
+# ═══════════════════════════════════════════════════════════
+# Almotkaml ERP — خط أنابيب البناء والنشر
+# يبني النظام على نوافذ سحابية وينتج حزمة IIS جاهزة
+# ═══════════════════════════════════════════════════════════
+name: Build & Release
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restore NuGet packages
+        run: nuget restore AlmotkamlERP.sln -NonInteractive
+
+      - name: Build solution (Release)
+        run: msbuild AlmotkamlERP.sln /p:Configuration=Release /m /v:m /nologo "/clp:ErrorsOnly;Summary"
+
+      # ── تجميع موقعَي النشر (Accounting + HR) ──
+      - name: Assemble publish sites
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $sites = [ordered]@{
+            "Accounting" = "src/Modules/Accounting/Almotkaml.Accounting.Mvc"
+            "HR"         = "src/Modules/HR/Almotkaml.HR.Mvc"
+          }
+          foreach ($k in $sites.Keys) {
+            $proj = $sites[$k]
+            $out  = "publish/$k"
+            Write-Host "::group::Site $k"
+            New-Item -ItemType Directory -Force -Path $out | Out-Null
+            # محتوى الموقع من المشروع (بلا obj و بلا bin القديم)
+            robocopy $proj $out /E /XD obj bin /XF *.user /NFL /NDL /NJH /NJS /NC /NS /NP
+            if ($LASTEXITCODE -ge 8) { throw "robocopy content failed for $k : $LASTEXITCODE" }
+            # استبدال bin بمخرجات البناء Release
+            if (Test-Path "$out/bin") { Remove-Item -Recurse -Force "$out/bin" }
+            robocopy "$proj/bin/Release" "$out/bin" /E /NFL /NDL /NJH /NJS /NC /NS /NP
+            if ($LASTEXITCODE -ge 8) { throw "robocopy bin failed for $k : $LASTEXITCODE" }
+            # حذف ملفات المستخدم و obj المتبقية
+            Get-ChildItem -Recurse -Path $out -Include *.user,*.suo | Remove-Item -Force -ErrorAction SilentlyContinue
+            Write-Host "::endgroup::"
+          }
+          Get-ChildItem publish | ForEach-Object { Write-Host "Site: $($_.Name)" }
+
+      - name: Package as ZIP
+        shell: pwsh
+        run: |
+          Compress-Archive -Path publish\* -DestinationPath NewErp-publish.zip -Force
+          Get-Item NewErp-publish.zip | Format-List Name, Length
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NewErp-publish
+          path: NewErp-publish.zip
+          retention-days: 30
+
+      # ── نشر الإصدار: نسخة متحركة latest-build ──
+      - name: Publish rolling release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-build
+          name: "حزمة النشر — آخر بناء ناجح"
+          prerelease: true
+          body: |
+            حزمة IIS جاهزة — افكّ الملف وضِع كل مجلد في موقع IIS.
+            المحتوى:
+            - `Accounting/` — موقع المحاسبة
+            - `HR/` — موقع الموارد البشرية
+          files: NewErp-publish.zip
