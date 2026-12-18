@@ -149,7 +149,7 @@
     <Compile Include="UserGroupModels.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Core\Almotkaml\Almotkaml\Almotkaml.csproj">
+    <ProjectReference Include="..\..\..\Core\Almotkaml\Almotkaml.csproj">
       <Project>{7a1e5f14-ed60-45e6-819c-83c9d3470349}</Project>
       <Name>Almotkaml</Name>
     </ProjectReference>
