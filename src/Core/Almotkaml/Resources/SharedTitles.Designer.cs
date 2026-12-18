@@ -276,5 +276,131 @@ namespace Almotkaml.Resources {
                 return ResourceManager.GetString("Year", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to الإسم بالكامل.
+        /// </summary>
+        public static string ArabicFullName {
+            get {
+                return ResourceManager.GetString("ArabicFullName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to رقم بداية الصف.
+        /// </summary>
+        public static string BeginRow {
+            get {
+                return ResourceManager.GetString("BeginRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [base64 mime encoded serialized .NET Framework object].
+        /// </summary>
+        public static string Bitmap1 {
+            get {
+                return ResourceManager.GetString("Bitmap1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string Color1 {
+            get {
+                return ResourceManager.GetString("Color1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to القسم.
+        /// </summary>
+        public static string Department {
+            get {
+                return ResourceManager.GetString("Department", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to رقم نهاية الصف.
+        /// </summary>
+        public static string EndRow {
+            get {
+                return ResourceManager.GetString("EndRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to الشئون المالية.
+        /// </summary>
+        public static string FinancialAffairs {
+            get {
+                return ResourceManager.GetString("FinancialAffairs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to المراقب المالي.
+        /// </summary>
+        public static string FinancialAuditor {
+            get {
+                return ResourceManager.GetString("FinancialAuditor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [base64 mime encoded string representing a byte array form of the .NET Framework object].
+        /// </summary>
+        public static string Icon1 {
+            get {
+                return ResourceManager.GetString("Icon1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to الرقم الوظيفي.
+        /// </summary>
+        public static string JobNumber {
+            get {
+                return ResourceManager.GetString("JobNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to this is my long string.
+        /// </summary>
+        public static string Name1 {
+            get {
+                return ResourceManager.GetString("Name1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to وحدة المرتبات.
+        /// </summary>
+        public static string PayrollUnit {
+            get {
+                return ResourceManager.GetString("PayrollUnit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to المراجع.
+        /// </summary>
+        public static string References {
+            get {
+                return ResourceManager.GetString("References", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to الرقم المالي.
+        /// </summary>
+        public static string financialnumberMinistry {
+            get {
+                return ResourceManager.GetString("financialnumberMinistry", resourceCulture);
+            }
+        }
     }
 }

@@ -4,5 +4,6 @@ namespace Almotkaml.Business
     {
         TModel Get();
         bool Save(TModel model);
+       
     }
 }

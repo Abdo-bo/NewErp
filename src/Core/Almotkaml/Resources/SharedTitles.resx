@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -123,8 +123,11 @@
   <data name="AllOptions" xml:space="preserve">
     <value>كافة الخيارات</value>
   </data>
-  <data name="BoundDate" xml:space="preserve">
-    <value>تاريخ اصدار الصك</value>
+  <data name="ArabicFullName" xml:space="preserve">
+    <value>الإسم بالكامل</value>
+  </data>
+  <data name="BeginRow" xml:space="preserve">
+    <value>رقم بداية الصف</value>
   </data>
   <data name="ChangePassword" xml:space="preserve">
     <value>تغيير كلمة المرور</value>
@@ -135,14 +138,32 @@
   <data name="Date" xml:space="preserve">
     <value>التاريخ</value>
   </data>
+  <data name="Department" xml:space="preserve">
+    <value>القسم</value>
+  </data>
   <data name="Email" xml:space="preserve">
-    <value>البريد الالكتروني</value>
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="EndRow" xml:space="preserve">
+    <value>رقم نهاية الصف</value>
   </data>
   <data name="EnglishName" xml:space="preserve">
-    <value>English Name</value>
+    <value>الاسم بالإنجليزي</value>
+  </data>
+  <data name="FinancialAffairs" xml:space="preserve">
+    <value>الشئون المالية</value>
+  </data>
+  <data name="FinancialAuditor" xml:space="preserve">
+    <value>المراقب المالي</value>
+  </data>
+  <data name="financialnumberMinistry" xml:space="preserve">
+    <value>الرقم المالي</value>
   </data>
   <data name="FromDate" xml:space="preserve">
     <value>من تاريخ</value>
+  </data>
+  <data name="JobNumber" xml:space="preserve">
+    <value>الرقم الوظيفي</value>
   </data>
   <data name="Logo" xml:space="preserve">
     <value>شعار الجهة</value>
@@ -168,8 +189,14 @@
   <data name="Password" xml:space="preserve">
     <value>كلمة المرور</value>
   </data>
+  <data name="PayrollUnit" xml:space="preserve">
+    <value>وحدة المرتبات</value>
+  </data>
   <data name="Phone" xml:space="preserve">
     <value>رقم الهاتف</value>
+  </data>
+  <data name="References" xml:space="preserve">
+    <value>المراجع</value>
   </data>
   <data name="ShortName" xml:space="preserve">
     <value>الاسم القصير</value>
@@ -184,9 +211,13 @@
     <value>اسم المستخدم</value>
   </data>
   <data name="Website" xml:space="preserve">
-    <value>الموقع الالكتروني</value>
+    <value>الموقع الإلكتروني</value>
   </data>
   <data name="Year" xml:space="preserve">
     <value>السنة</value>
+  </data>
+
+  <data name="BoundDate" xml:space="preserve">
+    <value>تاريخ اصدار الصك</value>
   </data>
 </root>

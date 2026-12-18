@@ -18,6 +18,8 @@ namespace Almotkaml.Repository
     public interface IDefaultUnitOfWork<TNotify> : IDefaultUnitOfWork
     {
         void Complete(Expression<Func<TNotify, bool>> expression);
+        void Complete(Expression<Func<TNotify, bool>> expression, string description);
         bool TryComplete(Expression<Func<TNotify, bool>> expression);
+        bool TryComplete(Expression<Func<TNotify, bool>> expression, string description);
     }
 }

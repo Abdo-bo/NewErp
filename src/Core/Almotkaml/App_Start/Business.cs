@@ -43,7 +43,16 @@ namespace Almotkaml
             Application.RequestState = state;
             return false;
         }
-
+        protected bool CheckBoxNumber()
+        {
+            Application.Message = SharedMessages.CheckBoxNumber;
+            return true;
+        }
+        protected bool CheckBoxNumber2()
+        {
+            Application.Message = SharedMessages.CheckBoxNumber2;
+            return true;
+        }
         protected bool NameExisted(Expression<Func<object, object>> expression)
             => NameExisted(expression.ToExpressionTarget());
 
@@ -67,23 +76,22 @@ namespace Almotkaml
             Application.Message = SharedMessages.LoginFailed;
             return false;
         }
-        protected bool CheckBoxNumber()
+        protected bool ErrorNationaltyNumber()
         {
-            Application.Message = SharedMessages.CheckBoxNumber;
-           return true;
+            Application.Message = SharedMessages.NumberN;
+            return true;
         }
-        protected bool CheckBoxNumber2()
+        protected bool Duplicate()
         {
-            Application.Message = SharedMessages.CheckBoxNumber2;
-           return true;
+            Application.Message = SharedMessages.ExisteNumber;
+            return true;
         }
         protected bool SuccessCreate()
         {
             Application.Message = SharedMessages.SuccessCreate;
             return true;
         }
-
-       protected bool SuccessCreatewithnote()
+        protected bool SuccessCreatewithnote()
         {
             Application.Message = SharedMessages.SuccessCreatewithnote;
             return true;
@@ -98,22 +106,26 @@ namespace Almotkaml
             Application.Message = SharedMessages.SuccessDelete;
             return true;
         }
+        protected bool NotCompleteOfDate()
+        {
+            Application.Message = SharedMessages.NotCompleteOfDate;
+            return true;
+        }
+        
+              protected bool MoreThanDateDate()
+        {
+            Application.Message = SharedMessages.MoreThanDateDate;
+            return true;
+        }
 
         protected bool Success(string message)
         {
             Application.Message = message;
             return true;
         }
-
-        protected bool Fail(string message)
+        protected bool YearHauj( ) 
         {
-            Application.RequestState = RequestState.Invalid;
-            Application.Message = message;
-            return false;
-        }
-        protected bool YearHauj()
-        {
-            Application.Message = SharedMessages.yearHauj;
+            Application.Message = SharedMessages.yearHauj ;
             return true;
         }
         protected bool ExistVacation()
@@ -136,20 +148,42 @@ namespace Almotkaml
             Application.Message = SharedMessages.vacationsick;
             return true;
         }
+        protected bool sickLeave()
+        {
+            Application.Message = SharedMessages.sickleave;
+            return true;
+        }
         protected bool ConditionVacationSick()
         {
             Application.Message = SharedMessages.conditionvacationsick;
             return true;
         }
+   
         protected bool ConditionVacationPaternityLeave()
         {
             Application.Message = SharedMessages.conditionvacationpaternityLeave;
+            return true;
+        }
+        protected bool ConditionVacationPaternityLeaveKidsTwo()
+        {
+            Application.Message = SharedMessages.KidstwoMessage;
+            return true;
+        }
+        protected bool ConditionVacationPaternityLeaveKidsOne()
+        {
+            Application.Message = SharedMessages.KidsOne;
             return true;
         }
         protected bool ConditionVacationEmergency()
         {
             Application.Message = SharedMessages.conditionvacationemergency;
             return true;
+        }
+        protected bool Fail(string message)
+        {
+            Application.RequestState = RequestState.Invalid;
+            Application.Message = message;
+            return false;
         }
         protected bool LimitExceeded<TRepository>(TRepository repository, RepositoryLimit limit = RepositoryLimit.Ten)
             where TRepository : ILimitedInDemoRepository

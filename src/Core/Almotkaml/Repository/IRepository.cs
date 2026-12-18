@@ -10,10 +10,19 @@ namespace Almotkaml.Repository
 
         TDomain Find(object id);
 
+      
 
         IEnumerable<TDomain> GetAll();
 
         void Remove(TDomain domain);
         void RemoveRange(IEnumerable<TDomain> domains);
+        #region Accountig DB
+        void AddAccountig(TDomain domain);
+        void AddRangeAccountig(IEnumerable<TDomain> domains);
+        TDomain FindAccountig(object id);
+        IEnumerable<TDomain> GetAllAccountig();
+        void RemoveAccountig(TDomain domain);
+        void RemoveRangeAccountig(IEnumerable<TDomain> domains);
+        #endregion
     }
 }

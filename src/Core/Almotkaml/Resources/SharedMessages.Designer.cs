@@ -339,5 +339,140 @@ namespace Almotkaml.Resources {
                 return ResourceManager.GetString("yearHauj", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [base64 mime encoded serialized .NET Framework object].
+        /// </summary>
+        public static string Bitmap1 {
+            get {
+                return ResourceManager.GetString("Bitmap1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
+        public static string Color1 {
+            get {
+                return ResourceManager.GetString("Color1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to لايمكن ادخال اكثر من 31 يوم في الشهر.
+        /// </summary>
+        public static string DaysInMonth {
+            get {
+                return ResourceManager.GetString("DaysInMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to الرقم الوطني مكرر.
+        /// </summary>
+        public static string ExisteNumber {
+            get {
+                return ResourceManager.GetString("ExisteNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to الرجاء التأكد الرقم المالي الدي ادخلته مستخدم لدى موظف اخر.
+        /// </summary>
+        public static string FinancialNumber {
+            get {
+                return ResourceManager.GetString("FinancialNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [base64 mime encoded string representing a byte array form of the .NET Framework object].
+        /// </summary>
+        public static string Icon1 {
+            get {
+                return ResourceManager.GetString("Icon1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to الرجاء التأكد الرقم الوظيفي الدي ادخلته مستخدم لدى موظف اخر.
+        /// </summary>
+        public static string JobNumberLICExisted {
+            get {
+                return ResourceManager.GetString("JobNumberLICExisted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to يجب ان لاتزيد الاجازة عن 14 اسبوع.
+        /// </summary>
+        public static string KidsOne {
+            get {
+                return ResourceManager.GetString("KidsOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to يجب ان ان لاتزيد الاجازة عن 16 اسبوع.
+        /// </summary>
+        public static string KidstwoMessage {
+            get {
+                return ResourceManager.GetString("KidstwoMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to الرجاء التأكد لايمكن ادخال سنة اكبر من السنه الحالية.
+        /// </summary>
+        public static string MoreThanDateDate {
+            get {
+                return ResourceManager.GetString("MoreThanDateDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to this is my long string.
+        /// </summary>
+        public static string Name1 {
+            get {
+                return ResourceManager.GetString("Name1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to لايمكن اضافة الرصيد إلا عند انتهاء السنه الحالية.
+        /// </summary>
+        public static string NotCompleteOfDate {
+            get {
+                return ResourceManager.GetString("NotCompleteOfDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to الرقم التوظيفي تم إدخاله مسبقا.
+        /// </summary>
+        public static string NumIsExisted {
+            get {
+                return ResourceManager.GetString("NumIsExisted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to يجب ان يكون الرقم الوطني من 12 الخانة.
+        /// </summary>
+        public static string NumberN {
+            get {
+                return ResourceManager.GetString("NumberN", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to إصابة عمل.
+        /// </summary>
+        public static string sickleave {
+            get {
+                return ResourceManager.GetString("sickleave", resourceCulture);
+            }
+        }
     }
 }

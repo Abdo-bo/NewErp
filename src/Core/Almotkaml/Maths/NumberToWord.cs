@@ -60,6 +60,10 @@ namespace Almotkaml.Maths
             InitializeClass(number, new CurrencyInfo(CurrencyInfo.Currencies.Libya), string.Empty, "only.", "فقط", " لا غير.");
         }
 
+        public NumberToWord(int number)
+        {
+            InitializeClass(number, new CurrencyInfo(CurrencyInfo.Currencies.none), string.Empty, string.Empty, string.Empty, string.Empty);
+        }
         /// <summary>
         /// Constructor: short version
         /// </summary>
@@ -67,7 +71,7 @@ namespace Almotkaml.Maths
         /// <param name="currency">Currency to use</param>
         public NumberToWord(Decimal number, CurrencyInfo currency)
         {
-            InitializeClass(number, currency, String.Empty, "only.", "فقط", " لا غير.");
+            InitializeClass(number, currency, String.Empty, "only.", "فقط", " . لا غير");
         }
 
         /// <summary>
@@ -538,7 +542,8 @@ namespace Almotkaml.Maths
             public enum Currencies
             {
                 Syria = 0, Uae, SaudiArabia, Tunisia, Gold,
-                Libya
+                Libya,
+                none
             };
 
             #region Constructors
@@ -634,6 +639,23 @@ namespace Almotkaml.Maths
                         Arabic310CurrencyPartName = "ملجرامات";
                         Arabic1199CurrencyPartName = "ملجراماً";
                         PartPrecision = 2;
+                        IsCurrencyPartNameFeminine = false;
+                        break;
+                    case Currencies.none:
+                        IsCurrencyNameFeminine = false;
+                        EnglishCurrencyName = "";
+                        EnglishPluralCurrencyName = "";
+                        EnglishCurrencyPartName = "";
+                        EnglishPluralCurrencyPartName = "";
+                        Arabic1CurrencyName = "";
+                        Arabic2CurrencyName = "";
+                        Arabic310CurrencyName = "";
+                        Arabic1199CurrencyName = "";
+                        Arabic1CurrencyPartName = "";
+                        Arabic2CurrencyPartName = "";
+                        Arabic310CurrencyPartName = "";
+                        Arabic1199CurrencyPartName = "";
+                        PartPrecision = 3;
                         IsCurrencyPartNameFeminine = false;
                         break;
 
