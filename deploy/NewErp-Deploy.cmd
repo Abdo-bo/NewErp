@@ -203,7 +203,10 @@ if errorlevel 1 (
 
 rem ===== تشغيل سكريبت النشر الكامل =====
 powershell -NoProfile -ExecutionPolicy Bypass -File "%PS1FILE%"
-
-echo.
-echo   انتهى السكريبت.
-pause
+set "RC=%ERRORLEVEL%"
+if not "%RC%"=="0" (
+    echo.
+    echo   [!] Script ended with an error. Read the text above.
+    echo       Log file: NewErp-Deploy-Log.txt  (next to the ZIP)
+    pause
+)

@@ -17,10 +17,24 @@ $ErrorActionPreference = "Stop"
 try { chcp65001 | Out-Null } catch {}
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
-function Step([int]$n, [string]$msg) { Write-Host "" ; Write-Host "[$n] $msg" -ForegroundColor Cyan }
-function Ok([string]$msg)  { Write-Host "     OK  $msg" -ForegroundColor Green }
-function Warn([string]$msg){ Write-Host "     !   $msg" -ForegroundColor Yellow }
-function Fail([string]$msg){ Write-Host "     X   $msg" -ForegroundColor Red }
+$script:LogPath = Join-Path $env:TEMP "NewErp-Deploy-Log.txt"
+function Log([string]$line) {
+    try { "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')  $line" | Add-Content -Path $script:LogPath -Encoding UTF8 } catch {}
+}
+function Step([int]$n, [string]$msg) { Log "[步骤 $n] $msg"; Write-Host "" ; Write-Host "[$n] $msg" -ForegroundColor Cyan }
+function Ok([string]$msg)  { Log "OK   $msg"; Write-Host "     OK  $msg" -ForegroundColor Green }
+function Warn([string]$msg){ Log "WARN $msg"; Write-Host "     !   $msg" -ForegroundColor Yellow }
+function Fail([string]$msg){ Log "FAIL $msg"; Write-Host "     X   $msg" -ForegroundColor Red }
+
+# فخ أي خطأ غير متوقع: يُسجَّل ويُعرض ولا تختفي النافذة أبدًا صامتة
+trap {
+    Write-Host ""
+    Fail "خطأ غير متوقع: $($_.Exception.Message)"
+    Warn "التفاصيل: $_"
+    Warn "حُفظ سجل كامل في: $script:LogPath"
+    Read-Host "اضغط Enter للإغلاق"
+    exit 1
+}
 
 # ----------0) صلاحية المسؤول ----------
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
@@ -46,6 +60,8 @@ if (-not (Test-Path $ZipPath)) {
     Read-Host "اضغط Enter للإغلاق"; exit 1
 }
 Ok "الحزمة موجودة: $ZipPath"
+$script:LogPath = Join-Path (Split-Path -Parent $ZipPath) "NewErp-Deploy-Log.txt"
+Log "===== بدء النشر $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ====="
 
 # ----------2) IIS ----------
 Step 2 "فحص IIS (خادم الويب)"
@@ -166,10 +182,11 @@ if ($ok) {
 }
 Write-Host "======================================================" -ForegroundColor White
 Write-Host ""
+if ($ok) { Log "SUCCESS  الموقع يعمل: $url" } else { Log "WARNING  الاستجابة لم تكتمل: $url" }
 Write-Host "  رابط الموقع : $url" -ForegroundColor Cyan
 Write-Host "  الدخول التجريبي : admin / admin" -ForegroundColor Cyan
-Write-Host "  (يُنشأ قاعدة AlmotkamlERP وبيانات تجريبية تلقائيًا عند أول فتح)" -ForegroundColor DarkGray
+Write-Host "  سجل هذه العملية : $script:LogPath" -ForegroundColor DarkGray
 Write-Host ""
 
-Start-Process $url
+try { Start-Process $url } catch {}
 Read-Host "انتهى — اضغط Enter للإغلاق"
