@@ -12,8 +12,8 @@ namespace Almotkaml.HR.Mvc.Library
         {
             try
             {
-                UserName = (string)HttpContext.Current.Session["Hr_UserName"];
-                Password = (string)HttpContext.Current.Session["Hr_Password"];
+                UserName = (string)HttpContext.Current.Session["UserName"];
+                Password = (string)HttpContext.Current.Session["Password"];
                 //Year = (int)HttpContext.Current.Session["Year"];
             }
             catch
@@ -24,8 +24,8 @@ namespace Almotkaml.HR.Mvc.Library
 
         public static void Set(LoginModel model)
         {
-            HttpContext.Current.Session["Hr_UserName"] = UserName = model.UserName;
-            HttpContext.Current.Session["Hr_Password"] = Password = model.Password;
+            HttpContext.Current.Session["UserName"] = UserName = model.UserName;
+            HttpContext.Current.Session["Password"] = Password = model.Password;
             //HttpContext.Current.Session["Year"] = Year = model.Year;
         }
     }

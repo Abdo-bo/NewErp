@@ -21,7 +21,8 @@ namespace Almotkaml.HR.EntityCore
         {
             ModelCreating(modelBuilder);
             modelBuilder.Entity<UserGroup>().ToTable("HrUserGroups");
-            modelBuilder.Entity<User>().ToTable("HrUsers");
+            modelBuilder.Entity<User>().Property(u => u.UserGroupId).HasColumnName("HrUserGroupId");
+            modelBuilder.Entity<User>().Property(u => u.AccountingUserGroupId).HasColumnName("UserGroupId");
             modelBuilder.Entity<Activity>().ToTable("HrActivities");
             modelBuilder.Entity<Notification>().ToTable("HrNotifications");
             modelBuilder.Entity<Setting>().ToTable("HrSettings");

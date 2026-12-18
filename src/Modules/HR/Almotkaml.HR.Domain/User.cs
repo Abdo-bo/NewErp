@@ -1,4 +1,4 @@
-﻿using Almotkaml.HR.Domain.UserFactory;
+using Almotkaml.HR.Domain.UserFactory;
 using System.Collections.Generic;
 
 namespace Almotkaml.HR.Domain
@@ -23,6 +23,7 @@ namespace Almotkaml.HR.Domain
         public int CheckUserPerm { get; internal set; }
         public UserGroup UserGroup { get; internal set; }
         public Notify Notify { get; internal set; }
+        public int AccountingUserGroupId { get; internal set; }
         public int? EmployeeId { get; set; }
         public Employee Employee { get; set; }
         public bool TechnicalSupport { get; internal set; }

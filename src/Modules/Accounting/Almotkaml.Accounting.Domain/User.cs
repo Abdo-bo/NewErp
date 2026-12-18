@@ -21,6 +21,9 @@ namespace Almotkaml.Accounting.Domain
         public string Password { get; internal set; }
         public int UserGroupId { get; internal set; }
         public UserGroup UserGroup { get; internal set; }
+        public int CheckUserPerm { get; internal set; }
+        public bool TechnicalSupport { get; internal set; }
+        public int HrUserGroupId { get; internal set; }
         public Notify Notify { get; internal set; }
 
         public ICollection<Activity> Activities { get; } = new HashSet<Activity>();

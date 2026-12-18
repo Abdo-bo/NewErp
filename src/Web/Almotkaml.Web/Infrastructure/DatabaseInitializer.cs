@@ -1,5 +1,8 @@
+using System;
 using System.Configuration;
 using System.Data.SqlClient;
+using System.Reflection;
+using System.Text.RegularExpressions;
 using Almotkaml.Accounting.EntityCore;
 using Almotkaml.HR.EntityCore;
 using Microsoft.EntityFrameworkCore;
@@ -9,9 +12,11 @@ using Microsoft.EntityFrameworkCore.Storage;
 namespace Almotkaml.Web.Infrastructure
 {
     /// <summary>
-    /// تهيئة قاعدة البيانات الموحدة AlmotkamlERP:
-    /// إنشاء القاعدة إن لم تكن موجودة، ثم إنشاء جداول كل وحدة إن كانت غائبة.
-    /// تعمل مرة واحدة عند بدء التطبيق وبشكل آمن عند كل تشغيل.
+    /// تهيئة قاعدة AlmotkamlERP الموحدة:
+    /// - إنشاء القاعدة إن لم تكن موجودة.
+    /// - جداول المحاسبة + جداول الموارد في نفس القاعدة.
+    /// - جدول Users مشترك بالبنية الكاملة (مكملة) ليعمل المستخدم في المنطقتين.
+    /// - كل الإنشاءات محمية بشرط وجود الجدول (يعيد تشغيله بأمان).
     /// </summary>
     public static class DatabaseInitializer
     {
@@ -25,23 +30,102 @@ namespace Almotkaml.Web.Infrastructure
 
             EnsureDatabaseExists(accConn);
 
-            // جداول وحدة المحاسبة (العلامة: جدول Users)
-            if (!TableExists(accConn, "dbo.Users"))
+            var usersExist = TableExists(accConn, "dbo.Users");
+            var hrDone = TableExists(accConn, "dbo.Employees");
+
+            if (!usersExist)
             {
-                using (var ctx = new AccountingDbContext(accConn, 0))
-                {
-                    var creator = ctx.GetService<IRelationalDatabaseCreator>();
-                    creator.CreateTables();
-                }
+                // أول تشغيل: إنشاء جداول المحاسبة أولًا…
+                CreateTablesGuarded(new AccountingDbContext(accConn, 0), accConn);
+                // …ثم حذف جدول Users الفارغ (وقيوده) لإعادة إنشائه ببنية الموارد الكاملة
+                DropTableWithForeignKeys(accConn, "dbo.Users");
+                // …وأخيرًا جداول الموارد التي تُنشئ الجدول المشترك بالبنية المكملة
+                CreateTablesGuarded(new HrDbContext(hrConn, 0), accConn);
+            }
+            else if (!hrDone)
+            {
+                // حالة ناقصة (مثل استعادة قاعدة جزئية): إكمال جداول الموارد بأمان
+                CreateTablesGuarded(new HrDbContext(hrConn, 0), accConn);
+            }
+        }
+
+        /// <summary>
+        /// تنفيذ سكربت إنشاء الجداول على دفعات مع شرط عدم وجود الجدول (IF OBJECT_ID IS NULL)
+        /// ليعمل عند كل تشغيل دون أخطاء "الجدول موجود مسبقًا".
+        /// </summary>
+        private static void CreateTablesGuarded(DbContext ctx, string connectionString)
+        {
+            var creator = ctx.GetService<IRelationalDatabaseCreator>();
+            string script = null;
+            try
+            {
+                var mi = creator.GetType().GetMethod("GetCreateTablesScript",
+                    BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                if (mi != null)
+                    script = mi.Invoke(creator, null) as string;
+            }
+            catch
+            {
+                script = null;
             }
 
-            // جداول وحدة الموارد البشرية (العلامة: جدول HrUsers بعد التسمية الجديدة)
-            if (!TableExists(accConn, "dbo.HrUsers"))
+            if (string.IsNullOrEmpty(script))
             {
-                using (var ctx = new HrDbContext(hrConn, 0))
+                creator.CreateTables();
+                return;
+            }
+
+            var batches = Regex.Split(script, @"^\s*GO\s*$", RegexOptions.Multiline | RegexOptions.IgnoreCase);
+            foreach (var raw in batches)
+            {
+                var sql = raw.Trim();
+                if (sql.Length == 0)
+                    continue;
+
+                // حماية CREATE TABLE: IF OBJECT_ID(...) IS NULL CREATE TABLE ...
+                sql = Regex.Replace(sql,
+                    @"CREATE TABLE\s+(\[dbo\]\.\[[^\]]+\])",
+                    "IF OBJECT_ID(N'$1', N'U') IS NULL CREATE TABLE $1",
+                    RegexOptions.IgnoreCase);
+
+                var isIndexScript = Regex.IsMatch(sql, @"CREATE\s+(?:UNIQUE\s+)?INDEX", RegexOptions.IgnoreCase);
+
+                try
                 {
-                    var creator = ctx.GetService<IRelationalDatabaseCreator>();
-                    creator.CreateTables();
+                    ExecuteSql(connectionString, sql);
+                }
+                catch (SqlException)
+                {
+                    // فهارس مكررة أو جداول موجودة في حالة استعادة جزئية → تجاهل
+                    if (!isIndexScript)
+                        throw;
+                }
+            }
+        }
+
+        private static void DropTableWithForeignKeys(string connectionString, string tableFullName)
+        {
+            var sql = @"
+DECLARE @sql nvarchar(max) = N'';
+SELECT @sql += N'ALTER TABLE ' + QUOTENAME(OBJECT_SCHEMA_NAME(parent_object_id)) + N'.' + QUOTENAME(OBJECT_NAME(parent_object_id))
+             + N' DROP CONSTRAINT ' + QUOTENAME(name) + N';'
+FROM sys.foreign_keys
+WHERE referenced_object_id = OBJECT_ID(N'" + tableFullName + @"');
+IF @sql <> N'' EXEC sp_executesql @sql;
+IF OBJECT_ID(N'" + tableFullName + @"', N'U') IS NOT NULL DROP TABLE " + tableFullName + @";";
+            ExecuteSql(connectionString, sql);
+        }
+
+        private static void ExecuteSql(string connectionString, string sql)
+        {
+            using (var conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                using (var cmd = conn.CreateCommand())
+                {
+                    cmd.CommandText = sql;
+                    cmd.CommandTimeout = 300;
+                    cmd.ExecuteNonQuery();
                 }
             }
         }
