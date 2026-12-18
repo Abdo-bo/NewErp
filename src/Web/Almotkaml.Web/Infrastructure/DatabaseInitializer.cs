@@ -8,6 +8,7 @@ using Almotkaml.HR.EntityCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage;
+using Almotkaml.Extensions;
 
 namespace Almotkaml.Web.Infrastructure
 {
@@ -46,6 +47,89 @@ namespace Almotkaml.Web.Infrastructure
             {
                 // حالة ناقصة (مثل استعادة قاعدة جزئية): إكمال جداول الموارد بأمان
                 CreateTablesGuarded(new HrDbContext(hrConn, 0), accConn);
+            }
+
+            SeedIfEmpty(accConn);
+        }
+
+        /// <summary>
+        /// عند القاعدة الفارغة: سنة مالية + مستخدم تجريبي admin بكل الصلاحيات في المنطقتين
+        /// ليكون النظام قابلًا للاختبار فور النشر.
+        /// </summary>
+        private static void SeedIfEmpty(string connectionString)
+        {
+            // سنة مالية (مطلوبة لتسجيل الدخول في المحاسبة)
+            if (ScalarInt(connectionString, "SELECT COUNT(*) FROM FiscalYears") == 0)
+            {
+                var year = DateTime.Now.Year;
+                ExecuteSql(connectionString,
+                    "INSERT INTO FiscalYears (Year, IsClosed, _CreatedBy, _DateCreated, _DateModified, _ModifiedBy) " +
+                    "VALUES (" + year + ", 0, 0, GETDATE(), GETDATE(), 0)");
+            }
+
+            if (ScalarInt(connectionString, "SELECT COUNT(*) FROM Users") > 0)
+                return; // توجد بيانات فعلية → لا نزرع شيء
+
+            // صلاحيات كاملة (JSON لكل خاصية bool = true)
+            var accPermJson = FullPermissionsJson(typeof(Almotkaml.Accounting.Permission));
+            var hrPermJson  = FullPermissionsJson(typeof(Almotkaml.HR.Permission));
+            var notifyJson  = new Almotkaml.Accounting.Permission().ToSerializedObject(); // Notify كحقن احتياطي
+
+            // مجموعة صلاحيات المحاسبة
+            var accGroupId = ExecuteScalar(connectionString,
+                "INSERT INTO UserGroups (Name, _Permissions, _CreatedBy, _DateCreated, _DateModified, _ModifiedBy) " +
+                "VALUES (N'المدير الكامل', @p, 0, GETDATE(), GETDATE(), 0); SELECT SCOPE_IDENTITY();", accPermJson);
+
+            // مجموعة صلاحيات الموارد
+            var hrGroupId = ExecuteScalar(connectionString,
+                "INSERT INTO HrUserGroups (Name, _Permissions, _CreatedBy, _DateCreated, _DateModified, _ModifiedBy) " +
+                "VALUES (N'المدير الكامل', @p, 0, GETDATE(), GETDATE(), 0); SELECT SCOPE_IDENTITY();", hrPermJson);
+
+            // المستخدم التجريبي في الجدول المشترك
+            ExecuteSql(connectionString,
+                "INSERT INTO Users (Title, UserName, Password, UserGroupId, HrUserGroupId, CheckUserPerm, TechnicalSupport, " +
+                "_CreatedBy, _DateCreated, _DateModified, _ModifiedBy, _Notify) " +
+                "VALUES (N'مدير النظام', 'admin', 'admin', " + accGroupId + ", " + hrGroupId + ", 0, 0, 0, GETDATE(), GETDATE(), 0, @n)",
+                notifyJson);
+        }
+
+        private static string FullPermissionsJson(Type permissionType)
+        {
+            var instance = Activator.CreateInstance(permissionType);
+            foreach (var prop in permissionType.GetProperties())
+            {
+                if (prop.PropertyType == typeof(bool) && prop.CanWrite)
+                    prop.SetValue(instance, true);
+            }
+            return instance.ToSerializedObject();
+        }
+
+        private static int ScalarInt(string connectionString, string sql)
+        {
+            using (var conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                using (var cmd = conn.CreateCommand())
+                {
+                    cmd.CommandText = sql;
+                    return Convert.ToInt32(cmd.ExecuteScalar());
+                }
+            }
+        }
+
+        private static object ExecuteScalar(string connectionString, string sql, string paramValue = null)
+        {
+            using (var conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                using (var cmd = conn.CreateCommand())
+                {
+                    cmd.CommandText = sql;
+                    if (paramValue != null)
+                        cmd.Parameters.AddWithValue("@p", paramValue);
+                    var result = cmd.ExecuteScalar();
+                    return Convert.ToDecimal(result);
+                }
             }
         }
 
@@ -116,7 +200,7 @@ IF OBJECT_ID(N'" + tableFullName + @"', N'U') IS NOT NULL DROP TABLE " + tableFu
             ExecuteSql(connectionString, sql);
         }
 
-        private static void ExecuteSql(string connectionString, string sql)
+        private static void ExecuteSql(string connectionString, string sql, string paramValue = null)
         {
             using (var conn = new SqlConnection(connectionString))
             {
@@ -125,6 +209,8 @@ IF OBJECT_ID(N'" + tableFullName + @"', N'U') IS NOT NULL DROP TABLE " + tableFu
                 {
                     cmd.CommandText = sql;
                     cmd.CommandTimeout = 300;
+                    if (paramValue != null)
+                        cmd.Parameters.AddWithValue("@n", paramValue);
                     cmd.ExecuteNonQuery();
                 }
             }
