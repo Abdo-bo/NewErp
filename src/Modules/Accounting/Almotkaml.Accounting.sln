@@ -1,0 +1,107 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.25420.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{72741312-94F7-4A90-A90F-AD3D5B1032B3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataAccess", "DataAccess", "{B0B47E81-E8E2-46A2-BE63-8426484950AD}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Models", "Models", "{AA6BD6F9-A4A6-4A19-B98E-29E0EF6CAED8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{5D01E5C3-CFEA-497B-A8A2-14BA0DA60D79}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Business", "Business", "{309437D5-A384-44B2-B2A3-1BBC55E68C33}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{62EF564E-602F-487C-89A1-A79776A59899}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.Erp", "..\Erp\Almotkaml.Erp\Almotkaml.Erp\Almotkaml.Erp.csproj", "{E47785B3-FA10-48B8-925C-619FFBCC4291}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml", "..\Shared\Almotkaml\Almotkaml\Almotkaml.csproj", "{7A1E5F14-ED60-45E6-819C-83C9D3470349}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.Accounting.Business", "Almotkaml.Accounting.Business\Almotkaml.Accounting.Business.csproj", "{1A10D57C-B322-428C-BF3A-F9158E8FFE5C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.Accounting.Abstraction", "Almotkaml.Accounting.Abstraction\Almotkaml.Accounting.Abstraction.csproj", "{E4E6CC19-AEA5-45F9-BC4A-79891F747B3A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.Accounting", "Almotkaml.Accounting\Almotkaml.Accounting.csproj", "{94255DDB-A7C6-446A-A350-81804C7A3074}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.Accounting.Repository", "Almotkaml.Accounting.Repository\Almotkaml.Accounting.Repository.csproj", "{62BB1B35-F485-451D-91AC-4CB013F64B0B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.Accounting.Domain", "Almotkaml.Accounting.Domain\Almotkaml.Accounting.Domain.csproj", "{FA7C1C43-20EE-4643-80F8-FF6F2C2BE54C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.Accounting.EntityCore", "Almotkaml.Accounting.EntityCore\Almotkaml.Accounting.EntityCore.csproj", "{1DD0D03F-D7AA-4C9D-84B9-2CD54803A213}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.Accounting.Models", "Almotkaml.Accounting.Models\Almotkaml.Accounting.Models.csproj", "{7DF9BA4E-B866-45CE-9536-22AC1064C40A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.Accounting.Mvc", "Almotkaml.Accounting.Mvc\Almotkaml.Accounting.Mvc.csproj", "{1D70CD0E-5656-4EBB-9F76-C186D19723AF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.Accounting.Reports", "Almotkaml.Accounting.Reports\Almotkaml.Accounting.Reports.csproj", "{A8FB252C-B0B0-4768-B214-35570EBB9BAB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E47785B3-FA10-48B8-925C-619FFBCC4291}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E47785B3-FA10-48B8-925C-619FFBCC4291}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E47785B3-FA10-48B8-925C-619FFBCC4291}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E47785B3-FA10-48B8-925C-619FFBCC4291}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7A1E5F14-ED60-45E6-819C-83C9D3470349}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7A1E5F14-ED60-45E6-819C-83C9D3470349}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7A1E5F14-ED60-45E6-819C-83C9D3470349}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7A1E5F14-ED60-45E6-819C-83C9D3470349}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1A10D57C-B322-428C-BF3A-F9158E8FFE5C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1A10D57C-B322-428C-BF3A-F9158E8FFE5C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1A10D57C-B322-428C-BF3A-F9158E8FFE5C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1A10D57C-B322-428C-BF3A-F9158E8FFE5C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E4E6CC19-AEA5-45F9-BC4A-79891F747B3A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E4E6CC19-AEA5-45F9-BC4A-79891F747B3A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E4E6CC19-AEA5-45F9-BC4A-79891F747B3A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E4E6CC19-AEA5-45F9-BC4A-79891F747B3A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{94255DDB-A7C6-446A-A350-81804C7A3074}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{94255DDB-A7C6-446A-A350-81804C7A3074}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{94255DDB-A7C6-446A-A350-81804C7A3074}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{94255DDB-A7C6-446A-A350-81804C7A3074}.Release|Any CPU.Build.0 = Release|Any CPU
+		{62BB1B35-F485-451D-91AC-4CB013F64B0B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{62BB1B35-F485-451D-91AC-4CB013F64B0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{62BB1B35-F485-451D-91AC-4CB013F64B0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{62BB1B35-F485-451D-91AC-4CB013F64B0B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FA7C1C43-20EE-4643-80F8-FF6F2C2BE54C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FA7C1C43-20EE-4643-80F8-FF6F2C2BE54C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FA7C1C43-20EE-4643-80F8-FF6F2C2BE54C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FA7C1C43-20EE-4643-80F8-FF6F2C2BE54C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1DD0D03F-D7AA-4C9D-84B9-2CD54803A213}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1DD0D03F-D7AA-4C9D-84B9-2CD54803A213}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1DD0D03F-D7AA-4C9D-84B9-2CD54803A213}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1DD0D03F-D7AA-4C9D-84B9-2CD54803A213}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7DF9BA4E-B866-45CE-9536-22AC1064C40A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7DF9BA4E-B866-45CE-9536-22AC1064C40A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7DF9BA4E-B866-45CE-9536-22AC1064C40A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7DF9BA4E-B866-45CE-9536-22AC1064C40A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1D70CD0E-5656-4EBB-9F76-C186D19723AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1D70CD0E-5656-4EBB-9F76-C186D19723AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1D70CD0E-5656-4EBB-9F76-C186D19723AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1D70CD0E-5656-4EBB-9F76-C186D19723AF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8FB252C-B0B0-4768-B214-35570EBB9BAB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8FB252C-B0B0-4768-B214-35570EBB9BAB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8FB252C-B0B0-4768-B214-35570EBB9BAB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8FB252C-B0B0-4768-B214-35570EBB9BAB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{E47785B3-FA10-48B8-925C-619FFBCC4291} = {72741312-94F7-4A90-A90F-AD3D5B1032B3}
+		{7A1E5F14-ED60-45E6-819C-83C9D3470349} = {72741312-94F7-4A90-A90F-AD3D5B1032B3}
+		{1A10D57C-B322-428C-BF3A-F9158E8FFE5C} = {309437D5-A384-44B2-B2A3-1BBC55E68C33}
+		{E4E6CC19-AEA5-45F9-BC4A-79891F747B3A} = {309437D5-A384-44B2-B2A3-1BBC55E68C33}
+		{94255DDB-A7C6-446A-A350-81804C7A3074} = {72741312-94F7-4A90-A90F-AD3D5B1032B3}
+		{62BB1B35-F485-451D-91AC-4CB013F64B0B} = {B0B47E81-E8E2-46A2-BE63-8426484950AD}
+		{FA7C1C43-20EE-4643-80F8-FF6F2C2BE54C} = {5D01E5C3-CFEA-497B-A8A2-14BA0DA60D79}
+		{1DD0D03F-D7AA-4C9D-84B9-2CD54803A213} = {B0B47E81-E8E2-46A2-BE63-8426484950AD}
+		{7DF9BA4E-B866-45CE-9536-22AC1064C40A} = {AA6BD6F9-A4A6-4A19-B98E-29E0EF6CAED8}
+		{1D70CD0E-5656-4EBB-9F76-C186D19723AF} = {62EF564E-602F-487C-89A1-A79776A59899}
+		{A8FB252C-B0B0-4768-B214-35570EBB9BAB} = {62EF564E-602F-487C-89A1-A79776A59899}
+	EndGlobalSection
+EndGlobal

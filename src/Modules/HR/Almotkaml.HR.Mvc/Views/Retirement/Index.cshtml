@@ -1,0 +1,87 @@
+﻿@model RetirementModel
+
+@{
+    ViewBag.Title = "تنبيه بالمتقاعدين";
+}
+<link href="~/Contents/LightBox/css/lightbox.css" rel="stylesheet" />
+<link href="~/Contents/LightBox/css/lightbox.min.css" rel="stylesheet" />
+<script src="~/Contents/LightBox/js/lightbox.js"></script>
+
+<script type="text/javascript">
+    function ShowOrHideAvatar(show) {
+        if (show) {
+            document.getElementById('avatarPanel').style.display = "";
+            document.getElementById('buttonHide').style.display = "";
+            document.getElementById('buttonShow').style.display = "none";
+        } else {
+            document.getElementById('avatarPanel').style.display = "none";
+            document.getElementById('buttonHide').style.display = "none";
+            document.getElementById('buttonShow').style.display = "";
+        }
+    }
+    function ManageSuccess() {
+        window.DoNothing();
+        var buttonShow = document.getElementById('buttonShow').style.display;
+        if (buttonShow === "none") {
+            document.getElementById('avatarPanel').style.display = "";
+        } else {
+            document.getElementById('avatarPanel').style.display = "none";
+        }
+    }
+</script>
+<fieldset class="no-border">
+    <div class="row">
+        <div class="col-lg-12 animatedParent animateOnce z-index-48">
+            <div class="panel panel-default animated fadeInUp">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        @ViewBag.Title
+                    </div>
+                    <div class="panel-body">
+                        <ul class="nav nav-tabs">
+                            <li class="active">
+                                <a href="#Retirement" data-toggle="tab">تنبيه بالمتقاعدين</a>
+                            </li>
+                            <li class="">
+                                <a href="#Contract" data-toggle="tab">تنبيه بانتهاء العقد</a>
+                            </li>
+                        </ul>
+                        <!-- Tab panes -->
+                        <div class="tab-content">
+                            <div class="tab-pane fade in active" id="Retirement">
+                                @using (Ajax.BeginForm(new AjaxOptions()
+                                {
+                                    UpdateTargetId = "ajax-form-Retirement",
+                                    OnSuccess = "RedirectToIndex()",
+                                    OnBegin = "OnBegin()",
+                                    LoadingElementId = "divLoading"
+                                }))
+                                {
+                                    <div id="ajax-form-Retirement">
+                                        @Html.Partial("_Form", Model, ViewData)
+                                    </div>
+                                }
+                            </div>
+                            <div class="tab-pane fade in" id="Contract">
+                                @using (Ajax.BeginForm(new AjaxOptions()
+                                {
+                                    UpdateTargetId = "ajax-form-Contract",
+                                    OnSuccess = "RedirectToIndex()",
+                                    OnBegin = "OnBegin()",
+                                    LoadingElementId = "divLoading"
+                                }))
+                                {
+                                    <div id="ajax-form-Contract">
+                                        @Html.Partial("_FormContract", Model, ViewData)
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.panel -->
+            </div>
+        </div>
+    </div>
+</fieldset>

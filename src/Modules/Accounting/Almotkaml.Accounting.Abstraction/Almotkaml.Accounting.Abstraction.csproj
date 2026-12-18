@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <MinimumVisualStudioVersion>11.0</MinimumVisualStudioVersion>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{E4E6CC19-AEA5-45F9-BC4A-79891F747B3A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Almotkaml.Accounting.Abstraction</RootNamespace>
+    <AssemblyName>Almotkaml.Accounting.Abstraction</AssemblyName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{786C830F-07A1-408B-BD7F-6EE04809D6DB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <TargetFrameworkProfile>Profile111</TargetFrameworkProfile>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- A reference to the entire .NET Framework is automatically included -->
+    <ProjectReference Include="..\..\Shared\Almotkaml\Almotkaml\Almotkaml.csproj">
+      <Project>{7a1e5f14-ed60-45e6-819c-83c9d3470349}</Project>
+      <Name>Almotkaml</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Almotkaml.Accounting.Models\Almotkaml.Accounting.Models.csproj">
+      <Project>{7df9ba4e-b866-45ce-9536-22ac1064c40a}</Project>
+      <Name>Almotkaml.Accounting.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Almotkaml.Accounting\Almotkaml.Accounting.csproj">
+      <Project>{94255ddb-a7c6-446a-a350-81804c7a3074}</Project>
+      <Name>Almotkaml.Accounting</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="IAccountBusiness.cs" />
+    <Compile Include="IAccounting.cs" />
+    <Compile Include="IAccountingLevelBusiness.cs" />
+    <Compile Include="IAccountingManualBusiness.cs" />
+    <Compile Include="IAccountStatementReport.cs" />
+    <Compile Include="IArchiveBusiness.cs" />
+    <Compile Include="IAssetBusiness.cs" />
+    <Compile Include="IAssetGroupBusiness.cs" />
+    <Compile Include="IAssetReportBusienss.cs" />
+    <Compile Include="IAuthorizationBusiness.cs" />
+    <Compile Include="IAuthorizationTransferBusiness.cs" />
+    <Compile Include="IBackUpRestoreBusiness.cs" />
+    <Compile Include="IBankReconciliationBusiness.cs" />
+    <Compile Include="IBankReconciliationReport.cs" />
+    <Compile Include="IBillBondBusiness.cs" />
+    <Compile Include="IBillCashBusiness.cs" />
+    <Compile Include="IBillReportBusiness.cs" />
+    <Compile Include="ICanceledBondBusiness.cs" />
+    <Compile Include="IBondBusiness.cs" />
+    <Compile Include="ICanceledBondTempBusiness .cs" />
+    <Compile Include="ICashflowstatementReport.cs" />
+    <Compile Include="IClosedSaleInvoiceBusiness.cs" />
+    <Compile Include="IClosedBillBusiness.cs" />
+    <Compile Include="IClosedCustodyBusiness.cs" />
+    <Compile Include="IClosedReceiptBusiness.cs" />
+    <Compile Include="IClosingEntryBusiness.cs" />
+    <Compile Include="ICompanyInfoBusiness.cs" />
+    <Compile Include="ICostCenterBusiness.cs" />
+    <Compile Include="ICustodyBusiness.cs" />
+    <Compile Include="IDeportedEntryBusiness.cs" />
+    <Compile Include="ISaleInvoiceBusiness.cs" />
+    <Compile Include="IIncomeStatementReport.cs" />
+    <Compile Include="IBalanceSheetReport.cs" />
+    <Compile Include="IFinalAccountStatementReport.cs" />
+    <Compile Include="IEarnsAndLossesReport.cs" />
+    <Compile Include="IEntryReport.cs" />
+    <Compile Include="IEstimatedBudgetBusiness.cs" />
+    <Compile Include="IExpensesWithoutNoticeBusiness.cs" />
+    <Compile Include="IExternalEntryBusiness.cs" />
+    <Compile Include="IFiscalYearBusiness.cs" />
+    <Compile Include="IGovernmentBillBusiness.cs" />
+    <Compile Include="IGovernmentCustodyBusiness.cs" />
+    <Compile Include="IHomeBusiness.cs" />
+    <Compile Include="IManualEntryBusiness.cs" />
+    <Compile Include="INewEntryBusiness.cs" />
+    <Compile Include="IPastSuspendedBondBusiness.cs" />
+    <Compile Include="IReceiptReportBusiness.cs" />
+    <Compile Include="IReciptBondBusiness.cs" />
+    <Compile Include="IReciptCashBusiness.cs" />
+    <Compile Include="IRevenuesBusiness.cs" />
+    <Compile Include="ISettingsBusiness.cs" />
+    <Compile Include="ITrialBalanceReport.cs" />
+    <Compile Include="IUserActivityBusiness.cs" />
+    <Compile Include="IUserBusiness.cs" />
+    <Compile Include="IUserGroupBusiness.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\Portable\$(TargetFrameworkVersion)\Microsoft.Portable.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

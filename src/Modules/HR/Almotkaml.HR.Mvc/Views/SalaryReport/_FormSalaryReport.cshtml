@@ -1,0 +1,319 @@
+﻿@using Almotkaml.Extensions
+@model SalaryReportModel
+
+@{
+    ViewBag.Title = "بحث";
+}
+<div>
+    @Html.AjaxNote()
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading">التقرير الحر للبيانات المالية</div>
+    @Html.AntiForgeryToken()
+    @Html.SavedModel(Model)
+    <div class="panel-body">
+        <div class="col-lg-12">
+            <fieldset class="almotkaml-fieldset-three">
+                <legend>بحث حسب</legend>
+                <br />
+
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.MonthDateCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.Label("التاريخ ( شهر / سنة )")
+                        <br />
+                        @Html.TextBoxFor(model => model.Month, new { @class = "field_min form-control", style = "display:inline; width=120px" }) /
+                        @Html.TextBoxFor(model => model.Year, new { @class = "field_min form-control", style = "display:inline" })
+                        @Html.ValidationMessage("")
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.EmployeeName)
+                        <button type="button" class="field_button form-control" style="text-align: right" data-toggle="modal" data-target="#myModal">@Model.EmployeeName</button>
+                        @Html.ValidationMessageFor(model => model.EmployeeId)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.BankCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.BankName)
+                        @Html.DropDownListFor(model => model.BankId, new SelectList(Model.BankList, nameof(BankListItem.BankId), nameof(BankListItem.Name)), "--اختر--", new { @class = "field_menu form-control js-select2", onchange = "$(this.form).submit()" })
+                        @Html.ValidationMessageFor(model => model.BankId)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.BankBranchCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.BankBranchName)
+                        @Html.DropDownListFor(model => model.BankBranchId, new SelectList(Model.BankBranchList, nameof(BankBranchListItem.BankBranchId), nameof(BankBranchListItem.Name)), "--اختر--", new { @class = "field_menu form-control js-select2" })
+                        @Html.ValidationMessageFor(model => model.BankBranchId)
+                    </div>
+                </div>
+
+            </fieldset>
+        </div>
+        <div class="col-lg-12">
+            <fieldset class="almotkaml-fieldset-three">
+                <legend>البيانات التي يتضمنها التقرير</legend>
+                <br />
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.JobNumberCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.JobNumber)
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.BondNumberCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.BondNumber)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.FinancialNumberCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.FinancialNumber)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.BoundNumberCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.BoundNumber)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.FileNumberCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.FileNumber)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.BasicSalaryCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.BasicSalary)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.TotalSalaryCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.Label("الاجمالي الاول")
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.NetSalaryCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.Label("صافي الدخل")
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.FinalSalaryCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.Label("صافي المستحق")
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.SubjectSalaryCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.SubjectSalary)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.TotalDiscountCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.TotalDiscount)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.ExtraValueCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.ExtraValue)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.ExtraGeneralValueCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.ExtraGeneralValue)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.AbsenceCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.Absence)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.SickVacationCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.SickVacation)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.SickLeaveCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.SickLeave)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.SubsistenceCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.Subsistence)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.SanctionCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.Sanction)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.ExtraWorkCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.ExtraWork)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.ExtraWorkVacationCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.ExtraWorkVacation)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.SolidarityFundCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.SolidarityFund)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.EmployeeShareCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.EmployeeShare)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.CompanyShareCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.CompanyShare)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.SafeShareCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.SafeShare)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.JihadTaxCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.JihadTax)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.IncomeTaxCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.IncomeTax)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.AccumulatedValueCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.AccumulatedValue)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.RewindValueCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.RewindValue)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.StampTaxCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.Label("ضريبة الدمغة")
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.ExemptionTaxCheck, new { style = "transform: scale(2.0);-webkit-transform: scale(2.0); color:red;" })&nbsp;
+                        @Html.LabelFor(model => model.ExemptionTax)
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <br />
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="form-group">
+                @Html.Label("إضافة عنوان للتقرير المالي")
+                @Html.TextAreaFor(model => model.ReportTitel, new { @class = "field_area form-control" })
+                @Html.ValidationMessageFor(model => model.ReportTitel)
+            </div>
+        </div>
+        <br />
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <br />
+                <div class="form-group">
+                    <input id="reportType" type="hidden" name="reportType" value="" />
+
+ 
+                    <input name="solidarityFund" type="button" value="طباعة التقرير" class="btn btn-info" onclick="SendValue(this, 'reportType', 'Report')" />
+                    <input name="solidarityFund" type="button" value="تصدير  الى الأكسل" class="btn btn-success" onclick="SendValue(this, 'reportType', 'ExportELReport' )" />
+
+                </div>
+            </div>
+
+        
+
+    </div>
+    </div>
+<!-- /.panel -->
+<!-- Region EmployeeGrid -->
+<div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">الموظفين</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="panel panel-default">
+                        <div class="panel-body">
+                            <div class="table-responsive">
+                                <table style="overflow-x: hidden; max-height: 600px" data-order='[]' class="table table-striped table-bordered table-hover" id="dataTables-example2">
+                                    <thead>
+                                        <tr>
+                                            <th width="20%"></th>
+                                            <th width="20%">الرقم الوظيفي</th>
+                                            <th width="20%">الاسم</th>
+                                            <th width="20%">الإدارة</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.EmployeeGrid)
+                                        {
+                                            <tr class="odd gradeX">
+                                                <td>@Html.RadioButtonFor(model => model.EmployeeId, item.EmployeeId, new { onclick = "hideModal('myModal');$('.modal-backdrop').remove();$(this.form).submit();", data_dismiss = "modal" })</td>
+                                                <td>@Html.DisplayFor(modelItem => item.JobNumber)</td>
+                                                <td>@Html.DisplayFor(modelItem => item.ArabicFullName)</td>
+                                                <td>@Html.DisplayFor(modelItem => item.DepartmentName)</td>
+
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>                    <!-- /.panel-body -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">إغلاق</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Region EmployeeGrid -->
+@Html.HiddenFor(model => model.EmployeeId)

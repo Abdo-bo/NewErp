@@ -1,0 +1,20 @@
+﻿@model SalaryCertificateReportModel
+
+@{
+    ViewBag.Title = "شهادة المرتب";
+}
+
+
+
+@using (Ajax.BeginForm("IndexCertificate", null, new AjaxOptions()
+{
+    UpdateTargetId = "ajax-form",
+    OnSuccess = "RedirectToIndex()",
+    OnBegin = "OnBegin()",
+    LoadingElementId = "divLoading"
+}, new { target = "_blank" }))
+{
+    <div id="ajax-form">
+        @Html.Partial("_FormSalaryCertificate", Model, ViewData)
+    </div>
+}

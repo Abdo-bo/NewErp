@@ -1,0 +1,69 @@
+﻿@using Almotkaml.Extensions
+@model AdvancePaymentModel
+
+@{
+    ViewBag.Title = "السلف";
+}
+<br />
+<p>
+    @Html.Create(Model.CanCreate)
+</p>
+@Html.Note()
+<div class="row">
+    <div class="col-lg-12">
+
+        <div class="panel panel-default">
+            <div class="panel-heading">@ViewBag.Title</div>
+            <div class="panel-body">
+                <div class="form-group">
+                    <div class="table-responsive">
+                        <table data-order='[]' class="table table-striped table-bordered table-hover" id="dataTables-example">
+                            <thead>
+                                <tr>
+                                    <th>ر.ت</th>
+                                    <th>اسم الموظف</th>
+                                    <th>اسم السلفة</th>
+                                    <th>قيمة السلفة</th>
+                                    <th>إجمالي المتبقي</th>
+                                    <th>@Html.Show(Model.CanEdit)</th>
+                                    <th>تسديد سلفة</th>
+                                    <th>حذف</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    var count = 0;
+                                }
+                                @foreach (var item in Model.AdvancePaymentGrid)
+                                {
+                                    count++;
+                                    <tr class="odd gradeX">
+                                        <td>@count</td>
+                                        <td>@Html.DisplayFor(modelItem => item.EmployeeName)</td>
+                                        <td>@item.PremiumName</td>
+                                        <td>@item.AllValue.ToLyd()</td>
+                                        <td>@item.Value.ToLyd()</td>
+                                        <td class="center">@Html.ActionLink("تعديل", "Edit", new { id = item.AdvancePaymentId }, new { @class = "btn btn-info" })</td>
+                                        @if (item.Value == 0)
+                                        {
+                                            <td class="center">@Html.ActionLink("تسديد", "EditRepayment", new { id = item.AdvancePaymentId }, new { @class = "btn btn-success", disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td class="center">@Html.ActionLink("تسديد", "EditRepayment", new { id = item.AdvancePaymentId }, new { @class = "btn btn-success btn-outline" })</td>
+                                        }
+                                        @if (Model.CanDelete)
+                                        {
+                                            <td class="center">@Html.ActionLink("حذف", "Delete", new { id = item.AdvancePaymentId }, new { @class = "btn btn-danger" })</td>
+                                        }
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /.panel -->

@@ -1,0 +1,735 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{1DD0D03F-D7AA-4C9D-84B9-2CD54803A213}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Almotkaml.Accounting.EntityCore</RootNamespace>
+    <AssemblyName>Almotkaml.Accounting.EntityCore</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Abstractions, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Hosting.Abstractions.1.1.0\lib\net451\Microsoft.AspNetCore.Hosting.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Server.Abstractions, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Hosting.Server.Abstractions.1.1.0\lib\net451\Microsoft.AspNetCore.Hosting.Server.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Abstractions, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Abstractions.1.1.0\lib\net451\Microsoft.AspNetCore.Http.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Features, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Features.1.1.0\lib\net451\Microsoft.AspNetCore.Http.Features.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.EntityFrameworkCore.1.1.0\lib\net451\Microsoft.EntityFrameworkCore.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Design, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.EntityFrameworkCore.Design.1.1.0\lib\net451\Microsoft.EntityFrameworkCore.Design.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Relational, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.EntityFrameworkCore.Relational.1.1.0\lib\net451\Microsoft.EntityFrameworkCore.Relational.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Relational.Design, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.EntityFrameworkCore.Relational.Design.1.1.0\lib\net451\Microsoft.EntityFrameworkCore.Relational.Design.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.SqlServer, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.EntityFrameworkCore.SqlServer.1.1.0\lib\net451\Microsoft.EntityFrameworkCore.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Tools">
+      <HintPath>..\packages\Microsoft.EntityFrameworkCore.Tools.1.1.0-preview4-final\tools\Microsoft.EntityFrameworkCore.Tools.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Caching.Abstractions, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Caching.Abstractions.1.1.0\lib\netstandard1.0\Microsoft.Extensions.Caching.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Caching.Memory, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Caching.Memory.1.1.0\lib\net451\Microsoft.Extensions.Caching.Memory.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.Abstractions.1.1.0\lib\netstandard1.0\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.1.1.0\lib\netstandard1.1\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.1.1.0\lib\netstandard1.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Abstractions, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.FileProviders.Abstractions.1.1.0\lib\netstandard1.0\Microsoft.Extensions.FileProviders.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.1.1.0\lib\netstandard1.1\Microsoft.Extensions.Logging.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.1.1.0\lib\netstandard1.1\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Options.1.1.0\lib\netstandard1.0\Microsoft.Extensions.Options.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Primitives.1.1.0\lib\netstandard1.0\Microsoft.Extensions.Primitives.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Remotion.Linq, Version=2.1.0.0, Culture=neutral, PublicKeyToken=fee00910d6e5f53b, processorArchitecture=MSIL">
+      <HintPath>..\packages\Remotion.Linq.2.1.1\lib\net45\Remotion.Linq.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Collections.Immutable, Version=1.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.1.3.0\lib\portable-net45+win8+wp8+wpa81\System.Collections.Immutable.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=4.0.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.4.3.0\lib\portable-net45+win8+wpa81\System.Diagnostics.DiagnosticSource.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Interactive.Async, Version=3.0.0.0, Culture=neutral, PublicKeyToken=94bc3704cddfc263, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Interactive.Async.3.0.0\lib\net45\System.Interactive.Async.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.3.0\lib\netstandard1.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.3.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=4.0.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.4.3.0\lib\netstandard1.0\System.Text.Encodings.Web.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AccountingDbContext.cs" />
+    <Compile Include="DeletableEntitiesConfigurations.cs" />
+    <Compile Include="Entities\DeletedCustody.cs" />
+    <Compile Include="Entities\DeletedCustodyDetail.cs" />
+    <Compile Include="Entities\DeletedGovernmentBill.cs" />
+    <Compile Include="Entities\DeletedGovernmentCustody.cs" />
+    <Compile Include="Entities\DeletedGovernmentCustodyDetail.cs" />
+    <Compile Include="Entities\Info.cs" />
+    <Compile Include="Entities\Deletable.cs" />
+    <Compile Include="Entities\DeletedReceiptCash.cs" />
+    <Compile Include="Entities\DeletedReceiptCashDetail.cs" />
+    <Compile Include="Entities\DeletedReceiptBond.cs" />
+    <Compile Include="Entities\DeletedBillBond.cs" />
+    <Compile Include="Entities\DeletedReceiptBondDetail.cs" />
+    <Compile Include="Entities\DeletedBillBondDetail.cs" />
+    <Compile Include="Entities\DeletedBillCash.cs" />
+    <Compile Include="Entities\DeletedBillCashDetail.cs" />
+    <Compile Include="Entities\DeletedEntry.cs" />
+    <Compile Include="Entities\DeletedEntryDetail.cs" />
+    <Compile Include="Entities\Setting.cs" />
+    <Compile Include="Migrations\20170330164009_CreateDatabase.cs" />
+    <Compile Include="Migrations\20170330164009_CreateDatabase.designer.cs">
+      <DependentUpon>20170330164009_CreateDatabase.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170330170519_AddSettings.cs" />
+    <Compile Include="Migrations\20170330170519_AddSettings.designer.cs">
+      <DependentUpon>20170330170519_AddSettings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170401082655_AddLevels.cs" />
+    <Compile Include="Migrations\20170401082655_AddLevels.designer.cs">
+      <DependentUpon>20170401082655_AddLevels.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170401085944_AddManuals.cs" />
+    <Compile Include="Migrations\20170401085944_AddManuals.designer.cs">
+      <DependentUpon>20170401085944_AddManuals.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170401092749_AddCostCenters.cs" />
+    <Compile Include="Migrations\20170401092749_AddCostCenters.designer.cs">
+      <DependentUpon>20170401092749_AddCostCenters.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170401093246_AddEntries.cs" />
+    <Compile Include="Migrations\20170401093246_AddEntries.designer.cs">
+      <DependentUpon>20170401093246_AddEntries.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170401094114_AddEntryDetails.cs" />
+    <Compile Include="Migrations\20170401094114_AddEntryDetails.designer.cs">
+      <DependentUpon>20170401094114_AddEntryDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170401100128_AddBillBonds.cs" />
+    <Compile Include="Migrations\20170401100128_AddBillBonds.designer.cs">
+      <DependentUpon>20170401100128_AddBillBonds.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170401101008_AddBillCashes.cs" />
+    <Compile Include="Migrations\20170401101008_AddBillCashes.designer.cs">
+      <DependentUpon>20170401101008_AddBillCashes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170401102457_AddReceiptBonds.cs" />
+    <Compile Include="Migrations\20170401102457_AddReceiptBonds.designer.cs">
+      <DependentUpon>20170401102457_AddReceiptBonds.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170401103610_AddReceiptCashes.cs" />
+    <Compile Include="Migrations\20170401103610_AddReceiptCashes.designer.cs">
+      <DependentUpon>20170401103610_AddReceiptCashes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170401105145_ShareConfigurations.cs" />
+    <Compile Include="Migrations\20170401105145_ShareConfigurations.designer.cs">
+      <DependentUpon>20170401105145_ShareConfigurations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170401123602_AddDeletedBills.cs" />
+    <Compile Include="Migrations\20170401123602_AddDeletedBills.designer.cs">
+      <DependentUpon>20170401123602_AddDeletedBills.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170401123655_AddDeletedEntries.cs" />
+    <Compile Include="Migrations\20170401123655_AddDeletedEntries.designer.cs">
+      <DependentUpon>20170401123655_AddDeletedEntries.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170401125024_AddDeletedReceipts.cs" />
+    <Compile Include="Migrations\20170401125024_AddDeletedReceipts.designer.cs">
+      <DependentUpon>20170401125024_AddDeletedReceipts.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170408184252_FixUp EntryDetails.cs" />
+    <Compile Include="Migrations\20170408184252_FixUp EntryDetails.designer.cs">
+      <DependentUpon>20170408184252_FixUp EntryDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170412132050_BillBondToLong.cs" />
+    <Compile Include="Migrations\20170412132050_BillBondToLong.designer.cs">
+      <DependentUpon>20170412132050_BillBondToLong.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170413085142_BankBondSequence.cs" />
+    <Compile Include="Migrations\20170413085142_BankBondSequence.designer.cs">
+      <DependentUpon>20170413085142_BankBondSequence.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170413145004_AuthorizationNumberNullable.cs" />
+    <Compile Include="Migrations\20170413145004_AuthorizationNumberNullable.designer.cs">
+      <DependentUpon>20170413145004_AuthorizationNumberNullable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170415152834_CashReconcil.cs" />
+    <Compile Include="Migrations\20170415152834_CashReconcil.designer.cs">
+      <DependentUpon>20170415152834_CashReconcil.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170417150010_EntryDetailPropertyIgnored.cs" />
+    <Compile Include="Migrations\20170417150010_EntryDetailPropertyIgnored.designer.cs">
+      <DependentUpon>20170417150010_EntryDetailPropertyIgnored.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170417150824_EntryDetailWithAccountingManual.cs" />
+    <Compile Include="Migrations\20170417150824_EntryDetailWithAccountingManual.designer.cs">
+      <DependentUpon>20170417150824_EntryDetailWithAccountingManual.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170420105606_DescriptionInEntry.cs" />
+    <Compile Include="Migrations\20170420105606_DescriptionInEntry.designer.cs">
+      <DependentUpon>20170420105606_DescriptionInEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170420125651_DecimalFields.cs" />
+    <Compile Include="Migrations\20170420125651_DecimalFields.designer.cs">
+      <DependentUpon>20170420125651_DecimalFields.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170501010941_DocumentNumberCanBeNull.cs" />
+    <Compile Include="Migrations\20170501010941_DocumentNumberCanBeNull.designer.cs">
+      <DependentUpon>20170501010941_DocumentNumberCanBeNull.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170508212453_FixUp.cs" />
+    <Compile Include="Migrations\20170508212453_FixUp.designer.cs">
+      <DependentUpon>20170508212453_FixUp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170522111427_EstimatedBudget.cs" />
+    <Compile Include="Migrations\20170522111427_EstimatedBudget.designer.cs">
+      <DependentUpon>20170522111427_EstimatedBudget.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170603174623_CompanyInfo.cs" />
+    <Compile Include="Migrations\20170603174623_CompanyInfo.designer.cs">
+      <DependentUpon>20170603174623_CompanyInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170604143240_CompanyInfoModify.cs" />
+    <Compile Include="Migrations\20170604143240_CompanyInfoModify.designer.cs">
+      <DependentUpon>20170604143240_CompanyInfoModify.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170608143732_AssetGroups.cs" />
+    <Compile Include="Migrations\20170608143732_AssetGroups.designer.cs">
+      <DependentUpon>20170608143732_AssetGroups.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170608143954_Assets.cs" />
+    <Compile Include="Migrations\20170608143954_Assets.designer.cs">
+      <DependentUpon>20170608143954_Assets.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170608144141_AssetGroupFields.cs" />
+    <Compile Include="Migrations\20170608144141_AssetGroupFields.designer.cs">
+      <DependentUpon>20170608144141_AssetGroupFields.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170608144245_AssetFields.cs" />
+    <Compile Include="Migrations\20170608144245_AssetFields.designer.cs">
+      <DependentUpon>20170608144245_AssetFields.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170610210337_OptionsInAssetGroupField.cs" />
+    <Compile Include="Migrations\20170610210337_OptionsInAssetGroupField.designer.cs">
+      <DependentUpon>20170610210337_OptionsInAssetGroupField.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170611155509_AssetNameToShortDescription.cs" />
+    <Compile Include="Migrations\20170611155509_AssetNameToShortDescription.designer.cs">
+      <DependentUpon>20170611155509_AssetNameToShortDescription.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170612141556_AssetsTitleInGroup.cs" />
+    <Compile Include="Migrations\20170612141556_AssetsTitleInGroup.designer.cs">
+      <DependentUpon>20170612141556_AssetsTitleInGroup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170614134410_RecordNumberInBill.cs" />
+    <Compile Include="Migrations\20170614134410_RecordNumberInBill.designer.cs">
+      <DependentUpon>20170614134410_RecordNumberInBill.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170618155420_NumberInAsset.cs" />
+    <Compile Include="Migrations\20170618155420_NumberInAsset.designer.cs">
+      <DependentUpon>20170618155420_NumberInAsset.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170622124129_Custody.cs" />
+    <Compile Include="Migrations\20170622124129_Custody.designer.cs">
+      <DependentUpon>20170622124129_Custody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170622124818_DeletedCustody.cs" />
+    <Compile Include="Migrations\20170622124818_DeletedCustody.designer.cs">
+      <DependentUpon>20170622124818_DeletedCustody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170622134219_StatementInDocuments.cs" />
+    <Compile Include="Migrations\20170622134219_StatementInDocuments.designer.cs">
+      <DependentUpon>20170622134219_StatementInDocuments.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170624173648_CostCenterInEstimatedBudget.cs" />
+    <Compile Include="Migrations\20170624173648_CostCenterInEstimatedBudget.designer.cs">
+      <DependentUpon>20170624173648_CostCenterInEstimatedBudget.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170628165934_FiscalYear.cs" />
+    <Compile Include="Migrations\20170628165934_FiscalYear.designer.cs">
+      <DependentUpon>20170628165934_FiscalYear.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170702191538_RemoveAuthorizationFromCustodies.cs" />
+    <Compile Include="Migrations\20170702191538_RemoveAuthorizationFromCustodies.designer.cs">
+      <DependentUpon>20170702191538_RemoveAuthorizationFromCustodies.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170711102437_FixUp2.cs" />
+    <Compile Include="Migrations\20170711102437_FixUp2.designer.cs">
+      <DependentUpon>20170711102437_FixUp2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170711150805_GovernmentBill.cs" />
+    <Compile Include="Migrations\20170711150805_GovernmentBill.designer.cs">
+      <DependentUpon>20170711150805_GovernmentBill.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170711150920_DeletedGovernmentBill.cs" />
+    <Compile Include="Migrations\20170711150920_DeletedGovernmentBill.designer.cs">
+      <DependentUpon>20170711150920_DeletedGovernmentBill.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170712150249_BaseAuthorizations.cs" />
+    <Compile Include="Migrations\20170712150249_BaseAuthorizations.designer.cs">
+      <DependentUpon>20170712150249_BaseAuthorizations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170712150345_Authorizations.cs" />
+    <Compile Include="Migrations\20170712150345_Authorizations.designer.cs">
+      <DependentUpon>20170712150345_Authorizations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170717102244_AuthorizationInBillCanBeNull.cs" />
+    <Compile Include="Migrations\20170717102244_AuthorizationInBillCanBeNull.designer.cs">
+      <DependentUpon>20170717102244_AuthorizationInBillCanBeNull.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170722144021_NoReceiverInCustody.cs" />
+    <Compile Include="Migrations\20170722144021_NoReceiverInCustody.designer.cs">
+      <DependentUpon>20170722144021_NoReceiverInCustody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170725185049_FixUpGovernmentBills.cs" />
+    <Compile Include="Migrations\20170725185049_FixUpGovernmentBills.designer.cs">
+      <DependentUpon>20170725185049_FixUpGovernmentBills.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170727105318_GovernmentCustody.cs" />
+    <Compile Include="Migrations\20170727105318_GovernmentCustody.designer.cs">
+      <DependentUpon>20170727105318_GovernmentCustody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170727111144_DeletedGovernmentCustody.cs" />
+    <Compile Include="Migrations\20170727111144_DeletedGovernmentCustody.designer.cs">
+      <DependentUpon>20170727111144_DeletedGovernmentCustody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170727152245_AuthorizationTransaction.cs" />
+    <Compile Include="Migrations\20170727152245_AuthorizationTransaction.designer.cs">
+      <DependentUpon>20170727152245_AuthorizationTransaction.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170730163945_ImplementDeletedByColumn.cs" />
+    <Compile Include="Migrations\20170730163945_ImplementDeletedByColumn.designer.cs">
+      <DependentUpon>20170730163945_ImplementDeletedByColumn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170731091203_FakeAccountInCustodies.cs" />
+    <Compile Include="Migrations\20170731091203_FakeAccountInCustodies.designer.cs">
+      <DependentUpon>20170731091203_FakeAccountInCustodies.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170806171231_FakeAccountIdInCustodiesIsNullable.cs" />
+    <Compile Include="Migrations\20170806171231_FakeAccountIdInCustodiesIsNullable.designer.cs">
+      <DependentUpon>20170806171231_FakeAccountIdInCustodiesIsNullable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170813105018_RemoveAuthorizationTransaction.cs" />
+    <Compile Include="Migrations\20170813105018_RemoveAuthorizationTransaction.designer.cs">
+      <DependentUpon>20170813105018_RemoveAuthorizationTransaction.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170813160048_AuthorizationTransfer.cs" />
+    <Compile Include="Migrations\20170813160048_AuthorizationTransfer.designer.cs">
+      <DependentUpon>20170813160048_AuthorizationTransfer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170821120129_ActivitiesFuxUp.cs" />
+    <Compile Include="Migrations\20170821120129_ActivitiesFuxUp.designer.cs">
+      <DependentUpon>20170821120129_ActivitiesFuxUp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170911154211_GovernmentBillImages.cs" />
+    <Compile Include="Migrations\20170911154211_GovernmentBillImages.designer.cs">
+      <DependentUpon>20170911154211_GovernmentBillImages.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170920152005_BankReconciliations.cs" />
+    <Compile Include="Migrations\20170920152005_BankReconciliations.designer.cs">
+      <DependentUpon>20170920152005_BankReconciliations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170920154107_AddDateToBankReconciliation.cs" />
+    <Compile Include="Migrations\20170920154107_AddDateToBankReconciliation.designer.cs">
+      <DependentUpon>20170920154107_AddDateToBankReconciliation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170920173012_BondNumberFixUpInReconciliations.cs" />
+    <Compile Include="Migrations\20170920173012_BondNumberFixUpInReconciliations.designer.cs">
+      <DependentUpon>20170920173012_BondNumberFixUpInReconciliations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170925182441_GovernmentBillDebtReconciliation.cs" />
+    <Compile Include="Migrations\20170925182441_GovernmentBillDebtReconciliation.designer.cs">
+      <DependentUpon>20170925182441_GovernmentBillDebtReconciliation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170927112753_PastSuspendedBonds.cs" />
+    <Compile Include="Migrations\20170927112753_PastSuspendedBonds.designer.cs">
+      <DependentUpon>20170927112753_PastSuspendedBonds.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20170930144614_BondNumbersInDetails.cs" />
+    <Compile Include="Migrations\20170930144614_BondNumbersInDetails.designer.cs">
+      <DependentUpon>20170930144614_BondNumbersInDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20171002110220_BankReconciliationUpdate.cs" />
+    <Compile Include="Migrations\20171002110220_BankReconciliationUpdate.designer.cs">
+      <DependentUpon>20171002110220_BankReconciliationUpdate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20180313144213_FixUpBill.cs" />
+    <Compile Include="Migrations\20180313144213_FixUpBill.designer.cs">
+      <DependentUpon>20180313144213_FixUpBill.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20180317085738_FixUpReceiptCash.cs" />
+    <Compile Include="Migrations\20180317085738_FixUpReceiptCash.designer.cs">
+      <DependentUpon>20180317085738_FixUpReceiptCash.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20180327114927_FixUpBillBondDetails.cs" />
+    <Compile Include="Migrations\20180327114927_FixUpBillBondDetails.designer.cs">
+      <DependentUpon>20180327114927_FixUpBillBondDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190508120045_BoundDateToGovermentBilTB.cs" />
+    <Compile Include="Migrations\20190508120045_BoundDateToGovermentBilTB.designer.cs">
+      <DependentUpon>20190508120045_BoundDateToGovermentBilTB.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190520150908_CanceledBondes.cs" />
+    <Compile Include="Migrations\20190520150908_CanceledBondes.designer.cs">
+      <DependentUpon>20190520150908_CanceledBondes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190703114243_FixCalncleBonds.cs" />
+    <Compile Include="Migrations\20190703114243_FixCalncleBonds.designer.cs">
+      <DependentUpon>20190703114243_FixCalncleBonds.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190703114333_UdateBillBoundAddApproval.cs" />
+    <Compile Include="Migrations\20190703114333_UdateBillBoundAddApproval.designer.cs">
+      <DependentUpon>20190703114333_UdateBillBoundAddApproval.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190703145628_GovermmentBilApproval.cs" />
+    <Compile Include="Migrations\20190703145628_GovermmentBilApproval.designer.cs">
+      <DependentUpon>20190703145628_GovermmentBilApproval.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190709090119_addStampTaxToSetting.cs" />
+    <Compile Include="Migrations\20190709090119_addStampTaxToSetting.designer.cs">
+      <DependentUpon>20190709090119_addStampTaxToSetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190711133526_addStampTaxTGovrmentBill.cs" />
+    <Compile Include="Migrations\20190711133526_addStampTaxTGovrmentBill.designer.cs">
+      <DependentUpon>20190711133526_addStampTaxTGovrmentBill.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190715112526_AddFoundBookAndNuber.cs" />
+    <Compile Include="Migrations\20190715112526_AddFoundBookAndNuber.designer.cs">
+      <DependentUpon>20190715112526_AddFoundBookAndNuber.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190722090143_AddCreatedByANdDateCreateToCalnelBounds.cs" />
+    <Compile Include="Migrations\20190722090143_AddCreatedByANdDateCreateToCalnelBounds.designer.cs">
+      <DependentUpon>20190722090143_AddCreatedByANdDateCreateToCalnelBounds.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190723092435_addCanseledToBankReconciliation.cs" />
+    <Compile Include="Migrations\20190723092435_addCanseledToBankReconciliation.designer.cs">
+      <DependentUpon>20190723092435_addCanseledToBankReconciliation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190723110412_addCanseledToPastSuspended.cs" />
+    <Compile Include="Migrations\20190723110412_addCanseledToPastSuspended.designer.cs">
+      <DependentUpon>20190723110412_addCanseledToPastSuspended.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190725104956_addCaneleType.cs" />
+    <Compile Include="Migrations\20190725104956_addCaneleType.designer.cs">
+      <DependentUpon>20190725104956_addCaneleType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190727093154_UpateCaneledTypeToall.cs" />
+    <Compile Include="Migrations\20190727093154_UpateCaneledTypeToall.designer.cs">
+      <DependentUpon>20190727093154_UpateCaneledTypeToall.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190924102335_deleteCalncelBonds.cs" />
+    <Compile Include="Migrations\20190924102335_deleteCalncelBonds.designer.cs">
+      <DependentUpon>20190924102335_deleteCalncelBonds.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190925090355_addStampTaxAccount.cs" />
+    <Compile Include="Migrations\20190925090355_addStampTaxAccount.designer.cs">
+      <DependentUpon>20190925090355_addStampTaxAccount.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190925091312_updateStampTaxToNull.cs" />
+    <Compile Include="Migrations\20190925091312_updateStampTaxToNull.designer.cs">
+      <DependentUpon>20190925091312_updateStampTaxToNull.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190926091936_updateCanselBoundValueAndRecerver.cs" />
+    <Compile Include="Migrations\20190926091936_updateCanselBoundValueAndRecerver.designer.cs">
+      <DependentUpon>20190926091936_updateCanselBoundValueAndRecerver.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190926112144_fixCanselBound.cs" />
+    <Compile Include="Migrations\20190926112144_fixCanselBound.designer.cs">
+      <DependentUpon>20190926112144_fixCanselBound.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190926112630_fixCanselBounds.cs" />
+    <Compile Include="Migrations\20190926112630_fixCanselBounds.designer.cs">
+      <DependentUpon>20190926112630_fixCanselBounds.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20190926130933_addReasonForCancel.cs" />
+    <Compile Include="Migrations\20190926130933_addReasonForCancel.designer.cs">
+      <DependentUpon>20190926130933_addReasonForCancel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20191012154659_updateApprovment.cs" />
+    <Compile Include="Migrations\20191012154659_updateApprovment.designer.cs">
+      <DependentUpon>20191012154659_updateApprovment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20191012165031_addRejectedReason.cs" />
+    <Compile Include="Migrations\20191012165031_addRejectedReason.designer.cs">
+      <DependentUpon>20191012165031_addRejectedReason.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20191013100744_addCansledBoundTemp.cs" />
+    <Compile Include="Migrations\20191013100744_addCansledBoundTemp.designer.cs">
+      <DependentUpon>20191013100744_addCansledBoundTemp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20200506074606_add_CancelDate.cs" />
+    <Compile Include="Migrations\20200506074606_add_CancelDate.designer.cs">
+      <DependentUpon>20200506074606_add_CancelDate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20200506075039_add_CancelDate_calnceledBond.cs" />
+    <Compile Include="Migrations\20200506075039_add_CancelDate_calnceledBond.designer.cs">
+      <DependentUpon>20200506075039_add_CancelDate_calnceledBond.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20200517090252_Revenues_Tbl.cs" />
+    <Compile Include="Migrations\20200517090252_Revenues_Tbl.Designer.cs">
+      <DependentUpon>20200517090252_Revenues_Tbl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20200609135423_ExpensesWithoutNoticesTbl.cs" />
+    <Compile Include="Migrations\20200609135423_ExpensesWithoutNoticesTbl.Designer.cs">
+      <DependentUpon>20200609135423_ExpensesWithoutNoticesTbl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20200611084732_updateExpensesWithoutNotices.cs" />
+    <Compile Include="Migrations\20200611084732_updateExpensesWithoutNotices.Designer.cs">
+      <DependentUpon>20200611084732_updateExpensesWithoutNotices.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20200831095205_EntryImageTbl.cs" />
+    <Compile Include="Migrations\20200831095205_EntryImageTbl.Designer.cs">
+      <DependentUpon>20200831095205_EntryImageTbl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20210303090657_EntryBondNo.cs" />
+    <Compile Include="Migrations\20210303090657_EntryBondNo.Designer.cs">
+      <DependentUpon>20210303090657_EntryBondNo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20210317201024_AuthorizationTransferDetailTbl.cs" />
+    <Compile Include="Migrations\20210317201024_AuthorizationTransferDetailTbl.designer.cs">
+      <DependentUpon>20210317201024_AuthorizationTransferDetailTbl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20210323200335_RevenuesTbl-Edit.cs" />
+    <Compile Include="Migrations\20210323200335_RevenuesTbl-Edit.designer.cs">
+      <DependentUpon>20210323200335_RevenuesTbl-Edit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20210323204935_CanceledBondTempTbl-Edit.cs" />
+    <Compile Include="Migrations\20210323204935_CanceledBondTempTbl-Edit.designer.cs">
+      <DependentUpon>20210323204935_CanceledBondTempTbl-Edit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20210531102540_government-detail.cs" />
+    <Compile Include="Migrations\20210531102540_government-detail.designer.cs">
+      <DependentUpon>20210531102540_government-detail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20210611171243_cashflow.cs" />
+    <Compile Include="Migrations\20210611171243_cashflow.designer.cs">
+      <DependentUpon>20210611171243_cashflow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20210611172954_cashfloe-date.cs" />
+    <Compile Include="Migrations\20210611172954_cashfloe-date.designer.cs">
+      <DependentUpon>20210611172954_cashfloe-date.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20210611181101_cashfloe-dateS.cs" />
+    <Compile Include="Migrations\20210611181101_cashfloe-dateS.designer.cs">
+      <DependentUpon>20210611181101_cashfloe-dateS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20210616131445_SaleInvoice.cs" />
+    <Compile Include="Migrations\20210616131445_SaleInvoice.designer.cs">
+      <DependentUpon>20210616131445_SaleInvoice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20210701110228_govern-details-autorization.cs" />
+    <Compile Include="Migrations\20210701110228_govern-details-autorization.designer.cs">
+      <DependentUpon>20210701110228_govern-details-autorization.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20210711114042_Edit_Bill_DetailsTBL.cs" />
+    <Compile Include="Migrations\20210711114042_Edit_Bill_DetailsTBL.designer.cs">
+      <DependentUpon>20210711114042_Edit_Bill_DetailsTBL.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\20210713075724_governmentBill_Tbl.cs" />
+    <Compile Include="Migrations\20210713075724_governmentBill_Tbl.Designer.cs">
+      <DependentUpon>20210713075724_governmentBill_Tbl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\AccountingDbContextModelSnapshot.cs" />
+    <Compile Include="Repositories\AccountingLevelRepository.cs" />
+    <Compile Include="Repositories\AccountingManualRepository.cs" />
+    <Compile Include="Repositories\ActivityRepository.cs" />
+    <Compile Include="Repositories\AssetFieldRepository.cs" />
+    <Compile Include="Repositories\AssetGroupFieldRepository.cs" />
+    <Compile Include="Repositories\AssetGroupRepository.cs" />
+    <Compile Include="Repositories\AssetRepository.cs" />
+    <Compile Include="Repositories\AuthorizationRepository.cs" />
+    <Compile Include="Repositories\AuthorizationTransferDetailRepository.cs" />
+    <Compile Include="Repositories\AuthorizationTransferRepository.cs" />
+    <Compile Include="Repositories\BankReconciliationDetailRepository.cs" />
+    <Compile Include="Repositories\BankReconciliationRepository.cs" />
+    <Compile Include="Repositories\SaleInvoiceRepository.cs" />
+    <Compile Include="Repositories\CanceledBondRepository.cs" />
+    <Compile Include="Repositories\CanceledBondTempRepository.cs" />
+    <Compile Include="Repositories\CashflowstatementRepository.cs" />
+    <Compile Include="Repositories\CashflowstatementDetailRepository.cs" />
+    <Compile Include="Repositories\ExpensesWithoutNoticeRepository.cs" />
+    <Compile Include="Repositories\GovernmentBillDetailRepository.cs" />
+    <Compile Include="Repositories\GovernmentBillRepository.cs" />
+    <Compile Include="Repositories\CustodyDetailRepository.cs" />
+    <Compile Include="Repositories\CustodyRepository.cs" />
+    <Compile Include="Repositories\CompanyInfoRepository.cs" />
+    <Compile Include="Repositories\EntryDetailRepository.cs" />
+    <Compile Include="Repositories\EstimatedBudgetDetailRepository.cs" />
+    <Compile Include="Repositories\EstimatedBudgetRepository.cs" />
+    <Compile Include="Repositories\FiscalYearsRepository.cs" />
+    <Compile Include="Repositories\GovernmentCustodyDetailRepository.cs" />
+    <Compile Include="Repositories\GovernmentCustodyRepository.cs" />
+    <Compile Include="Repositories\PastSuspendedBondRepository.cs" />
+    <Compile Include="Repositories\ReceiptBondDetailRepository.cs" />
+    <Compile Include="Repositories\ReceiptCashDetailRepository.cs" />
+    <Compile Include="Repositories\BillBondDetailRepository.cs" />
+    <Compile Include="Repositories\BillCashDetailRepository.cs" />
+    <Compile Include="Repositories\CostCenterRepository.cs" />
+    <Compile Include="Repositories\EntryRepository.cs" />
+    <Compile Include="Repositories\ReceiptCashRepository.cs" />
+    <Compile Include="Repositories\ReceiptBondRepository.cs" />
+    <Compile Include="Repositories\BillCashRepository.cs" />
+    <Compile Include="Repositories\BillBondRepository.cs" />
+    <Compile Include="Repositories\NotificationRepository.cs" />
+    <Compile Include="Repositories\RevenuesRepository.cs" />
+    <Compile Include="Repositories\SettingRepository.cs" />
+    <Compile Include="Repositories\UserRepository.cs" />
+    <Compile Include="Repositories\UserGroupRepository.cs" />
+    <Compile Include="Repository.cs" />
+    <Compile Include="Configurations.cs" />
+    <Compile Include="UnitOfWork.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Resources\Tables.Designer.cs">
+      <DependentUpon>Tables.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Resources\Messages.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Messages.resx</DependentUpon>
+    </Compile>
+    <Compile Include="SeedData.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Tables.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Tables.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Messages.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Messages.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Erp\Almotkaml.Erp\Almotkaml.Erp\Almotkaml.Erp.csproj">
+      <Project>{e47785b3-fa10-48b8-925c-619ffbcc4291}</Project>
+      <Name>Almotkaml.Erp</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Shared\Almotkaml\Almotkaml\Almotkaml.csproj">
+      <Project>{7a1e5f14-ed60-45e6-819c-83c9d3470349}</Project>
+      <Name>Almotkaml</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Almotkaml.Accounting.Domain\Almotkaml.Accounting.Domain.csproj">
+      <Project>{fa7c1c43-20ee-4643-80f8-ff6f2c2be54c}</Project>
+      <Name>Almotkaml.Accounting.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Almotkaml.Accounting.Repository\Almotkaml.Accounting.Repository.csproj">
+      <Project>{62bb1b35-f485-451d-91ac-4cb013f64b0b}</Project>
+      <Name>Almotkaml.Accounting.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Almotkaml.Accounting\Almotkaml.Accounting.csproj">
+      <Project>{94255ddb-a7c6-446a-a350-81804c7a3074}</Project>
+      <Name>Almotkaml.Accounting</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

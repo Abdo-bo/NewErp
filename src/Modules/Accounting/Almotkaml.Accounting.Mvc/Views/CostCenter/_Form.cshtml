@@ -1,0 +1,28 @@
+﻿@model CostCenterFormModel
+
+@{
+    var color = string.IsNullOrWhiteSpace(Html.Application().Message) ? "inherit" : "#ffeedd";
+}
+<div class="panel-body" style="background-color: @color">
+    @Html.SavedModel(Model)
+    <div>
+        @Html.AjaxNote()
+    </div>
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Name, new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.Name, new { @class = "field_text form-control" })
+                @Html.ValidationMessageFor(model => model.Name, null, new { @class = "has_error" })
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Code, new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.Code, new { @class = "field_text form-control" })
+                @Html.ValidationMessageFor(model => model.Code, null, new { @class = "has_error" })
+            </div>
+        </div>
+    </div>
+</div>
+       

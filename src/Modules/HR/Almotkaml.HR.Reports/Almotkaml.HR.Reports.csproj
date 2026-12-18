@@ -1,0 +1,531 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6CEF70FD-500E-40D2-9166-DDA0C14E84D4}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Almotkaml.HR.Reports</RootNamespace>
+    <AssemblyName>Almotkaml.HR.Reports</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <RunCodeAnalysis>false</RunCodeAnalysis>
+    <IntermediateOutputPath>C:\Users\M32D5~1.ABD\AppData\Local\Temp\vsA3BF.tmp\Debug\</IntermediateOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <IntermediateOutputPath>C:\Users\M32D5~1.ABD\AppData\Local\Temp\vsA3BF.tmp\Release\</IntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.1.1.0\lib\netstandard1.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.1.1.0\lib\netstandard1.1\Microsoft.Extensions.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.1.1.0\lib\netstandard1.1\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.3.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AbstractClipboardBanking.cs" />
+    <Compile Include="AdvanceDetection.cs" />
+    <Compile Include="AlimonyReport.cs" />
+    <Compile Include="BanksSettlementReport.cs" />
+    <Compile Include="JobHistory.cs" />
+    <Compile Include="CertificateOfLastPayment.cs" />
+    <Compile Include="ClipboardBanking.cs" />
+    <Compile Include="ClipboardBankingLegal.cs" />
+    <Compile Include="DiscountSettlementReport.cs" />
+    <Compile Include="EmployeeAdvanceDetection.cs" />
+    <Compile Include="EmployeeCardReport.cs" />
+    <Compile Include="EmployeePromotion.cs" />
+    <Compile Include="EmployeeReport.cs" />
+    <Compile Include="EmployeeReport1.cs" />
+    <Compile Include="EndServicesReport.cs" />
+    <Compile Include="LastSalariesReport1.cs" />
+    <Compile Include="ManPowerReport.cs" />
+    <Compile Include="PensionFundReport.cs" />
+    <Compile Include="Pledge.cs" />
+    <Compile Include="PremiumSettlementReport.cs" />
+    <Compile Include="QualificationsReport.cs" />
+    <Compile Include="ReportMowsalat.cs" />
+    <Compile Include="SalariesSubundedReport.cs" />
+    <Compile Include="SalariesTotalReport.cs" />
+    <Compile Include="SalaryCard.cs" />
+    <Compile Include="SalaryCertificatReport.cs" />
+    <Compile Include="SalaryFormReport.cs" />
+    <Compile Include="Settlement.cs" />
+    <Compile Include="SettlementAbsenceReport.cs" />
+    <Compile Include="SettlementsReport.cs" />
+    <Compile Include="SettlementVacationReport.cs" />
+    <Compile Include="SocialSecurityFundReport.cs" />
+    <Compile Include="SocialSecurityFundReport1.cs" />
+    <Compile Include="SolidarityFundReport.cs" />
+    <Compile Include="SummaryReport.cs" />
+    <Compile Include="TaxReport.cs" />
+    <Compile Include="AdvancePaymentReport.cs" />
+    <Compile Include="Class7.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TransferHistoryReport.cs" />
+    <Compile Include="Vacation.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+    <None Include="Properties\DataSources\AbstractClipboardBanking.datasource" />
+    <None Include="Properties\DataSources\AdvanceDetection.datasource" />
+    <None Include="Properties\DataSources\AdvancePaymentReport.datasource" />
+    <None Include="Properties\DataSources\AlimonyReport.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AbsenceGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AbsenceModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AccountingManualListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdjectiveEmployeeGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdjectiveEmployeeListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdjectiveEmployeeModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdjectiveEmployeeTypeGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdjectiveEmployeeTypeListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdjectiveEmployeeTypeModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdjectiveStaffingFormModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdjectiveStaffingGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdjectiveStaffingIndexModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdjectiveStaffingListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdvanceDetectionReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdvanceDetectionReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdvancePaymentGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdvancePaymentModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdvancePaymentReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdvancePaymentReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdvancePaymentReportModels.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdvanseListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.AdvanseNameListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.BankBranchGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.BankBranchListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.BankBranchModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.BankGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.BankListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.BankModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.BanksSettlementReport.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.BanksSettlementReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.BanksSettlementReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.BookletModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.BounsGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.BounsModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.BranchGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.BranchListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.BranchModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CenterGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CenterListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CenterModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CityGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CityListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CityModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ClassificationOnSearchingGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ClassificationOnSearchingListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ClassificationOnSearchingModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ClassificationOnWorkGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ClassificationOnWorkListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ClassificationOnWorkModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ClipboardBankingReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ClipboardBankingReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CoachFormModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CoachGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CoachIndexModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CoachListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CompanyInfoModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ContactInfoModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CorporationFormModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CorporationGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CorporationIndexModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CostCenterListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CountryGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CountryListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CountryModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CourseFormModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CourseGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CourseIndexModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CourseListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CurrentSituationGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CurrentSituationListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.CurrentSituationModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DegreeGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DegreeModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DelegationFormModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DelegationGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DelegationIndexModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DepartmentGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DepartmentListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DepartmentModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DevelopmentStateGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DevelopmentStateListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DevelopmentStateModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DevelopmentTypeAGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DevelopmentTypeAListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DevelopmentTypeAModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DevelopmentTypeBGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DevelopmentTypeBListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DevelopmentTypeBModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DevelopmentTypeCGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DevelopmentTypeCListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DevelopmentTypeCModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DevelopmentTypeDGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DevelopmentTypeDListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DevelopmentTypeDModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DifrancesGrideRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DifrancesModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DiscountSettlementReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DiscountSettlementReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DivisionGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DivisionListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DivisionModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DocumentGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DocumentImageForm.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DocumentModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DocumentTypeGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DocumentTypeListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.DocumentTypeModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmployeeAdvanceDetectionReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmployeeAdvanceDetectionReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmployeeAdvancePymentListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmployeeFormModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmployeeGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmployeeIndexModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmployeeListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmployeePremiumListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmployeeReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmployeeReportModel+EmployeeCheck.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmployeeReportModel+QualificationTypeListItem2.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmployeeReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmploymentTypeFormModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmploymentTypeGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmploymentTypeIndexModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmploymentTypeListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EmploymentValuesModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EndServicesFormModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EndServicesGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EndServicesIndexModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EvaluationGrirgRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.EvaluationModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ExactSpecialtyGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ExactSpecialtyListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ExactSpecialtyModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ExtraWorkGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ExtraWorkModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.Grid.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.HolidayGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.HolidayModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.HomeModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.IdentificationCardModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.JobGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.JobInfoDegreeModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.JobInfoModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.JobListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.JobModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.LocationListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.LoginModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.MainModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ManPowerReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.MilitaryDataModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.NationalityGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.NationalityListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.NationalityModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.NoteListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.NotificationModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.NotSalaryPremiumListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.NotTemEmployeePremiumListItemEE.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.NotTemporaryPremiumList.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.NotTemporaryPremmiumListE.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PassportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PensionFundReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PensionFundReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PersonalModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PlaceGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PlaceListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PlaceModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PledgeReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PledgeReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PremiumCheckListItem1.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PremiumCheckListItemReport1.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PremiumGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PremiumListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PremiumModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PremiumSalaryFormListItemReport1.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PremiumSettlementReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.PremiumSettlementReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.ProfileModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.QualificationGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.QualificationListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.QualificationModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.QualificationTypeGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.QualificationTypeListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.QualificationTypeModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.RequestedQualificationGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.RequestedQualificationListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.RequestedQualificationModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.RetirementGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.RetirementModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.RewardGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.RewardModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.RewardTypeGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.RewardTypeListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.RewardTypeModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalariesTotalReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalariesTotalReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryAdvancePymentListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryCardReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryCardReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryCertificateReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryCertificateReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryFormModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryFormReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryFormReportListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryFormReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryIndexModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryInfoFormModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryInfoGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryInfoIndexModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryPremiumListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalarySettlementReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryUnitGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SalaryUnitModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SanctionGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SanctionModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SanctionTypeGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SanctionTypeListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SanctionTypeModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SelfCoursesGridRows.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SelfCoursesModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SettingsFormModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SettingsModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SettingsReportsModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SettlementAbsenceReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SettlementAbsenceReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SettlementReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SettlementReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SettlementVacationReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SettlementVacationReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SituationResolveJobGrid.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SituationResolveJobModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SocialSecurityFundReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SocialSecurityFundReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SolidarityFundReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SolidarityFundReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SpecialtyGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SpecialtyListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SpecialtyModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.StaffingClassificationGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.StaffingClassificationListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.StaffingClassificationModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.StaffingGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.StaffingListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.StaffingModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.StaffingTypeGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.StaffingTypeListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.StaffingTypeModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SubSpecialtyGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SubSpecialtyListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SubSpecialtyModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SummaryReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.SummaryReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TaxReportGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TaxReportModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TemEmployeePremiumListItemEE.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TemporaryPremiumGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TemporaryPremiumList.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TemporaryPremiumModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TemporaryPremmiumListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TemSalaryPremiumListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TimeSheetFormModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TimeSheetGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TimeSheetIndexModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TotalGrid.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TrainingCourseFormModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TrainingCourseGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TrainingCourseIndexModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TrainingDetailForm.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TrainingDetailGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TrainingFormModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TrainingGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TrainingIndexModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TransferGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.TransferModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.UnitGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.UnitListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.UnitModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.UserActivityGridrow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.UserActivityModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.UserCreateModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.UserEditModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.UserGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.UserGroupFormModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.UserGroupGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.UserGroupIndexModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.UserGroupListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.UserIndexModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.UserListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.VacationGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.VacationModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.VacationTypeGridRow.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.VacationTypeListItem.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.VacationTypeModel.datasource" />
+    <None Include="Properties\DataSources\Almotkaml.HR.Models.YearMonthListItem.datasource" />
+    <None Include="Properties\DataSources\BanksSettlementReport.datasource" />
+    <None Include="Properties\DataSources\CertificateOfLastPayment.datasource" />
+    <None Include="Properties\DataSources\Class3.datasource" />
+    <None Include="Properties\DataSources\Class4.datasource" />
+    <None Include="Properties\DataSources\Class5.datasource" />
+    <None Include="Properties\DataSources\Class7.datasource" />
+    <None Include="Properties\DataSources\ClipboardBanking.datasource" />
+    <None Include="Properties\DataSources\ClipboardBankingLegal.datasource" />
+    <None Include="Properties\DataSources\DiscountSettlementReport.datasource" />
+    <None Include="Properties\DataSources\EmployeeAdvanceDetection.datasource" />
+    <None Include="Properties\DataSources\EmployeePromotion.datasource" />
+    <None Include="Properties\DataSources\EmployeeReport.datasource" />
+    <None Include="Properties\DataSources\EmployeeReport1.datasource" />
+    <None Include="Properties\DataSources\EndServicesReport.datasource" />
+    <None Include="Properties\DataSources\JobHistory.datasource" />
+    <None Include="Properties\DataSources\LastSalariesReport1.datasource" />
+    <None Include="Properties\DataSources\ManPowerReport.datasource" />
+    <None Include="Properties\DataSources\PensionFundReport.datasource" />
+    <None Include="Properties\DataSources\Pledge.datasource" />
+    <None Include="Properties\DataSources\PremiumSettlementReport.datasource" />
+    <None Include="Properties\DataSources\QualificationsReport.datasource" />
+    <None Include="Properties\DataSources\ReportMowsalat.datasource" />
+    <None Include="Properties\DataSources\SalariesSubundedReport.datasource" />
+    <None Include="Properties\DataSources\SalariesTotalReport.datasource" />
+    <None Include="Properties\DataSources\SalaryCard.datasource" />
+    <None Include="Properties\DataSources\SalaryCertificateReport.datasource" />
+    <None Include="Properties\DataSources\SalaryCertificatReport.datasource" />
+    <None Include="Properties\DataSources\SalaryFormReport.datasource" />
+    <None Include="Properties\DataSources\Settlement.datasource" />
+    <None Include="Properties\DataSources\SettlementAbsenceReport.datasource" />
+    <None Include="Properties\DataSources\SettlementReport.datasource" />
+    <None Include="Properties\DataSources\SettlementsReport.datasource" />
+    <None Include="Properties\DataSources\SettlementVacationReport.datasource" />
+    <None Include="Properties\DataSources\SocialSecurityFundReport1.datasource" />
+    <None Include="Properties\DataSources\SocialSecurityFundReport11.datasource" />
+    <None Include="Properties\DataSources\SolidarityFundReport.datasource" />
+    <None Include="Properties\DataSources\SummaryReport.datasource" />
+    <None Include="Properties\DataSources\TaxReport.datasource" />
+    <None Include="Properties\DataSources\Vacation.datasource" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\Almotkaml\Almotkaml\Almotkaml.csproj">
+      <Project>{7a1e5f14-ed60-45e6-819c-83c9d3470349}</Project>
+      <Name>Almotkaml</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Almotkaml.HR.Models\Almotkaml.HR.Models.csproj">
+      <Project>{e87b541a-3936-4d30-9e36-9de7d220039d}</Project>
+      <Name>Almotkaml.HR.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Almotkaml.HR\Almotkaml.HR.csproj">
+      <Project>{8e46249c-7bd0-4bb3-bec8-41b4a8ee1b2c}</Project>
+      <Name>Almotkaml.HR</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="AbstractClipboardBanking.rdlc" />
+    <Content Include="AdvanceDetectionReport.rdlc" />
+    <EmbeddedResource Include="AlimonyReport.rdlc" />
+    <EmbeddedResource Include="AlimonyReport1.rdlc" />
+    <EmbeddedResource Include="BanksSettlementReport.rdlc" />
+    <EmbeddedResource Include="JobHistoryReport.rdlc" />
+    <EmbeddedResource Include="CertificateOfLastPaymentReport.rdlc" />
+    <EmbeddedResource Include="ClipboardBankingLegal.rdlc" />
+    <EmbeddedResource Include="ClipboardBankingReport.rdlc" />
+    <EmbeddedResource Include="DiscountSettlementReport.rdlc" />
+    <EmbeddedResource Include="EmployeeAdvanceDetectionReport.rdlc" />
+    <EmbeddedResource Include="EmployeeCardReport.rdlc" />
+    <EmbeddedResource Include="EmployeePromotion.rdlc" />
+    <EmbeddedResource Include="EmployeeReport.rdlc" />
+    <EmbeddedResource Include="EmployeeReport2.rdlc" />
+    <EmbeddedResource Include="EmployeeReport3.rdlc" />
+    <EmbeddedResource Include="EndServicesEndOut.rdlc" />
+    <EmbeddedResource Include="EndServicesReport.rdlc" />
+    <EmbeddedResource Include="HistoreySubsended.rdlc" />
+    <EmbeddedResource Include="LastSalaries.rdlc" />
+    <EmbeddedResource Include="LastSalariesReport.rdlc" />
+    <EmbeddedResource Include="ManPowerReport.rdlc" />
+    <EmbeddedResource Include="PensionFundReport.rdlc" />
+    <EmbeddedResource Include="PremiumAndDiscountReport.rdlc" />
+    <EmbeddedResource Include="PremiumSettlementReport.rdlc" />
+    <EmbeddedResource Include="QualificationsReport.rdlc" />
+    <EmbeddedResource Include="Report1.rdlc" />
+    <EmbeddedResource Include="Report2.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report3.rdlc" />
+    <EmbeddedResource Include="Report4.rdlc" />
+    <EmbeddedResource Include="Report5.rdlc" />
+    <EmbeddedResource Include="Report6.rdlc" />
+    <EmbeddedResource Include="Report8.rdlc" />
+    <EmbeddedResource Include="ReportExtForClipord.rdlc" />
+    <EmbeddedResource Include="ReportMowsalatRepo.rdlc" />
+    <EmbeddedResource Include="SalariesTotalReport.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SalariesTotalReport001.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SalariesTotalReport1.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SalaryCardReport.rdlc">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SalaryCertificateReport.rdlc" />
+    <EmbeddedResource Include="PledgeReport.rdlc" />
+    <EmbeddedResource Include="SalaryFormReport001.rdlc" />
+    <EmbeddedResource Include="SalaryFormReport003.rdlc" />
+    <EmbeddedResource Include="SalaryFormReport002.rdlc" />
+    <EmbeddedResource Include="SettlementAbsenceReport.rdlc" />
+    <EmbeddedResource Include="SettlementVacationReport.rdlc" />
+    <EmbeddedResource Include="SocialSecurityFund.rdlc" />
+    <EmbeddedResource Include="SolidarityFundReport.rdlc" />
+    <EmbeddedResource Include="SummaryReport.rdlc" />
+    <EmbeddedResource Include="TaxReport.rdlc" />
+    <EmbeddedResource Include="TimesheetReport.rdlc" />
+    <EmbeddedResource Include="TransferHistoryReport.rdlc" />
+    <EmbeddedResource Include="VacationReport.rdlc" />
+    <EmbeddedResource Include="VacationReport1.rdlc" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

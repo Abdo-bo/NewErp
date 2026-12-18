@@ -1,0 +1,721 @@
+﻿@using Almotkaml.Accounting
+@using Almotkaml.Extensions
+@model GovernmentCustodyFormModel
+@{
+    var color = string.IsNullOrWhiteSpace(Html.Application().Message) ? "inherit" : "#ffeedd";
+}
+
+<script>
+    function openModal() {
+        document.getElementById('myModal').style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById('myModal').style.display = "none";
+    }
+
+    var slideIndex = 1;
+    showSlides(slideIndex);
+
+    function plusSlides(n) {
+        showSlides(slideIndex += n);
+    }
+
+    function currentSlide(n) {
+        showSlides(slideIndex = n);
+    }
+
+    function DeleteImage(element, id, value) {
+        if (confirm("هل أنت متأكد من أنك تريد حذف هذه الصورة ؟")) {
+            window.SendValueAjax(element, id, value);
+        }
+    }
+
+    function showSlides(n) {
+        var i;
+        var slides = document.getElementsByClassName("mySlides");
+        var dots = document.getElementsByClassName("demo");
+        var captionText = document.getElementById("caption");
+        if (n > slides.length) {
+            slideIndex = 1;
+        }
+        if (n < 1) {
+            slideIndex = slides.length;
+        }
+
+        var isEmpty = true;
+
+        for (i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";
+            isEmpty = false;
+        }
+        for (i = 0; i < dots.length; i++) {
+            dots[i].className = dots[i].className.replace(" active", "");
+            isEmpty = false;
+        }
+
+        if (isEmpty)
+            return;
+
+        slides[slideIndex - 1].style.display = "block";
+        dots[slideIndex - 1].className += " active";
+        captionText.innerHTML = dots[slideIndex - 1].alt;
+    }
+</script>
+
+<div class="panel-body" style="background-color: @color">
+@Html.SavedModel(Model)
+<div>
+    @Html.AjaxNote()
+</div>
+<div class="row">
+    <div class="col-lg-6 col-md-6 col-sm-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.RecordNumber)
+            @Html.TextBoxFor(model => model.RecordNumber, new {@class = "field_text form-control"})
+            @Html.ValidationMessageFor(model => model.RecordNumber)
+        </div>
+    </div>
+    <div class="col-lg-6 col-md-6 col-sm-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Date)
+            @Html.DatePickerFor(model => model.Date)
+            @Html.ValidationMessageFor(model => model.Date)
+        </div>
+    </div>
+    @if (Model.CustodyType == CustodyType.Recover)
+    {
+        <div class="col-lg-6 col-md-6 col-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.FundBook)
+                @Html.TextBoxFor(model => model.FundBook, new { @class = "field_text form-control", disabled = "disabled" })
+                @Html.ValidationMessageFor(model => model.FundBook)
+            </div>
+        </div>
+    }
+    <div class="col-lg-6 col-md-6 col-sm-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Number)
+            @Html.TextBoxFor(model => model.Number, new {@class = "field_text form-control", disabled = "disabled"})
+            @Html.ValidationMessageFor(model => model.Number)
+        </div>
+    </div>
+    <div class="col-lg-6 col-md-6 col-sm-6">
+        <div class="form-group">
+            @Html.Label("القسم")
+            @Html.TextBoxFor(model => model.Division, new {@class = "field_long form-control", disabled = "disabled"})
+            @Html.ValidationMessageFor(model => model.Division)
+        </div>
+    </div>
+    <div class="col-lg-6 col-md-6 col-sm-6">
+        <div class="form-group">
+            @Html.Label("الفرع")
+            @Html.TextBoxFor(model => model.Branch, new {@class = "field_long form-control", disabled = "disabled"})
+            @Html.ValidationMessageFor(model => model.Branch)
+        </div>
+    </div>
+    @if (Model.FakeAccountIsRequired)
+    {
+        <div class="col-lg-6 col-md-6 col-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.GrandManualId)
+                @Html.DropDownListFor(model => model.GrandManualId, new SelectList(Model.AccountingManualList, nameof(AccountingManualListItem.AccountingManualId), nameof(AccountingManualListItem.NameAndNumber)), "--اختر--", new { @class = "field_menu form-control", onchange = "$(this.form).submit();", style = "width: 300px !important" })
+                @Html.ValidationMessageFor(model => model.GrandManualId)
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.DetailForm.DebtAccountingManualId)
+                <button type="button" class="field_long form-control" style="text-align: right" data-toggle="modal" data-target="#fakeManualModal">@Model.FakeManualForm.Name</button>
+                @Html.ValidationMessageFor(model => model.DetailForm.DebtAccountingManualId)
+            </div>
+        </div>
+    }
+    <div class="col-lg-6 col-md-6 col-sm-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Receiver)
+            @Html.TextBoxFor(model => model.Receiver, new {@class = "field_long form-control"})
+            @Html.ValidationMessageFor(model => model.Receiver)
+        </div>
+    </div>
+    <div class="col-lg-6 col-md-6 col-sm-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.CustodyAccountingManualId)
+            <button type="button" class="field_long form-control" style="text-align: right" data-toggle="modal" data-target="#custodyManualModal">@Model.CustodyManualForm.Name</button>
+            @Html.ValidationMessageFor(model => model.CustodyAccountingManualId)
+        </div>
+    </div>
+    @if (Model.CustodyAccountingManualId > 0)
+    {
+        <div class="col-lg-6 col-md-6 col-sm-6">
+            <div class="form-group">
+                @Html.Label("رصيد العهدة")
+                @Html.TextBox("bandBalance", Model.CustodyManualForm.NetLyd(), new { @class = "field_long form-control", disabled = "disabled" })
+                @Html.ValidationMessage("")
+            </div>
+        </div>
+    }
+    <div class="col-lg-6 col-md-6 col-sm-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Statement)
+            @Html.TextAreaFor(model => model.Statement, new { @class = "field_area form-control" })
+            @Html.ValidationMessageFor(model => model.Statement)
+        </div>
+    </div>
+</div>
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.CustodyType)
+                @Html.EnumDropDownListFor(model => model.CustodyType, new { @class = "field_menu form-control", onchange = "$(this.form).submit();" })
+                @Html.ValidationMessageFor(model => model.CustodyType)
+            </div>
+        </div>
+        @if (Model.CustodyType == CustodyType.Recover)
+        {
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PaymentMethod)
+                    @Html.EnumDropDownListFor(model => model.PaymentMethod, "--اختر--", new { @class = "field_menu form-control", onchange = "$(this.form).submit();" })
+                    @Html.ValidationMessageFor(model => model.PaymentMethod)
+                </div>
+            </div>
+            string balance;
+            string label;
+            if (Model.PaymentMethod == PaymentMethod.Bond)
+            {
+                balance = "رصيد المصرف";
+                label = "المصرف";
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.BondNumber)
+                        @if (Model.CanChangeBondSequence)
+                        {
+                            @Html.TextBoxFor(model => model.BondNumber, new {@class = "field_text form-control"})
+                        }
+                        else
+                        {
+                            @Html.TextBoxFor(model => model.BondNumber, new {@class = "field_text form-control", disabled = "disabled"})
+                            @Html.HiddenFor(model => model.BondNumber, Model.BondNumber)
+                        }
+                        @if (Model.CreditAccountId > 0 && Model.PaymentMethod == PaymentMethod.Bond)
+                        {
+                            <a href="#" class="field_helper btn btn-sm btn-primary" style="text-align: right" data-toggle="modal" data-target="#bondSequence">تحديث</a>
+                        }
+                        @if (Model.BondNumber == 0 && Model.CreditAccountId > 0 && Model.PaymentMethod == PaymentMethod.Bond)
+                        {
+                            <span class="note">يرجى تحديث أرقام الصك</span>
+                        }
+                        else
+                        {
+                            @Html.ValidationMessageFor(model => model.BondNumber)
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                balance = "رصيد الخزينة";
+                label = "الخزينة";
+            }
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="form-group">
+                    @Html.Label(label)
+                    <button type="button" class="field_button form-control" style="text-align: right" data-toggle="modal" data-target="#creditManualModal">@Model.CreditForm.Name</button>
+                    @Html.ValidationMessageFor(model => model.CreditAccountId)
+                </div>
+            </div>
+            if (Model.CreditAccountId > 0)
+            {
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.Label("Balance", balance)
+                        @Html.TextBox("Balance", Model.CreditForm.NetLyd(), new { @class = "field_text form-control", disabled = "disabled" })
+                    </div>
+                </div>
+            }
+            <div class="modal fade" id="creditManualModal" role="dialog">
+                <div class="modal-dialog">
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title">@label</h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <div class="panel panel-default">
+                                    <div class="panel-body">
+                                        <div class="table-responsive">
+                                            <table style="overflow-x: hidden; max-height: 600px" data-order='[]' class="table table-striped table-bordered table-hover" id="dataTables-example2">
+                                                <thead>
+                                                    <tr>
+                                                        <th width="20%"></th>
+                                                        <th width="20%">الاسم</th>
+                                                        <th width="20%">الرقم</th>
+                                                        <th width="20%">المستوى</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var item in Model.CreditForm.Grid)
+                                                    {
+                                                        <tr class="odd gradeX">
+                                                            <td>
+                                                                @if (Model.CreditForm.IsAnalytical(item.Number))
+                                                                {
+                                                                    @Html.RadioButtonFor(model => model.CreditForm.AccountingManualId, item.AccountingManualId, new { onclick = "hideModal('creditManualModal'); $(this.form).submit();", data_dismiss = "modal" })
+                                                                }
+                                                            </td>
+                                                            <td>@Html.DisplayFor(modelItem => item.ManualName)</td>
+                                                            <td>@Html.DisplayFor(modelItem => item.Number)</td>
+                                                            <td>@Html.DisplayFor(modelItem => item.LevelName)</td>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div> <!-- /.panel-body -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">إغلاق</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @Html.HiddenFor(model => model.CreditForm.AccountingManualId)
+        }
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.CostCenterId)
+                @Html.DropDownListFor(model => model.CostCenterId, new SelectList(Model.CostCenterList, nameof(CostCenterListItem.CostCenterId), nameof(CostCenterListItem.NameWithCode)), "--اختر--", new { @class = "field_menu form-control" })
+                @Html.ValidationMessageFor(model => model.CostCenterId)
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="form-group">
+                @Html.Label("تحميل صور")
+                <input name="uploadedImages" type="file" accept=".jpeg, .jpg, .png" multiple />
+                <input name="upload" type="hidden" id="upload" value="" />
+                <input type="submit" value="upload" onclick="UploadMultiple('upload', 'true');" class="file btn btn-primary btn-outline" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="form-group" style="overflow-y: scroll; max-height: 200px">
+                @foreach (var imageId in Model.ImageIds)
+                {
+                    <div id="image-box-@imageId" class="side_by_side" style="font-size: 10px">
+                        <div id="printarea">
+                            <div id="container">
+                                <div class="image" id="image2">
+                                    <a href="@Url.Action("GetImage", new {id = imageId})" style="width: 200px; height: 120px" data-lightbox="image-1">
+                                        <img height="100" src="@Url.Action("GetImage", new {id = imageId})" alt="" />
+                                    </a>
+                                    <input type="hidden" id="deleteImageId" name="deleteImageId" value="" />
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="DeleteImage(this, 'deleteImageId', '@imageId')" class="btn-link" style="text-decoration: none">حذف</button>
+                    </div>
+                }
+                @for (var i = 0; i < Model.SavedImages.Count; i++)
+                {
+                    var image = Model.SavedImages[i];
+                    var base64 = Convert.ToBase64String(image);
+                    var imgSrc = $"data:image/gif;base64,{base64}";
+                    <div id="image-box2-@i" class="side_by_side" style="font-size: 10px">
+                        <div id="printarea">
+                            <div id="container">
+                                <div class="image" id="image2">
+                                    <a href="@imgSrc" style="width: 200px; height: 120px" data-lightbox="image-1">
+                                        <img height="100" src="@imgSrc" alt="" />
+                                    </a>
+                                    <input type="hidden" id="deleteImageIndex" name="deleteImageIndex" value="" />
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="DeleteImage(this, 'deleteImageIndex', '@i')" class="btn-link" style="text-decoration: none">حذف</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+<fieldset class="almotkaml-fieldset">
+    <legend>التفاصيل</legend>
+    <div class="row">
+        <div class="row">
+            @{Html.EnableClientValidation(false);}
+            @Html.HiddenFor(model => model.DetailForm.GovernmentCustodyDetailId)
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.DetailForm.GrandManualId)
+                    @Html.DropDownListFor(model => model.DetailForm.GrandManualId, new SelectList(Model.AccountingManualList, nameof(AccountingManualListItem.AccountingManualId), nameof(AccountingManualListItem.NameAndNumber)), "--اختر--", new {@class = "field_menu form-control", onchange = "$(this.form).submit();"})
+                    @Html.ValidationMessageFor(model => model.DetailForm.GrandManualId)
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="form-group">
+                    @Html.Label("البند")
+                    <button type="button" class="field_button form-control" style="text-align: right" data-toggle="modal" data-target="#debtManualModal">@Model.DetailForm.DebtManualForm.Name</button>
+                    @Html.ValidationMessageFor(model => model.DetailForm.DebtAccountingManualId)
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.DetailForm.Value)
+                    @Html.TextBoxFor(model => model.DetailForm.Value, new {@class = "field_text form-control"})
+                    @Html.ValidationMessageFor(model => model.DetailForm.Value)
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.DetailForm.AuthorizationId)
+                    @Html.DropDownListFor(model => model.DetailForm.AuthorizationId, new SelectList(Model.DetailForm.AuthorizationList, nameof(AuthorizationListItem.AuthorizationId), nameof(AuthorizationListItem.AuthorizationNumber)), "--خارج الميزانية--", new {@class = "field_menu form-control", onchange = "$(this.form).submit();"})
+                    @Html.ValidationMessageFor(model => model.DetailForm.AuthorizationId)
+                </div>
+            </div>
+            @if (Model.DetailForm.AuthorizationId > 0)
+            {
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.Label("مجموع الاعتمادات المفوض بها")
+                        @Html.TextBox("bandBalance", Model.DetailForm.TotalAuthorizedAmount.ToLyd(), new { @class = "field_text form-control", disabled = "disabled" })
+                        @Html.ValidationMessage("")
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.Label("مجموع المصروفات والارتباطات لتاريخه")
+                        @Html.TextBox("bandBalance", Model.DetailForm.TotalAuthorizationsToDate.ToLyd(), new { @class = "field_text form-control", disabled = "disabled" })
+                        @Html.ValidationMessage("")
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.Label("الرصيد بعد صرف هذا الإذن")
+                        @Html.TextBox("bandBalance", Model.DetailForm.BalanceAfter.ToLyd(), new { @class = "field_text form-control", disabled = "disabled" })
+                        @Html.ValidationMessage("")
+                    </div>
+                </div>
+            }
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.DetailForm.Notes)
+                    @Html.TextAreaFor(model => model.DetailForm.Notes, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.DetailForm.Notes)
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="form-group">
+                    <input name="save" type="hidden" id="save" value="" />
+                    <button type="button" class="btn btn-warning" onclick="SendValueAjax(this, 'save', 'true')">حفظ</button>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="panel panel-default">
+                <div class="panel-body">
+                    <div class="table-responsive ">
+                        <table style="overflow-x: hidden; max-height: 600px" data-order='[]' class="table table-striped table-bordered table-hover" id="dataTables-example">
+                            <thead>
+                            <tr>
+                                <th>الباب</th>
+                                <th>البند</th>
+                                <th>القيمة</th>
+                                <th>رقم التفويض</th>
+                                <th width="20%">ملاحظات</th>
+                                @if (Model.CanSubmit)
+                                {
+                                    <th>تعديل</th>
+                                    <th>حذف</th>
+                                }
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @{
+                                decimal totalValue = 0;
+                            }
+                            @foreach (var item in Model.DetailForm.DetailsGrid)
+                            {
+                                totalValue += item.Value;
+                                <tr class="odd gradeX">
+                                    <td>@Html.DisplayFor(modelItem => item.GrandAccountName)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.DebtAccountName)</td>
+                                    <td>@item.Value.ToLyd()</td>
+                                    <td>@Html.DisplayFor(modelItem => item.AuthorizationNumber)</td>
+                                    <td title="@item.Note">@item.Note.Ellipsis()</td>
+                                    @if (Model.CanSubmit)
+                                    {
+                                        <td>
+                                            <button name="editDetailId" value="@item.GovernmentCustodyDetailId" class="btn btn-info">تعديل</button>
+                                        </td>
+                                        <td>
+                                            @Html.Partial("_DeleteDialog", new DeleteDialog("DetailId", item.GovernmentCustodyDetailId))
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                            </tbody>
+                            <tfoot>
+                            <tr style="text-align: right">
+                                <th></th>
+                                <th>المجموع : </th>
+                                <th>
+                                    @totalValue.ToLyd()
+                                </th>
+                            </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div> <!-- /.panel-body -->
+            </div>
+        </div>
+    </div>
+</fieldset>
+
+</div>
+
+<div class="modal fade" id="fakeManualModal" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">البند الرئيسي</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="panel panel-default">
+                        <div class="panel-body">
+                            <div class="table-responsive">
+                                <table style="overflow-x: hidden; max-height: 600px" data-order='[]' class="table table-striped table-bordered table-hover" id="dataTables-example3">
+                                    <thead>
+                                    <tr>
+                                        <th width="20%"></th>
+                                        <th width="20%">الاسم</th>
+                                        <th width="20%">الرقم</th>
+                                        <th width="20%">المستوى</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    @foreach (var item in Model.FakeManualForm.Grid)
+                                    {
+                                        <tr class="odd gradeX">
+                                            <td>
+                                                @if (Model.FakeManualForm.IsAnalytical(item.Number))
+                                                {
+                                                    @Html.RadioButtonFor(model => model.FakeManualForm.AccountingManualId, item.AccountingManualId, new { onclick = "hideModal('fakeManualModal'); $(this.form).submit();", data_dismiss = "modal" })
+                                                }
+                                            </td>
+                                            <td>@Html.DisplayFor(modelItem => item.ManualName)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.Number)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.LevelName)</td>
+                                        </tr>
+                                    }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div> <!-- /.panel-body -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">إغلاق</button>
+            </div>
+        </div>
+    </div>
+</div>
+@Html.HiddenFor(model => model.FakeManualForm.AccountingManualId)
+
+<div class="modal fade" id="custodyManualModal" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">صاحب العهدة</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="panel panel-default">
+                        <div class="panel-body">
+                            <div class="table-responsive">
+                                <table style="overflow-x: hidden; max-height: 600px" data-order='[]' class="table table-striped table-bordered table-hover" id="dataTables-example4">
+                                    <thead>
+                                    <tr>
+                                        <th width="20%"></th>
+                                        <th width="20%">الاسم</th>
+                                        <th width="20%">الرقم</th>
+                                        <th width="20%">المستوى</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    @foreach (var item in Model.CustodyManualForm.Grid)
+                                    {
+                                        <tr class="odd gradeX">
+                                            <td>
+                                                @if (Model.CustodyManualForm.IsAnalytical(item.Number))
+                                                {
+                                                    @Html.RadioButtonFor(model => model.CustodyManualForm.AccountingManualId, item.AccountingManualId, new {onclick = "hideModal('custodyManualModal'); $(this.form).submit();", data_dismiss = "modal"})
+                                                }
+                                            </td>
+                                            <td>@Html.DisplayFor(modelItem => item.ManualName)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.Number)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.LevelName)</td>
+                                        </tr>
+                                    }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div> <!-- /.panel-body -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">إغلاق</button>
+            </div>
+        </div>
+    </div>
+</div>
+@Html.HiddenFor(model => model.CustodyManualForm.AccountingManualId)
+
+<div class="modal fade" id="debtManualModal" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">البند</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="panel panel-default">
+                        <div class="panel-body">
+                            <div class="table-responsive">
+                                <table style="overflow-x: hidden; max-height: 600px" data-order='[]' class="table table-striped table-bordered table-hover" id="dataTables-example5">
+                                    <thead>
+                                    <tr>
+                                        <th width="20%"></th>
+                                        <th width="20%">الاسم</th>
+                                        <th width="20%">الرقم</th>
+                                        <th width="20%">المستوى</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    @foreach (var item in Model.DetailForm.DebtManualForm.Grid)
+                                    {
+                                        <tr class="odd gradeX">
+                                            <td>
+                                                @if (Model.DetailForm.DebtManualForm.IsAnalytical(item.Number))
+                                                {
+                                                    @Html.RadioButtonFor(model => model.DetailForm.DebtManualForm.AccountingManualId, item.AccountingManualId, new {onclick = "hideModal('debtManualModal'); $(this.form).submit();", data_dismiss = "modal"})
+                                                }
+                                            </td>
+                                            <td>@Html.DisplayFor(modelItem => item.ManualName)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.Number)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.LevelName)</td>
+                                        </tr>
+                                    }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div> <!-- /.panel-body -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">إغلاق</button>
+            </div>
+        </div>
+    </div>
+</div>
+@Html.HiddenFor(model => model.DetailForm.DebtManualForm.AccountingManualId)
+
+<div class="modal fade" id="bondSequence" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">تحديث تسلسل أرقام الصك لحساب : @Model.CreditForm.Name</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <div class="panel panel-default">
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-lg-3 col-md-4 col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.BondBeginSequence)
+                                        @Html.TextBoxFor(model => model.BondBeginSequence, new { @class = "field_number form-control" })
+                                        @Html.ValidationMessageFor(model => model.BondBeginSequence)
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-4 col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.BondEndSequence)
+                                        @Html.TextBoxFor(model => model.BondEndSequence, new { @class = "field_number form-control" })
+                                        @Html.ValidationMessageFor(model => model.BondEndSequence)
+                                    </div>
+                                </div>
+                            </div>
+                        </div> <!-- /.panel-body -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">إغلاق</button>
+                <button name="changeSequence" value="changeSequence" class="btn btn-warning" onclick="return confirmChangeSequence();" data_dismiss="modal">تحديث</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function confirmChangeSequence() {
+        if (!confirm("هل أنت متأكد من أنك تريد تحديث أرقام الصك ؟"))
+            return false;
+
+        hideModal('bondSequence');
+        $(this.form).submit();
+
+        return true;
+    }
+
+    $(document).ready(function () {
+        $('#dataTables-example7').DataTable({
+            "footerCallback": function () {
+                var api = this.api();
+
+                // Remove the formatting to get integer data for summation
+                var intVal = function (i) {
+                    return typeof i === 'string' ?
+                        i.replace(/[\$,]/g, '') * 1 :
+                        typeof i === 'number' ?
+                        i : 0;
+                };
+
+                // Total over all pages
+               
+
+                var total2 = api
+                    .column(1)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                // Update footer
+               
+                $(api.column(1).footer()).html(
+                    total2
+                );
+            }
+        });
+    });
+</script>

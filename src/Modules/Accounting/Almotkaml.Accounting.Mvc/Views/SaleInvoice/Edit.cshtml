@@ -1,0 +1,108 @@
+﻿@model SaleInvoiceFormModel
+@using Almotkaml.Accounting
+
+@{
+    ViewBag.Title = "تعديل فاتورة المبيعات ";
+}
+
+@using (Ajax.BeginForm(null, null, new AjaxOptions()
+{
+    UpdateTargetId = "ajax-form",
+    OnSuccess = "RedirectToEdit()",
+    OnBegin = "OnBegin()",
+    LoadingElementId = "divLoading"
+}, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <fieldset class="no-border">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        @ViewBag.Title
+                    </div>
+                    <div id="ajax-form">
+                        @Html.Partial("_Form", Model, ViewData)
+                    </div>
+                    <br />
+                    <div class="panel-body">
+                        <div class="col-lg-12">
+                            <div>
+                                @Html.AjaxNote()
+                            </div>
+                            <div class="form-group">
+                                @if (Model.CanSubmit)
+                                {
+                                    <input name="save" type="hidden" id="save" value="" />
+                                    <button type="button" class="btn btn-warning" onclick="SendValueAjax(this, 'save', 'true')">حفظ</button>
+                                }
+                                @*@if (Model.CanClose)
+                                {
+                                    if (Model.AdminApproval == ApprovementType.Approval &&
+                                        Model.ReferencesApproval == ApprovementType.Approval &&
+                                        Model.TreasuryApproval == ApprovementType.Approval)
+                                    {
+                                        <input type="button" value="إقفال" name="closeDialog" class="btn btn-danger" data-toggle="modal" data-target="#closeModal" />
+
+                                    }
+                                }*@
+                                @*add by ali alherbade 7-3-2019*@
+                                @*@if (Model.GovernmentBill_AdminApproval)
+                                {
+                                    <input type="button" value="اعتماد الادارة" name="AdminApproval" class="btn btn-danger" data-toggle="modal" data-target="#approvalModal" />
+                                    <input type="button" class="btn btn-danger"  data-toggle="modal" data-target="#deleteModal"  value="إلغاءالصك"/>
+                                }
+                                
+                                @if (Model.AdminApproval == ApprovementType.Approval )
+                                {
+                                    if (Model.GovernmentBill_ReferencesApproval)
+                                    {
+                                    <input type="button" value="اعتماد المراجع" name="ReferencesApproval" class="btn btn-danger" data-toggle="modal" data-target="#referencesApprovallModal" />
+                                    }   
+                                }
+                                
+                                @if (Model.AdminApproval == ApprovementType.Approval  && Model.ReferencesApproval == ApprovementType.Approval)
+                                {
+                                    if (Model.GovernmentBill_TreasuryApproval)
+                                    {
+                                    <input type="button" value="اعتماد الخزينة" name="TreasuryApproval" class="btn btn-danger" data-toggle="modal" data-target="#treasuryApprovalModal" />
+                                    }
+                                }*@
+                                @*end*@
+                                @Html.ActionLink("طباعة", "SaleInvoiceReportById", "BillBondReport", new { id = Model.saleinvoiceId },
+                               new { @class = "btn btn-primary", target = "_blank" })
+
+                                @Html.ActionLink("الرجوع إلى القائمة", nameof(SaleInvoiceController.Index), null, new { @class = "turn_back btn btn-info" })
+                            
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- /.panel -->
+            </div>
+        </div>
+    </fieldset>
+
+    <div id="closeModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">إقفال إذن الصرف</h4>
+                </div>
+                <div class="modal-body">
+                    <p>هل أنت متأكد من أنك تريد إقفال إذن الصرف ؟</p>
+                    <p>محلاظة : لن تمم عملية الاقفال الا با عتماد المدير - المراجع - الخزنية.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">إلغاء</button>
+                    <button name="close" value="close" class="btn btn-danger" onclick="hideModal('closeModal')">تأكيد الإقفال</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+ }

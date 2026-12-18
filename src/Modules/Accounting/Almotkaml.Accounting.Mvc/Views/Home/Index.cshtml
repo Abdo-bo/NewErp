@@ -1,0 +1,347 @@
+﻿@using Almotkaml.Accounting
+@model HomeModel
+@{
+    ViewBag.Title = "الرئيسية";
+    var settings = Html.GetSettings();
+
+    var billCashUrl = settings.GovernmentShapeBill
+        ? Url.Action("Index", "GovernmentBill", new { paymentMethod = PaymentMethod.Cash })
+        : Url.Action("Index", "BillCash");
+
+    var billBondUrl = settings.GovernmentShapeBill
+        ? Url.Action("Index", "GovernmentBill", new { paymentMethod = PaymentMethod.Bond })
+        : Url.Action("Index", "BillBond");
+
+    //add by ali alherbade 7-7-2019
+    var adminApprovalUrl = settings.GovernmentShapeBill
+        ? Url.Action("ApprovalIndex", "GovernmentBill", new { approvementType = ApprovementType.adminApproval})
+        : Url.Action("Index", "BillBond");
+
+    var referencesApprovalUrl = settings.GovernmentShapeBill
+        ? Url.Action("ApprovalIndex", "GovernmentBill", new { approvementType = ApprovementType.referencesApproval })
+        : Url.Action("Index", "BillBond");
+
+    var treasuryApprovalUrl = settings.GovernmentShapeBill
+        ? Url.Action("ApprovalIndex", "GovernmentBill", new { approvementType = ApprovementType.treasuryApproval })
+        : Url.Action("Index", "BillBond");
+    //
+    var custodyUrl = settings.GovernmentShapeBill
+? Url.Action("Index", "GovernmentCustody")
+: Url.Action("Index", "Custody");
+}
+
+<br />
+<div class="row">
+    <div class="col-lg-3 col-md-6">
+        @Html.Label("مستندات بانتظار الموافقة :")
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-3 col-md-6">
+        <div class="panel panel-yellow">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <i class="fa fa-credit-card fa-5x"></i>
+                    </div>
+                    <div class="col-xs-9 text-left">
+                        <div class="huge">@Model.BillCashes</div>
+                        <div>مصروفات نقدية</div>
+                    </div>
+                </div>
+            </div>
+            <a href="@billCashUrl">
+                <div class="panel-footer">
+                    <span class="pull-right">عرض التفاصيل</span>
+                    <span class="pull-left"><i class="fa fa-arrow-circle-left"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="panel panel-red">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <i class="fa fa-list-alt fa-5x"></i>
+                    </div>
+                    <div class="col-xs-9 text-left">
+                        <div class="huge">@Model.BillBonds</div>
+                        <div>مصروفات بالصك</div>
+                    </div>
+                </div>
+            </div>
+            <a href="@billBondUrl">
+                <div class="panel-footer">
+                    <span class="pull-right">عرض التفاصيل</span>
+                    <span class="pull-left"><i class="fa fa-arrow-circle-left"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+    @*//////*@
+    @if (Model.GovernmentBill_ReferencesApproval)
+    {
+        <div class="col-lg-3 col-md-6">
+            <div class="panel panel-green">
+                <div class="panel-heading">
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <i class="fa fa-credit-card fa-5x"></i>
+                        </div>
+                        <div class="col-xs-9 text-left">
+                            <div class="huge">@Model.referencesApproval</div>
+                            <div>اعتماد المراجع</div>
+                        </div>
+                    </div>
+                </div>
+                <a href="@referencesApprovalUrl">
+                    <div class="panel-footer">
+                        <span class="pull-right">عرض التفاصيل</span>
+                        <span class="pull-left"><i class="fa fa-arrow-circle-left"></i></span>
+                        <div class="clearfix"></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    }
+    
+    @if (Model.GovernmentBill_AdminApproval)
+    {
+        <div class="col-lg-3 col-md-6">
+            <div class="panel panel-yellow">
+                <div class="panel-heading">
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <i class="fa fa-credit-card fa-5x"></i>
+                        </div>
+                        <div class="col-xs-9 text-left">
+                            <div class="huge">@Model.adminApproval</div>
+                            <div>اعتماد المدير</div>
+                        </div>
+                    </div>
+                </div>
+                <a href="@adminApprovalUrl">
+                    <div class="panel-footer">
+                        <span class="pull-right">عرض التفاصيل</span>
+                        <span class="pull-left"><i class="fa fa-arrow-circle-left"></i></span>
+                        <div class="clearfix"></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    }
+    
+    @if (Model.GovernmentBill_TreasuryApproval)
+    {
+        <div class="col-lg-3 col-md-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <i class="fa fa-credit-card fa-5x"></i>
+                        </div>
+                        <div class="col-xs-9 text-left">
+                            <div class="huge">@Model.treasuryApproval</div>
+                            <div>اعتماد الخزينة</div>
+                        </div>
+                    </div>
+                </div>
+                <a href="@treasuryApprovalUrl">
+                    <div class="panel-footer">
+                        <span class="pull-right">عرض التفاصيل</span>
+                        <span class="pull-left"><i class="fa fa-arrow-circle-left"></i></span>
+                        <div class="clearfix"></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    }
+
+    @*/////*@
+    <div class="col-lg-3 col-md-6">
+        <div class="panel panel-green">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <i class="fa fa-money fa-5x"></i>
+                    </div>
+                    <div class="col-xs-9 text-left">
+                        <div class="huge">@Model.ReceiptCashes</div>
+                        <div>مقبوضات نقدية</div>
+                    </div>
+                </div>
+            </div>
+            <a href="@Url.Action("Index", "ReceiptCash")">
+                <div class="panel-footer">
+                    <span class="pull-right">عرض التفاصيل</span>
+                    <span class="pull-left"><i class="fa fa-arrow-circle-left"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <i class="fa fa-th-large fa-5x"></i>
+                    </div>
+                    <div class="col-xs-9 text-left">
+                        <div class="huge">@Model.ReceiptBonds</div>
+                        <div>مقبوضات بالصك</div>
+                    </div>
+                </div>
+            </div>
+            <a href="@Url.Action("Index", "ReceiptBond")">
+                <div class="panel-footer">
+                    <span class="pull-right">عرض التفاصيل</span>
+                    <span class="pull-left"><i class="fa fa-arrow-circle-left"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="panel panel-warning">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <i class="fa fa-handshake-o fa-5x"></i>
+                    </div>
+                    <div class="col-xs-9 text-left">
+                        <div class="huge">@Model.Custodies</div>
+                        <div>عهد</div>
+                    </div>
+                </div>
+            </div>
+            <a href="@custodyUrl">
+                <div class="panel-footer">
+                    <span class="pull-right">عرض التفاصيل</span>
+                    <span class="pull-left"><i class="fa fa-arrow-circle-left"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="panel panel-danger">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <i class="fa fa-link fa-5x"></i>
+                    </div>
+                    <div class="col-xs-9 text-left">
+                        <div class="huge">@Model.ManualEntries</div>
+                        <div>قيود يدوية</div>
+                    </div>
+                </div>
+            </div>
+            <a href="@Url.Action("Index", "ManualEntry")">
+                <div class="panel-footer">
+                    <span class="pull-right">عرض التفاصيل</span>
+                    <span class="pull-left"><i class="fa fa-arrow-circle-left"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="panel panel-success">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <i class="fa fa-random fa-5x"></i>
+                    </div>
+                    <div class="col-xs-9 text-left">
+                        <div class="huge">@Model.AutoEntries</div>
+                        <div>قيود أوتوماتيكية</div>
+                    </div>
+                </div>
+            </div>
+            <a href="@Url.Action("Index", "ExternalEntry")">
+                <div class="panel-footer">
+                    <span class="pull-right">عرض التفاصيل</span>
+                    <span class="pull-left"><i class="fa fa-arrow-circle-left"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="panel panel-info">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <i class="fa fa-spinner fa-5x"></i>
+                    </div>
+                    <div class="col-xs-9 text-left">
+                        <div class="huge">@Model.UnReconciliated</div>
+                        <div>صكوك بانتظار التسوية</div>
+                    </div>
+                </div>
+            </div>
+            <a href="@Url.Action("Index", "BankReconciliation")">
+                <div class="panel-footer">
+                    <span class="pull-right">عرض التفاصيل</span>
+                    <span class="pull-left"><i class="fa fa-arrow-circle-left"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="panel panel-danger">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <i class="fa fa-file-archive-o fa-5x"></i>
+                    </div>
+                    <div class="col-xs-9 text-left">
+                        <div class="huge">@Model.ManualEntries</div>
+                        <div>الأرشيف</div>
+                    </div>
+                </div>
+            </div>
+            <a href="@Url.Action("Index", "Archive")">
+                <div class="panel-footer">
+                    <span class="pull-right">عرض التفاصيل</span>
+                    <span class="pull-left"><i class="fa fa-arrow-circle-left"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+@*<div class="row">
+        <div class="col-lg-8">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <i class="fa fa-bar-chart-o fa-fw"></i> أنشطة الفروع لهذه السنة
+                    <div class="pull-right">
+                    </div>
+                </div>
+                <!-- /.panel-heading -->
+                <div dir="ltr" class="panel-body">
+                    <div id="morris-area-chart">
+                    </div>
+                </div>
+                <!-- /.panel-body -->
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <i class="fa fa-bar-chart-o fa-fw"></i> المستندات لهذا اليوم
+                </div>
+                <div class="panel-body">
+                    <div id="morris-donut-chart"></div>
+                    <a href="#" class="btn btn-default btn-block">عرض التفاصيل</a>
+                </div>
+                <!-- /.panel-body -->
+            </div>
+        </div>
+    </div>*@

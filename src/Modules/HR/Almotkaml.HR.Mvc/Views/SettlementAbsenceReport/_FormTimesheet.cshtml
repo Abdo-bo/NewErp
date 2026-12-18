@@ -1,0 +1,69 @@
+﻿@using System.Web.Mvc.Html
+@model SettlementAbsenceReportModel
+@{
+    ViewBag.Title = "كشف صحائف الدوام";
+}
+
+@Html.AntiForgeryToken()
+@Html.SavedModel(Model)
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="panel panel-default">
+            <div class="panel-heading">البحث</div>
+            <div class="panel-body">
+                <fieldset>
+                    <legend>بحث</legend>
+                    <div class="panel-body">
+                        <div>
+                            @Html.AjaxNote()
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ReportType, new { @class = "control-label" })
+                                    @Html.EnumDropDownListFor(model => model.ReportType, new { @class = "field_menu form-control", onchange = "$(this.form).submit()" })
+                                    @Html.ValidationMessageFor(model => model.ReportType, null, new { @class = "has_error" })
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DateFrom)
+                                    @Html.DatePickerFor(model => model.DateFrom)
+                                    @Html.ValidationMessageFor(model => model.DateFrom)
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DateTo)
+                                    @Html.DatePickerFor(model => model.DateTo)
+                                    @Html.ValidationMessageFor(model => model.DateTo)
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.AbsenceType, new { @class = "control-label" })
+                                    @Html.EnumDropDownListFor(model => model.AbsenceType, "--اختر--", new { @class = "field_menu form-control" })
+                                    @Html.ValidationMessageFor(model => model.AbsenceType, null, new { @class = "has_error" })
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <input id="reportType" type="hidden" name="reportType" value="" />
+
+                                    <input name="print" type="submit" value="طباعة" class="btn btn-info" onclick="this.form.submit()" />
+                                    <input name="solidarityFund" type="button" value="تصدير  الى الأكسل" class="btn btn-success" onclick="SendValue(this, 'reportType', 'ExportELReport' )" />
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /.panel -->

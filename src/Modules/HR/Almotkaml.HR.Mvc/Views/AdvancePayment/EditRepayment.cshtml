@@ -1,0 +1,18 @@
+﻿@model AdvancePaymentModel
+
+@{
+    ViewBag.Title = "تسديد السلفة";
+}
+
+@using (Ajax.BeginForm(new AjaxOptions()
+{
+    UpdateTargetId = "ajax-form",
+    OnSuccess = "RedirectToIndex()",
+    OnBegin = "OnBegin()",
+    LoadingElementId = "divLoading"
+}))
+{
+    <div id="ajax-form">
+        @Html.Partial("_FormRepayment", Model, ViewData)
+    </div>
+}

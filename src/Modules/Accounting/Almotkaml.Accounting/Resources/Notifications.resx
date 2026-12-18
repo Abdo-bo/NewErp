@@ -1,0 +1,432 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccountingLevel_Create" xml:space="preserve">
+    <value>قام بإضافة مستوى محاسبي جديد</value>
+  </data>
+  <data name="AccountingLevel_Delete" xml:space="preserve">
+    <value>قام بحذف مستوى محاسبي</value>
+  </data>
+  <data name="AccountingLevel_Edit" xml:space="preserve">
+    <value>قام بتعديل مستوى محاسبي</value>
+  </data>
+  <data name="AccountingManual_Create" xml:space="preserve">
+    <value>قام بإضافة حساب جديد</value>
+  </data>
+  <data name="AccountingManual_Delete" xml:space="preserve">
+    <value>قام بحذف حساب</value>
+  </data>
+  <data name="AccountingManual_Edit" xml:space="preserve">
+    <value>قام بتعديل حساب</value>
+  </data>
+  <data name="AccountingManual_EditYear" xml:space="preserve">
+    <value>قام بتعديل سنة الحساب</value>
+  </data>
+  <data name="AssetGroup_Create" xml:space="preserve">
+    <value>قام بإضافة تصنيفات أصول جديدة</value>
+  </data>
+  <data name="AssetGroup_Delete" xml:space="preserve">
+    <value>قام بحذف تصنيف أصول</value>
+  </data>
+  <data name="AssetGroup_Edit" xml:space="preserve">
+    <value>قام بتعديل تصنيف أصول</value>
+  </data>
+  <data name="AssetReport_CreateEntry" xml:space="preserve">
+    <value>قام بإضافة قيد إهلاك</value>
+  </data>
+  <data name="Asset_Create" xml:space="preserve">
+    <value>قام بإضافة أصل جديد</value>
+  </data>
+  <data name="Asset_Delete" xml:space="preserve">
+    <value>قام بحذف أصل</value>
+  </data>
+  <data name="Asset_Edit" xml:space="preserve">
+    <value>قام بتعديل أصل</value>
+  </data>
+  <data name="AuthorizationTransfer_Create" xml:space="preserve">
+    <value>قام بإضافة حركة مناقلة في التفويضات</value>
+  </data>
+  <data name="AuthorizationTransfer_Delete" xml:space="preserve">
+    <value>قام بحذف مناقلة في التفويضات</value>
+  </data>
+  <data name="AuthorizationTransfer_Edit" xml:space="preserve">
+    <value>قام بتعديل مناقلة في التفويضات</value>
+  </data>
+  <data name="Authorization_Create" xml:space="preserve">
+    <value>قام بإضافة تفويض جديد</value>
+  </data>
+  <data name="Authorization_Delete" xml:space="preserve">
+    <value>قام بحذف تفويض</value>
+  </data>
+  <data name="Authorization_Edit" xml:space="preserve">
+    <value>قام بتعديل تفويض</value>
+  </data>
+  <data name="BankReconciliationReport_Edit" xml:space="preserve">
+    <value>قامة بتحديث التسويات المصرفية</value>
+  </data>
+  <data name="BankReconciliation_Create" xml:space="preserve">
+    <value>قام بإضافة سجلات تسوية</value>
+  </data>
+  <data name="BankReconciliation_Delete" xml:space="preserve">
+    <value>قام بحذف سجلات تسوية</value>
+  </data>
+  <data name="BankReconciliation_Edit" xml:space="preserve">
+    <value>قام بتعديل سجلات تسوية</value>
+  </data>
+  <data name="BillBondApproval" xml:space="preserve">
+    <value>قام باعتماد اذن الصرف</value>
+  </data>
+  <data name="BillBond_ChangeSequence" xml:space="preserve">
+    <value>قام بتحديث تسلسل أرقام الصكوك</value>
+  </data>
+  <data name="BillBond_Close" xml:space="preserve">
+    <value>قام بإقفال إذن صرف بالصك</value>
+  </data>
+  <data name="BillBond_Create" xml:space="preserve">
+    <value>قام بإضافة إذن صرف بالصك</value>
+  </data>
+  <data name="BillBond_Delete" xml:space="preserve">
+    <value>قام بحذف إذن صرف بالصك</value>
+  </data>
+  <data name="BillBond_Edit" xml:space="preserve">
+    <value>قام بتعديل إذن صرف بالصك</value>
+  </data>
+  <data name="BillBond_EditDate" xml:space="preserve">
+    <value>قام بتعديل تاريخ إذن الصرف (صك)</value>
+  </data>
+  <data name="BillCash_Close" xml:space="preserve">
+    <value>قام بإقفال إذن صرف (نقدي)</value>
+  </data>
+  <data name="BillCash_Create" xml:space="preserve">
+    <value>قام بإضافة إذن صرف (نقدي)</value>
+  </data>
+  <data name="BillCash_Delete" xml:space="preserve">
+    <value>قام بحذف إذن صرف (نقدي)</value>
+  </data>
+  <data name="BillCash_Edit" xml:space="preserve">
+    <value>قام بتعديل إذن صرف (نقدي)</value>
+  </data>
+  <data name="BillCash_EditDate" xml:space="preserve">
+    <value>قام بتعديل تاريخ إذن صرف (نقدي)</value>
+  </data>
+  <data name="CanceledBondsTemp_close" xml:space="preserve">
+    <value>قام بإقفال مذكرة إلغاء صك</value>
+  </data>
+  <data name="ClosedBill_Deport" xml:space="preserve">
+    <value>قام بترحيل إذن الصرف كقيد</value>
+  </data>
+  <data name="ClosedBill_Reopen" xml:space="preserve">
+    <value>قام بإلغاء قفل إذن صرف</value>
+  </data>
+  <data name="ClosedCustody_Deport" xml:space="preserve">
+    <value>قام بترحيل عهدة كقيد</value>
+  </data>
+  <data name="ClosedCustody_Reopen" xml:space="preserve">
+    <value>قام بإلغاء قفل عهدة</value>
+  </data>
+  <data name="ClosedReceipt_Deport" xml:space="preserve">
+    <value>قام بترحيل سند قبض كقيد</value>
+  </data>
+  <data name="ClosedReceipt_Reopen" xml:space="preserve">
+    <value>قام بإلغاء قفل سند قبض</value>
+  </data>
+  <data name="ClosingEntry_Save" xml:space="preserve">
+    <value>قام بتحديث قيد الإقفال</value>
+  </data>
+  <data name="CompanyInfo_Update" xml:space="preserve">
+    <value>قام بتعديل بيانات الجهة</value>
+  </data>
+  <data name="CostCenter_Create" xml:space="preserve">
+    <value>قام بإضافة مركز تكلفة</value>
+  </data>
+  <data name="CostCenter_Delete" xml:space="preserve">
+    <value>قام بحذف مركز تكلفة</value>
+  </data>
+  <data name="CostCenter_Edit" xml:space="preserve">
+    <value>قام بتعديل مركز تكلفة</value>
+  </data>
+  <data name="Custody_Close" xml:space="preserve">
+    <value>قام بإقفال عهدة</value>
+  </data>
+  <data name="Custody_Create" xml:space="preserve">
+    <value>قام بإضافة عهدة</value>
+  </data>
+  <data name="Custody_Delete" xml:space="preserve">
+    <value>قام بحذف عهدة</value>
+  </data>
+  <data name="Custody_Edit" xml:space="preserve">
+    <value>قام بتعديل عهدة</value>
+  </data>
+  <data name="Custody_EditDate" xml:space="preserve">
+    <value>قام بتحديث تاريخ العهدة</value>
+  </data>
+  <data name="DeportedEntry_CanReDeport" xml:space="preserve">
+    <value>قام بإلغاء ترحيل</value>
+  </data>
+  <data name="EstimatedBudget_Create" xml:space="preserve">
+    <value>قام بإضافة سجل جديد في الميزانيات</value>
+  </data>
+  <data name="EstimatedBudget_Delete" xml:space="preserve">
+    <value>قام بحذف سجل في الميزانيات</value>
+  </data>
+  <data name="EstimatedBudget_Edit" xml:space="preserve">
+    <value>قام بتعديل سجل في الميزانيات</value>
+  </data>
+  <data name="ExternalEntry_Deport" xml:space="preserve">
+    <value>قام بترحيل مستند كقيد</value>
+  </data>
+  <data name="ExternalEntry_Reopen" xml:space="preserve">
+    <value>قام بإلغاء قفل مستند</value>
+  </data>
+  <data name="FiscalYear_Close" xml:space="preserve">
+    <value>قام بإغلاق سنة مالية</value>
+  </data>
+  <data name="FiscalYear_Create" xml:space="preserve">
+    <value>قام بإضافة سنة مالية جديدة</value>
+  </data>
+  <data name="FiscalYear_Delete" xml:space="preserve">
+    <value>قام بحذف سنة مالية</value>
+  </data>
+  <data name="FiscalYear_Reopen" xml:space="preserve">
+    <value>قام بإعادة فتح سنة مالية</value>
+  </data>
+  <data name="GovernmentBill_ChangeSequence" xml:space="preserve">
+    <value>قام بتحديث تسلسل أرقام الصكوك</value>
+  </data>
+  <data name="GovernmentBill_Close" xml:space="preserve">
+    <value>قام بإقفال إذن صرف</value>
+  </data>
+  <data name="GovernmentBill_Create" xml:space="preserve">
+    <value>قام بإضافة إذن صرف جديد</value>
+  </data>
+  <data name="GovernmentBill_Delete" xml:space="preserve">
+    <value>قام بحذف إذن صرف</value>
+  </data>
+  <data name="GovernmentBill_Edit" xml:space="preserve">
+    <value>قام بتعديل إذن صرف</value>
+  </data>
+  <data name="GovernmentBill_EditDate" xml:space="preserve">
+    <value>قام بتعديل تاريخ إذن الصرف</value>
+  </data>
+  <data name="GovernmentCustody_ChangeSequence" xml:space="preserve">
+    <value>قام بتعديل تسلسل أرقام الصكوك</value>
+  </data>
+  <data name="GovernmentCustody_Close" xml:space="preserve">
+    <value>قام بإقفال مستند (عهدة)</value>
+  </data>
+  <data name="GovernmentCustody_Create" xml:space="preserve">
+    <value>قام بإضافة عهدة</value>
+  </data>
+  <data name="GovernmentCustody_Delete" xml:space="preserve">
+    <value>قام بحذف عهدة</value>
+  </data>
+  <data name="GovernmentCustody_Edit" xml:space="preserve">
+    <value>قام بتعديل عهدة</value>
+  </data>
+  <data name="GovernmentCustody_EditDate" xml:space="preserve">
+    <value>قام بتحديث تاريخ العهدة</value>
+  </data>
+  <data name="GovernmentSalariesBill_Approve" xml:space="preserve">
+    <value>قام باعتماد اذن صرف المرتبات</value>
+  </data>
+  <data name="GovernmentSalariesBill_Delete" xml:space="preserve">
+    <value>قام بحذف اذن صرف مرتبات</value>
+  </data>
+  <data name="ManualEntry_ChangeSequence" xml:space="preserve">
+    <value>قام بتحديث تسلسل أرقام الصكوك</value>
+  </data>
+  <data name="ManualEntry_Create" xml:space="preserve">
+    <value>قام بإضافة قيد يدوي جديد</value>
+  </data>
+  <data name="ManualEntry_Delete" xml:space="preserve">
+    <value>قام بحذف قيد يدوي</value>
+  </data>
+  <data name="ManualEntry_Deport" xml:space="preserve">
+    <value>قام بترحيل قيد يدوي</value>
+  </data>
+  <data name="ManualEntry_Edit" xml:space="preserve">
+    <value>قام بتعديل قيد يدوي</value>
+  </data>
+  <data name="ManualEntry_InsertNumber" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ReceiptBond_Close" xml:space="preserve">
+    <value>قام بإقفال سند قبض (صك)</value>
+  </data>
+  <data name="ReceiptBond_Create" xml:space="preserve">
+    <value>قام بإضافة سند قبض (صك)</value>
+  </data>
+  <data name="ReceiptBond_Delete" xml:space="preserve">
+    <value>قام بحذف سند قبض (صك)</value>
+  </data>
+  <data name="ReceiptBond_Edit" xml:space="preserve">
+    <value>قام بتعديل سند قبض (صك)</value>
+  </data>
+  <data name="ReceiptBond_EditDate" xml:space="preserve">
+    <value>قام بتعديل تاريخ سند القبض (صك)</value>
+  </data>
+  <data name="ReceiptCash_Close" xml:space="preserve">
+    <value>قام بإقفال سند قبض (نقدي)</value>
+  </data>
+  <data name="ReceiptCash_Create" xml:space="preserve">
+    <value>قام بإضافة سند قبض (نقدي)</value>
+  </data>
+  <data name="ReceiptCash_Delete" xml:space="preserve">
+    <value>قام بحذف سند قبض (نقدي)</value>
+  </data>
+  <data name="ReceiptCash_Edit" xml:space="preserve">
+    <value>قام بتعديل سند قبض (نقدي)</value>
+  </data>
+  <data name="ReceiptCash_EditDate" xml:space="preserve">
+    <value>قام بتعديل تاريخ سند القبض (نقدي)</value>
+  </data>
+  <data name="Revenues_Close" xml:space="preserve">
+    <value>قام بإقفال إيراد</value>
+  </data>
+  <data name="Revenues_Create" xml:space="preserve">
+    <value>قام بإضافة إيراد جديد</value>
+  </data>
+  <data name="Revenues_Delete" xml:space="preserve">
+    <value>قام بحذف إيراد</value>
+  </data>
+  <data name="Revenues_Edit" xml:space="preserve">
+    <value>قام بتعديل بيانات إيراد</value>
+  </data>
+  <data name="Setting_Update" xml:space="preserve">
+    <value>قام بتعديل إعدادات المنظومة</value>
+  </data>
+  <data name="UserGroup_Create" xml:space="preserve">
+    <value>قام بإضافة مجموعة صلاحيات جديدة</value>
+  </data>
+  <data name="UserGroup_Delete" xml:space="preserve">
+    <value>قام بحذف مجموعة صلاحيات</value>
+  </data>
+  <data name="UserGroup_Edit" xml:space="preserve">
+    <value>قام بتعديل صلاحيات مجموعة</value>
+  </data>
+  <data name="User_Create" xml:space="preserve">
+    <value>قام بإضافة مستخدم جديد</value>
+  </data>
+  <data name="User_Delete" xml:space="preserve">
+    <value>قام بحذف مستخدم</value>
+  </data>
+  <data name="User_Edit" xml:space="preserve">
+    <value>قام بتعديل مستخدم</value>
+  </data>
+</root>

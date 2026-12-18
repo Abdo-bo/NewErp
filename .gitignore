@@ -1,0 +1,49 @@
+# ═══════════════════════════════════════════
+# Almotkaml ERP — .gitignore
+# ═══════════════════════════════════════════
+
+# ── بناء .NET ──
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+publish/
+PublishProfiles/
+*.publish.xml
+
+# ── حزم NuGet ──
+packages/
+*.nupkg
+
+# ── Visual Studio ──
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.VC.db
+*.VC.opendb
+
+# ── ReSharper / Rider / VS Code ──
+_ReSharper*/
+.idea/
+*.DotSettings.user
+.vscode/
+
+# ── نتائج الاختبارات ──
+TestResults/
+[Bb]enchmarkDotNet.Artifacts/
+
+# ── ملفات النظام ──
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ── سروص وبيانات اتصال ──
+*.local.json
+secrets.json
+appsettings.*.local.json
+
+# ── ملفات النشر (نرفعها كإصدارات Releases فقط) ──
+publish-artifacts/
+*.zip

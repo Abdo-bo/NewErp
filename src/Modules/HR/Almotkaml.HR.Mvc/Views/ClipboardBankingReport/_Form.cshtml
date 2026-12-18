@@ -1,0 +1,73 @@
+﻿@model  ClipboardBankingReportModel
+@{
+    ViewBag.Title = " كشف الحافظة المصرفية";
+}
+@Html.AntiForgeryToken()
+@Html.SavedModel(Model)
+<div class="row">
+    <div class="col-lg-12">
+        <div class="panel panel-default">
+            <div class="panel-heading">@ViewBag.Title</div>
+            <div class="panel-body">
+                <fieldset>
+                    <legend>بحث</legend>
+                    <div class="panel-body">
+                        <div>
+                            @Html.AjaxNote()
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Month)
+                                    @Html.TextBoxFor(model => model.Month, new { @class = "field_text form-control" })
+                                    @Html.ValidationMessageFor(model => model.Month)
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Year)
+                                    @Html.TextBoxFor(model => model.Year, new { @class = "field_text form-control" })
+                                    @Html.ValidationMessageFor(model => model.Year)
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.BankId)
+                                    @Html.DropDownListFor(model => model.BankId, new SelectList(Model.BankList, nameof(BankListItem.BankId), nameof(BankListItem.Name)), "--اختر--", new { @class = "field_menu form-control js-select2", onchange = "$(this.form).submit()" })
+                                    @Html.ValidationMessageFor(model => model.BankId)
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.BankBranchId)
+                                    @Html.DropDownListFor(model => model.BankBranchId, new SelectList(Model.BankBranchList, nameof(BankBranchListItem.BankBranchId), nameof(BankBranchListItem.Name)), "--اختر--", new { @class = "field_menu form-control js-select2" })
+                                    @Html.ValidationMessageFor(model => model.BankBranchId)
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <input id="reportType" type="hidden" name="reportType" value="" />
+
+                                    @* <input name="search" type="submit" value="بحث" class="btn btn-warning"/>*@
+                                    <input name="print" type="submit" value="طباعة" class="btn btn-info" onclick="this.form.submit()" />
+                                    <input name="solidarityFund" type="button" value="تصدير  الى الأكسل" class="btn btn-success" onclick="SendValue(this, 'reportType', 'ExportELReport' )" />
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /.panel -->
+
+<script>
+    $(function () {
+        $(".js-select2").select2();
+    });
+</script>

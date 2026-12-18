@@ -1,0 +1,59 @@
+﻿@model GovernmentBillFormModel
+
+@{
+    ViewBag.Title = "إذن الصرف";
+}
+
+@using (Html.BeginForm("GovernmentBill", "ClosedBill", new { Id = Html.Id() }, FormMethod.Post, null))
+{
+    @Html.AntiForgeryToken()
+    <fieldset class="no-border">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        @ViewBag.Title
+                    </div>
+                    <div id="ajax-form">
+                        @Html.Partial("_Form", Model, ViewData)
+                    </div>
+                    <br />
+                    <div class="panel-body">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                @if (Model.CanApproval)
+                                {
+                                    @*@Html.ActionLink("اعتماد", "Approve", new { id = Model.BillId }, new { @class = "btn btn-warning" })*@
+                                    <input type="button" value="اعتماد" name="approveDialog" class="btn btn-warning" data-toggle="modal" data-target="#approvedModal" />
+                                }
+                                @Html.ActionLink("الرجوع إلى القائمة", nameof(BillCashController.Index), null, new { @class = "turn_back btn btn-info" })
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- /.panel -->
+            </div>
+        </div>
+    </fieldset>
+    
+    <div id="approvedModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">اعتماد اذن صرف</h4>
+                </div>
+                <div class="modal-body">
+                    <p>هل أنت متأكد من أنك تريد اعتماد اذن صرف المرتبات؟</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">إلغاء</button>
+                    @Html.ActionLink("اعتماد", "Approve", new { id = Model.BillId }, new { @class = "btn btn-warning" })
+                </div>
+            </div>
+        </div>
+    </div>
+}

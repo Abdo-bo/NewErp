@@ -1,0 +1,176 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <MinimumVisualStudioVersion>11.0</MinimumVisualStudioVersion>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7DF9BA4E-B866-45CE-9536-22AC1064C40A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Almotkaml.Accounting.Models</RootNamespace>
+    <AssemblyName>Almotkaml.Accounting.Models</AssemblyName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{786C830F-07A1-408B-BD7F-6EE04809D6DB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <TargetFrameworkProfile>Profile111</TargetFrameworkProfile>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="AccountingLevelModels.cs" />
+    <Compile Include="AccountingManualModels.cs" />
+    <Compile Include="ArchiveModels.cs" />
+    <Compile Include="AssetGroupModels.cs" />
+    <Compile Include="AssetModels.cs" />
+    <Compile Include="AssetReportModels.cs" />
+    <Compile Include="AuthorizationModels.cs" />
+    <Compile Include="AuthorizationReport.cs" />
+    <Compile Include="AuthorizationReportModel.cs" />
+    <Compile Include="AuthorizationTransferModels.cs" />
+    <Compile Include="BankReconciliationModels.cs" />
+    <Compile Include="SaleInvoiceSharedModels.cs" />
+    <Compile Include="ClosedSaleInvoiceModel.cs" />
+    <Compile Include="SaleInvoiceModels.cs" />
+    <Compile Include="CanceledBondsModel.cs" />
+    <Compile Include="BondsModel.cs" />
+    <Compile Include="CanceledBondsTempModel.cs" />
+    <Compile Include="BalanceSheetModel.cs" />
+    <Compile Include="BalanceSheetReportView.cs" />
+    <Compile Include="CashflowstatementModel.cs" />
+    <Compile Include="CashflowstatementReportReportView.cs" />
+    <Compile Include="CashflowstatementReports.cs" />
+    <Compile Include="CashflowstatementReportModel.cs" />
+    <Compile Include="RevenuesAndExpensesReportModel.cs" />
+    <Compile Include="IncomeStatementReportView.cs" />
+    <Compile Include="IncomeStatementModel.cs" />
+    <Compile Include="EarnsAndLossesReportModel.cs" />
+    <Compile Include="EarnsAndLossesReportView.cs" />
+    <Compile Include="EstimatedBudgetReport.cs" />
+    <Compile Include="EstimatedBudgetReportModel.cs" />
+    <Compile Include="GeneralbudgetModel.cs" />
+    <Compile Include="GovernmentAuthorizationBalanceModels.cs" />
+    <Compile Include="GovernmentAuthorizationReport.cs" />
+    <Compile Include="GovernmentAuthorizationReportModels.cs" />
+    <Compile Include="BankReconciliationReport.cs" />
+    <Compile Include="GovernmentCustodyModels.cs" />
+    <Compile Include="GovernmentBillModels.cs" />
+    <Compile Include="BillBondsReportModels.cs" />
+    <Compile Include="CustodyReport.cs" />
+    <Compile Include="BillCashsReportModels.cs" />
+    <Compile Include="ClosedCustodyModel.cs" />
+    <Compile Include="CustodyModels.cs" />
+    <Compile Include="ClosedBillModel.cs" />
+    <Compile Include="ClosedReceiptModel.cs" />
+    <Compile Include="CompanyInfoModel.cs" />
+    <Compile Include="DeportedEntrySearchModels.cs" />
+    <Compile Include="ManualEntryModels.cs" />
+    <Compile Include="EntryReportView.cs" />
+    <Compile Include="FiscalYearModels.cs" />
+    <Compile Include="HomeModel.cs" />
+    <Compile Include="EstimatedBudget.cs" />
+    <Compile Include="Maths.cs" />
+    <Compile Include="MonthValidator.cs" />
+    <Compile Include="PastSuspendedBondModel.cs" />
+    <Compile Include="ReceiptCashStacoReport.cs" />
+    <Compile Include="ReceiptCashStacoReportModel.cs" />
+    <Compile Include="ReceiptReportModel.cs" />
+    <Compile Include="RevenuesModel.cs" />
+    <Compile Include="TrialBalanceReportModel.cs" />
+    <Compile Include="TrialBalanceReportView.cs" />
+    <Compile Include="AccountStatementReport.cs" />
+    <Compile Include="AccountStatementReportModel.cs" />
+    <Compile Include="BankReconciliationReportModels.cs" />
+    <Compile Include="BanksAccountStatementReport.cs" />
+    <Compile Include="BillBondReport.cs" />
+    <Compile Include="EntryNumberResult.cs" />
+    <Compile Include="EntryReportModel.cs" />
+    <Compile Include="ReceiptBondsReportModels.cs" />
+    <Compile Include="ReceiptCashsReportModels.cs" />
+    <Compile Include="CustodyReportModels.cs" />
+    <Compile Include="BillReportModel.cs" />
+    <Compile Include="BillCashReport.cs" />
+    <Compile Include="CostCenterModels.cs" />
+    <Compile Include="EntriesReport.cs" />
+    <Compile Include="ExternalEntryModels .cs" />
+    <Compile Include="ClosedDocumentModels.cs" />
+    <Compile Include="DeportedEntryModels.cs" />
+    <Compile Include="EntryModels.cs" />
+    <Compile Include="ReceiptBondReport.cs" />
+    <Compile Include="ReceiptCashReport.cs" />
+    <Compile Include="RecieptBondModels.cs" />
+    <Compile Include="ReceiptCashModels.cs" />
+    <Compile Include="BillCashModels.cs" />
+    <Compile Include="BillBondModels.cs" />
+    <Compile Include="ReceiptSharedModels.cs" />
+    <Compile Include="BillSharedModels.cs" />
+    <Compile Include="AccountModels.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Resources\Title.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Title.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\ValidationMessages.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ValidationMessages.resx</DependentUpon>
+    </Compile>
+    <Compile Include="SettingsModel.cs" />
+    <Compile Include="FinalAccountReportModel.cs" />
+    <Compile Include="TrialBalanceStacoReport.cs" />
+    <Compile Include="UserActivityModel.cs" />
+    <Compile Include="UserModels.cs" />
+    <Compile Include="UserGroupModels.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\Almotkaml\Almotkaml\Almotkaml.csproj">
+      <Project>{7a1e5f14-ed60-45e6-819c-83c9d3470349}</Project>
+      <Name>Almotkaml</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Almotkaml.Accounting\Almotkaml.Accounting.csproj">
+      <Project>{94255ddb-a7c6-446a-a350-81804c7a3074}</Project>
+      <Name>Almotkaml.Accounting</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Title.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Title.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\ValidationMessages.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ValidationMessages.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.ComponentModel.DataAnnotations">
+      <HintPath>..\..\Shared\Almotkaml\Almotkaml\bin\Release\System.ComponentModel.DataAnnotations.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\Portable\$(TargetFrameworkVersion)\Microsoft.Portable.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

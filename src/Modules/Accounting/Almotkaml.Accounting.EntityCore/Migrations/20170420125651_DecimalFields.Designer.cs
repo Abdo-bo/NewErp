@@ -1,0 +1,1199 @@
+﻿using System;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
+using Almotkaml.Accounting.EntityCore;
+using Almotkaml.Accounting;
+
+namespace Almotkaml.Accounting.EntityCore.Migrations
+{
+    [DbContext(typeof(AccountingDbContext))]
+    [Migration("20170420125651_DecimalFields")]
+    partial class DecimalFields
+    {
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        {
+            modelBuilder
+                .HasAnnotation("ProductVersion", "1.1.0-rtm-22752")
+                .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.AccountingLevel", b =>
+                {
+                    b.Property<short>("AccountingLevelId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<short>("Digits");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.HasKey("AccountingLevelId");
+
+                    b.ToTable("AccountingLevels");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.AccountingManual", b =>
+                {
+                    b.Property<int>("AccountingManualId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<short>("AccountingLevelId");
+
+                    b.Property<decimal>("Balance")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<long>("BondBeginSequence");
+
+                    b.Property<long>("BondEndSequence");
+
+                    b.Property<int>("DebtOrCredit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<string>("Number")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<string>("OldNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<int?>("ParentId");
+
+                    b.Property<int>("Year");
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.HasKey("AccountingManualId");
+
+                    b.HasIndex("AccountingLevelId");
+
+                    b.HasIndex("ParentId");
+
+                    b.ToTable("AccountingManuals");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.Activity", b =>
+                {
+                    b.Property<long>("ActivityId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<int?>("AccountingManualId");
+
+                    b.Property<long?>("BillBondId");
+
+                    b.Property<long?>("BillCashId");
+
+                    b.Property<int?>("CostCenterId");
+
+                    b.Property<DateTime>("DateTime");
+
+                    b.Property<long?>("EntryId");
+
+                    b.Property<int>("FiredBy_UserId");
+
+                    b.Property<long?>("ReceiptBondId");
+
+                    b.Property<long?>("ReceiptCashId");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<int?>("UserGroupId");
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.HasKey("ActivityId");
+
+                    b.HasIndex("AccountingManualId");
+
+                    b.HasIndex("BillBondId");
+
+                    b.HasIndex("BillCashId");
+
+                    b.HasIndex("CostCenterId");
+
+                    b.HasIndex("EntryId");
+
+                    b.HasIndex("FiredBy_UserId");
+
+                    b.HasIndex("ReceiptBondId");
+
+                    b.HasIndex("ReceiptCashId");
+
+                    b.HasIndex("UserGroupId");
+
+                    b.ToTable("Activities");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.BillBond", b =>
+                {
+                    b.Property<long>("BillBondId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<long>("BondNumber");
+
+                    b.Property<DateTime>("Date");
+
+                    b.Property<long?>("EntryId");
+
+                    b.Property<bool>("IsClosed");
+
+                    b.Property<bool>("IsReconciled");
+
+                    b.Property<long>("Number");
+
+                    b.Property<string>("Receiver")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<int>("ToAccountingManualId");
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.HasKey("BillBondId");
+
+                    b.HasIndex("EntryId")
+                        .IsUnique();
+
+                    b.HasIndex("ToAccountingManualId");
+
+                    b.ToTable("BillBonds");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.BillBondDetail", b =>
+                {
+                    b.Property<long>("BillBondDetailId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("AuthorizationNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<long>("BillBondId");
+
+                    b.Property<int>("CostCenterId");
+
+                    b.Property<string>("DocumentNumber")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<decimal>("ExchangeRate")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<int>("FromAccountingManualId");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000);
+
+                    b.Property<decimal>("Value")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.HasKey("BillBondDetailId");
+
+                    b.HasIndex("BillBondId");
+
+                    b.HasIndex("CostCenterId");
+
+                    b.HasIndex("FromAccountingManualId");
+
+                    b.ToTable("BillBondDetails");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.BillCash", b =>
+                {
+                    b.Property<long>("BillCashId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<DateTime>("Date");
+
+                    b.Property<long?>("EntryId");
+
+                    b.Property<bool>("IsClosed");
+
+                    b.Property<long>("Number");
+
+                    b.Property<string>("Receiver")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<int>("ToAccountingManualId");
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.HasKey("BillCashId");
+
+                    b.HasIndex("EntryId")
+                        .IsUnique();
+
+                    b.HasIndex("ToAccountingManualId");
+
+                    b.ToTable("BillCashes");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.BillCashDetail", b =>
+                {
+                    b.Property<long>("BillCashDetailId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("AuthorizationNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<long>("BillCashId");
+
+                    b.Property<int>("CostCenterId");
+
+                    b.Property<string>("DocumentNumber")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<decimal>("ExchangeRate")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<int>("FromAccountingManualId");
+
+                    b.Property<bool>("IsReconciled");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000);
+
+                    b.Property<decimal>("Value")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.HasKey("BillCashDetailId");
+
+                    b.HasIndex("BillCashId");
+
+                    b.HasIndex("CostCenterId");
+
+                    b.HasIndex("FromAccountingManualId");
+
+                    b.ToTable("BillCashDetails");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.CostCenter", b =>
+                {
+                    b.Property<int>("CostCenterId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.HasKey("CostCenterId");
+
+                    b.ToTable("CostCenters");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.Entry", b =>
+                {
+                    b.Property<long>("EntryId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<DateTime>("Date");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000);
+
+                    b.Property<bool>("IsDeported");
+
+                    b.Property<int>("Number");
+
+                    b.Property<int>("Type");
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.HasKey("EntryId");
+
+                    b.ToTable("Entries");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.EntryDetail", b =>
+                {
+                    b.Property<long>("EntryDetailId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<int>("AccountingManualId");
+
+                    b.Property<int?>("CostCenterId");
+
+                    b.Property<string>("CostCenterName")
+                        .HasMaxLength(128);
+
+                    b.Property<decimal>("Credit")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<decimal>("Debt")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<string>("DocumentNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<long>("EntryId");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000);
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.HasKey("EntryDetailId");
+
+                    b.HasIndex("AccountingManualId");
+
+                    b.HasIndex("CostCenterId");
+
+                    b.HasIndex("EntryId");
+
+                    b.ToTable("EntryDetails");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.Notification", b =>
+                {
+                    b.Property<long>("NotificationId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<long>("ActivityId");
+
+                    b.Property<bool>("IsRead");
+
+                    b.Property<int>("Receiver_UserId");
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.HasKey("NotificationId");
+
+                    b.HasIndex("ActivityId");
+
+                    b.HasIndex("Receiver_UserId");
+
+                    b.ToTable("Notifications");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.ReceiptBond", b =>
+                {
+                    b.Property<long>("ReceiptBondId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("BondNumber")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<DateTime>("Date");
+
+                    b.Property<long?>("EntryId");
+
+                    b.Property<int>("FromAccountingManualId");
+
+                    b.Property<bool>("IsClosed");
+
+                    b.Property<bool>("IsReconciled");
+
+                    b.Property<long>("Number");
+
+                    b.Property<string>("Receiver")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.HasKey("ReceiptBondId");
+
+                    b.HasIndex("EntryId")
+                        .IsUnique();
+
+                    b.HasIndex("FromAccountingManualId");
+
+                    b.ToTable("ReceiptBonds");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.ReceiptBondDetail", b =>
+                {
+                    b.Property<long>("ReceiptBondDetailId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("AuthorizationNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<int>("CostCenterId");
+
+                    b.Property<string>("DocumentNumber")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<decimal>("ExchangeRate")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000);
+
+                    b.Property<long>("ReceiptBondId");
+
+                    b.Property<int>("ToAccountingManualId");
+
+                    b.Property<decimal>("Value")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.HasKey("ReceiptBondDetailId");
+
+                    b.HasIndex("CostCenterId");
+
+                    b.HasIndex("ReceiptBondId");
+
+                    b.HasIndex("ToAccountingManualId");
+
+                    b.ToTable("ReceiptBondDetails");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.ReceiptCash", b =>
+                {
+                    b.Property<long>("ReceiptCashId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<DateTime>("Date");
+
+                    b.Property<long?>("EntryId");
+
+                    b.Property<int>("FromAccountingManualId");
+
+                    b.Property<bool>("IsClosed");
+
+                    b.Property<long>("Number");
+
+                    b.Property<string>("Receiver")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.HasKey("ReceiptCashId");
+
+                    b.HasIndex("EntryId")
+                        .IsUnique();
+
+                    b.HasIndex("FromAccountingManualId");
+
+                    b.ToTable("ReceiptCashes");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.ReceiptCashDetail", b =>
+                {
+                    b.Property<long>("ReceiptCashDetailId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("AuthorizationNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<int>("CostCenterId");
+
+                    b.Property<string>("DocumentNumber")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<decimal>("ExchangeRate")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<bool>("IsReconciled");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000);
+
+                    b.Property<long>("ReceiptCashId");
+
+                    b.Property<int>("ToAccountingManualId");
+
+                    b.Property<decimal>("Value")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.HasKey("ReceiptCashDetailId");
+
+                    b.HasIndex("CostCenterId");
+
+                    b.HasIndex("ReceiptCashId");
+
+                    b.HasIndex("ToAccountingManualId");
+
+                    b.ToTable("ReceiptCashDetails");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.User", b =>
+                {
+                    b.Property<int>("UserId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<int>("UserGroupId");
+
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.Property<string>("_Notify")
+                        .IsRequired();
+
+                    b.HasKey("UserId");
+
+                    b.HasIndex("UserGroupId");
+
+                    b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.UserGroup", b =>
+                {
+                    b.Property<int>("UserGroupId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(128);
+
+                    b.Property<int>("_CreatedBy");
+
+                    b.Property<DateTime>("_DateCreated");
+
+                    b.Property<DateTime>("_DateModified");
+
+                    b.Property<int>("_ModifiedBy");
+
+                    b.Property<string>("_Permissions")
+                        .IsRequired();
+
+                    b.HasKey("UserGroupId");
+
+                    b.ToTable("UserGroups");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.EntityCore.Entities.DeletedBillBond", b =>
+                {
+                    b.Property<long>("DeletedBillBondId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<long>("BillBondId");
+
+                    b.Property<string>("BondNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<DateTime>("Date");
+
+                    b.Property<long?>("EntryId");
+
+                    b.Property<bool>("IsClosed");
+
+                    b.Property<bool>("IsReconciled");
+
+                    b.Property<long>("Number");
+
+                    b.Property<string>("Receiver")
+                        .HasMaxLength(128);
+
+                    b.Property<int>("ToAccountingManualId");
+
+                    b.HasKey("DeletedBillBondId");
+
+                    b.ToTable("_DeletedBillBonds");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.EntityCore.Entities.DeletedBillBondDetail", b =>
+                {
+                    b.Property<long>("DeletedBillBondDetailId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("AuthorizationNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<long>("BillBondDetailId");
+
+                    b.Property<long>("BillBondId");
+
+                    b.Property<int>("CostCenterId");
+
+                    b.Property<string>("DocumentNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<decimal>("ExchangeRate")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<int>("FromAccountingManualId");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000);
+
+                    b.Property<decimal>("Value")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.HasKey("DeletedBillBondDetailId");
+
+                    b.ToTable("_DeletedBillBondDetails");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.EntityCore.Entities.DeletedBillCash", b =>
+                {
+                    b.Property<long>("DeletedBillCashId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<long>("BillCashId");
+
+                    b.Property<DateTime>("Date");
+
+                    b.Property<long?>("EntryId");
+
+                    b.Property<bool>("IsClosed");
+
+                    b.Property<long>("Number");
+
+                    b.Property<string>("Receiver")
+                        .HasMaxLength(128);
+
+                    b.Property<int>("ToAccountingManualId");
+
+                    b.HasKey("DeletedBillCashId");
+
+                    b.ToTable("_DeletedBillCashes");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.EntityCore.Entities.DeletedBillCashDetail", b =>
+                {
+                    b.Property<long>("DeletedBillCashDetailId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("AuthorizationNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<long>("BillCashDetailId");
+
+                    b.Property<long>("BillCashId");
+
+                    b.Property<int>("CostCenterId");
+
+                    b.Property<string>("DocumentNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<decimal>("ExchangeRate")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<int>("FromAccountingManualId");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000);
+
+                    b.Property<decimal>("Value")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.HasKey("DeletedBillCashDetailId");
+
+                    b.ToTable("_DeletedBillCashDetails");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.EntityCore.Entities.DeletedEntry", b =>
+                {
+                    b.Property<long>("DeletedEntryId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<DateTime>("Date");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000);
+
+                    b.Property<long>("EntryId");
+
+                    b.Property<bool>("IsDeported");
+
+                    b.Property<int>("Number");
+
+                    b.Property<int>("Type");
+
+                    b.HasKey("DeletedEntryId");
+
+                    b.ToTable("_DeletedEntries");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.EntityCore.Entities.DeletedEntryDetail", b =>
+                {
+                    b.Property<long>("DeletedEntryDetailId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<int>("AccountingManualId");
+
+                    b.Property<int?>("CostCenterId");
+
+                    b.Property<string>("CostCenterName")
+                        .HasMaxLength(128);
+
+                    b.Property<decimal>("Credit")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<decimal>("Debt")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<string>("DocumentNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<long>("EntryDetailId");
+
+                    b.Property<long>("EntryId");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000);
+
+                    b.HasKey("DeletedEntryDetailId");
+
+                    b.ToTable("_DeletedEntryDetails");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.EntityCore.Entities.DeletedReceiptBond", b =>
+                {
+                    b.Property<long>("DeletedReceiptBondId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("BondNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<DateTime>("Date");
+
+                    b.Property<long?>("EntryId");
+
+                    b.Property<int>("FromAccountingManualId");
+
+                    b.Property<bool>("IsClosed");
+
+                    b.Property<bool>("IsReconciled");
+
+                    b.Property<long>("Number");
+
+                    b.Property<long>("ReceiptBondId");
+
+                    b.Property<string>("Receiver")
+                        .HasMaxLength(128);
+
+                    b.HasKey("DeletedReceiptBondId");
+
+                    b.ToTable("_DeletedReceiptBonds");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.EntityCore.Entities.DeletedReceiptBondDetail", b =>
+                {
+                    b.Property<long>("DeletedReceiptBondDetailId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("AuthorizationNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<int>("CostCenterId");
+
+                    b.Property<string>("DocumentNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<decimal>("ExchangeRate")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000);
+
+                    b.Property<long>("ReceiptBondDetailId");
+
+                    b.Property<long>("ReceiptBondId");
+
+                    b.Property<int>("ToAccountingManualId");
+
+                    b.Property<decimal>("Value")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.HasKey("DeletedReceiptBondDetailId");
+
+                    b.ToTable("_DeletedReceiptBondDetails");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.EntityCore.Entities.DeletedReceiptCash", b =>
+                {
+                    b.Property<long>("DeletedReceiptCashId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<DateTime>("Date");
+
+                    b.Property<long?>("EntryId");
+
+                    b.Property<int>("FromAccountingManualId");
+
+                    b.Property<bool>("IsClosed");
+
+                    b.Property<long>("Number");
+
+                    b.Property<long>("ReceiptCashId");
+
+                    b.Property<string>("Receiver")
+                        .HasMaxLength(128);
+
+                    b.HasKey("DeletedReceiptCashId");
+
+                    b.ToTable("_DeletedReceiptCashes");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.EntityCore.Entities.DeletedReceiptCashDetail", b =>
+                {
+                    b.Property<long>("DeletedReceiptCashDetailId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("AuthorizationNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<int>("CostCenterId");
+
+                    b.Property<string>("DocumentNumber")
+                        .HasMaxLength(128);
+
+                    b.Property<decimal>("ExchangeRate")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000);
+
+                    b.Property<long>("ReceiptCashDetailId");
+
+                    b.Property<long>("ReceiptCashId");
+
+                    b.Property<int>("ToAccountingManualId");
+
+                    b.Property<decimal>("Value")
+                        .HasAnnotation("SqlServer:ColumnType", "decimal(18,3)");
+
+                    b.HasKey("DeletedReceiptCashDetailId");
+
+                    b.ToTable("_DeletedReceiptCashDetails");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.EntityCore.Entities.Setting", b =>
+                {
+                    b.Property<string>("Name")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasMaxLength(1000);
+
+                    b.HasKey("Name");
+
+                    b.ToTable("Settings");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.AccountingManual", b =>
+                {
+                    b.HasOne("Almotkaml.Accounting.Domain.AccountingLevel", "Level")
+                        .WithMany("AccountingManuals")
+                        .HasForeignKey("AccountingLevelId");
+
+                    b.HasOne("Almotkaml.Accounting.Domain.AccountingManual", "Parent")
+                        .WithMany()
+                        .HasForeignKey("ParentId");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.Activity", b =>
+                {
+                    b.HasOne("Almotkaml.Accounting.Domain.AccountingManual")
+                        .WithMany("Activities")
+                        .HasForeignKey("AccountingManualId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.BillBond")
+                        .WithMany("Activities")
+                        .HasForeignKey("BillBondId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.BillCash")
+                        .WithMany("Activities")
+                        .HasForeignKey("BillCashId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.CostCenter")
+                        .WithMany("Activities")
+                        .HasForeignKey("CostCenterId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.Entry")
+                        .WithMany("Activities")
+                        .HasForeignKey("EntryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.User", "FiredBy_User")
+                        .WithMany("Activities")
+                        .HasForeignKey("FiredBy_UserId");
+
+                    b.HasOne("Almotkaml.Accounting.Domain.ReceiptBond")
+                        .WithMany("Activities")
+                        .HasForeignKey("ReceiptBondId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.ReceiptCash")
+                        .WithMany("Activities")
+                        .HasForeignKey("ReceiptCashId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.UserGroup")
+                        .WithMany("Activities")
+                        .HasForeignKey("UserGroupId")
+                        .OnDelete(DeleteBehavior.SetNull);
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.BillBond", b =>
+                {
+                    b.HasOne("Almotkaml.Accounting.Domain.Entry", "Entry")
+                        .WithOne()
+                        .HasForeignKey("Almotkaml.Accounting.Domain.BillBond", "EntryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.AccountingManual", "ToAccountingManual")
+                        .WithMany("BillBonds")
+                        .HasForeignKey("ToAccountingManualId");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.BillBondDetail", b =>
+                {
+                    b.HasOne("Almotkaml.Accounting.Domain.BillBond", "BillBond")
+                        .WithMany("BillBondDetails")
+                        .HasForeignKey("BillBondId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.CostCenter", "CostCenter")
+                        .WithMany()
+                        .HasForeignKey("CostCenterId");
+
+                    b.HasOne("Almotkaml.Accounting.Domain.AccountingManual", "FromAccountingManual")
+                        .WithMany("BillBondDetails")
+                        .HasForeignKey("FromAccountingManualId");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.BillCash", b =>
+                {
+                    b.HasOne("Almotkaml.Accounting.Domain.Entry", "Entry")
+                        .WithOne()
+                        .HasForeignKey("Almotkaml.Accounting.Domain.BillCash", "EntryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.AccountingManual", "ToAccountingManual")
+                        .WithMany("BillCashes")
+                        .HasForeignKey("ToAccountingManualId");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.BillCashDetail", b =>
+                {
+                    b.HasOne("Almotkaml.Accounting.Domain.BillCash", "BillCash")
+                        .WithMany("BillCashDetails")
+                        .HasForeignKey("BillCashId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.CostCenter", "CostCenter")
+                        .WithMany()
+                        .HasForeignKey("CostCenterId");
+
+                    b.HasOne("Almotkaml.Accounting.Domain.AccountingManual", "FromAccountingManual")
+                        .WithMany("BillCashDetails")
+                        .HasForeignKey("FromAccountingManualId");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.EntryDetail", b =>
+                {
+                    b.HasOne("Almotkaml.Accounting.Domain.AccountingManual", "AccountingManual")
+                        .WithMany("EntryDetails")
+                        .HasForeignKey("AccountingManualId");
+
+                    b.HasOne("Almotkaml.Accounting.Domain.CostCenter", "CostCenter")
+                        .WithMany("EntryDetails")
+                        .HasForeignKey("CostCenterId");
+
+                    b.HasOne("Almotkaml.Accounting.Domain.Entry", "Entry")
+                        .WithMany("EntryDetails")
+                        .HasForeignKey("EntryId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.Notification", b =>
+                {
+                    b.HasOne("Almotkaml.Accounting.Domain.Activity", "Activity")
+                        .WithMany("Notifications")
+                        .HasForeignKey("ActivityId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.User", "Receiver_User")
+                        .WithMany("Notifications")
+                        .HasForeignKey("Receiver_UserId");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.ReceiptBond", b =>
+                {
+                    b.HasOne("Almotkaml.Accounting.Domain.Entry", "Entry")
+                        .WithOne()
+                        .HasForeignKey("Almotkaml.Accounting.Domain.ReceiptBond", "EntryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.AccountingManual", "FromAccountingManual")
+                        .WithMany("ReceiptBonds")
+                        .HasForeignKey("FromAccountingManualId");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.ReceiptBondDetail", b =>
+                {
+                    b.HasOne("Almotkaml.Accounting.Domain.CostCenter", "CostCenter")
+                        .WithMany()
+                        .HasForeignKey("CostCenterId");
+
+                    b.HasOne("Almotkaml.Accounting.Domain.ReceiptBond", "ReceiptBond")
+                        .WithMany("ReceiptBondDetails")
+                        .HasForeignKey("ReceiptBondId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.AccountingManual", "ToAccountingManual")
+                        .WithMany("ReceiptBondDetails")
+                        .HasForeignKey("ToAccountingManualId");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.ReceiptCash", b =>
+                {
+                    b.HasOne("Almotkaml.Accounting.Domain.Entry", "Entry")
+                        .WithOne()
+                        .HasForeignKey("Almotkaml.Accounting.Domain.ReceiptCash", "EntryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.AccountingManual", "FromAccountingManual")
+                        .WithMany("ReceiptCashes")
+                        .HasForeignKey("FromAccountingManualId");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.ReceiptCashDetail", b =>
+                {
+                    b.HasOne("Almotkaml.Accounting.Domain.CostCenter", "CostCenter")
+                        .WithMany()
+                        .HasForeignKey("CostCenterId");
+
+                    b.HasOne("Almotkaml.Accounting.Domain.ReceiptCash", "ReceiptCash")
+                        .WithMany("ReceiptCashDetails")
+                        .HasForeignKey("ReceiptCashId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Almotkaml.Accounting.Domain.AccountingManual", "ToAccountingManual")
+                        .WithMany("ReceiptCashDetails")
+                        .HasForeignKey("ToAccountingManualId");
+                });
+
+            modelBuilder.Entity("Almotkaml.Accounting.Domain.User", b =>
+                {
+                    b.HasOne("Almotkaml.Accounting.Domain.UserGroup", "UserGroup")
+                        .WithMany("Users")
+                        .HasForeignKey("UserGroupId");
+                });
+        }
+    }
+}

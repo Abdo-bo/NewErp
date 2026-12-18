@@ -1,0 +1,81 @@
+﻿@using Almotkaml.Extensions
+@model RetirementModel
+@{
+    ViewBag.Title = "تنبيه بالمتقاعدين";
+    Html.EnableClientValidation(false);
+}
+@Html.AntiForgeryToken()
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="panel panel-default">
+            <div class="panel-body">
+                @Html.AjaxNote()
+                @Html.SavedModel(Model)
+                <div class="panel panel-default">
+                    <div class="panel-heading">@ViewBag.Title</div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <div class="table-responsive">
+                                <table data-order='[]' class="table table-bordered table-hover" id="dataTables-example1">
+                                    <thead>
+                                        <tr>
+                                            <th>ر.ت</th>
+                                            <th>الرقم الوظيفي</th>
+                                            <th>الرقم الوطني</th>
+                                            <th>الاسـم</th>
+                                            <th>الوحدة التنظيمية</th>
+                                            <th>الادارة</th>
+                                            <th>القسم</th>
+                                            <th>تاريخ انتهاء العقد</th>
+                                            <th>تجديد عقد</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                            var count = 0;
+                                        }
+                                        @foreach (var item in Model.EndContractGrid)
+                                        {
+                                            count++;
+                                            if (item.DateTo.ToDateTime().Date >= DateTime.Now.Date)
+                                            {
+                                                <tr class="odd gradeX bg-success">
+                                                    <td>@count</td>
+                                                    <td>@Html.DisplayFor(modelItem => item.JobNumber)</td>
+                                                    <td>@Html.DisplayFor(modelItem => item.NationalNumber)</td>
+                                                    <td>@Html.DisplayFor(modelItem => item.ArabicFullName)</td>
+                                                    <td>@Html.DisplayFor(modelItem => item.CenterName)</td>
+                                                    <td>@Html.DisplayFor(modelItem => item.DepartmentName)</td>
+                                                    <td>@Html.DisplayFor(modelItem => item.DivisionName)</td>
+                                                    <td>@Html.DisplayFor(modelItem => item.DateTo)</td>
+                                                    <td>@Html.ActionLink("تجديد عقد", "Edit", "Employee", new { id = item.EmployeeId }, new { @class = "btn btn-info" })</td>
+                                                </tr>
+                                            }
+                                            else
+                                            {
+                                                <tr class="odd gradeX bg-warning">
+                                                    <td>@count</td>
+                                                    <td>@Html.DisplayFor(modelItem => item.JobNumber)</td>
+                                                    <td>@Html.DisplayFor(modelItem => item.NationalNumber)</td>
+                                                    <td>@Html.DisplayFor(modelItem => item.ArabicFullName)</td>
+                                                    <td>@Html.DisplayFor(modelItem => item.CenterName)</td>
+                                                    <td>@Html.DisplayFor(modelItem => item.DepartmentName)</td>
+                                                    <td>@Html.DisplayFor(modelItem => item.DivisionName)</td>
+                                                    <td>@Html.DisplayFor(modelItem => item.DateTo)</td>
+                                                    <td>@Html.ActionLink("تجديد عقد", "Edit", "Employee", new { id = item.EmployeeId }, new { @class = "btn btn-info" })</td>
+                                                </tr>
+                                            }
+
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /.panel -->

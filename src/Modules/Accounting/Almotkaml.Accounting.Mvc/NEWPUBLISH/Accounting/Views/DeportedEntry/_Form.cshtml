@@ -1,0 +1,96 @@
+﻿@using Almotkaml.Extensions
+@model DeportedEntrySearchModel
+@{
+    ViewBag.Title = "القيود المرحلة";
+}
+
+@Html.AntiForgeryToken()
+@Html.SavedModel(Model)
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="panel panel-default">
+            <div class="panel-heading">عرض القيود</div>
+            <div class="panel-body">
+                <fieldset>
+                    <legend>بحث</legend>
+                    <div class="panel-body">
+                        <div>
+                            @Html.AjaxNote()
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DateFrom)
+                                    @Html.DatePickerFor(model => model.DateFrom)
+                                    @Html.ValidationMessageFor(model => model.DateFrom)
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DateTo)
+                                    @Html.DatePickerFor(model => model.DateTo)
+                                    @Html.ValidationMessageFor(model => model.DateTo)
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Number)
+                                    @Html.TextBoxFor(model => model.Number, new {@class = "field_text form-control"})
+                                    @Html.ValidationMessageFor(model => model.Number)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <input name="search" type="submit" value="بحث" class="btn btn-warning"/>
+                                
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <div class="row"><br/>
+                </div>
+                <div class="panel panel-default">
+                    <div class="panel-heading">@ViewBag.Title</div>
+                    <div class="panel-body">
+                        <div class="table-responsive">
+                            <table data-order='[]' class="table table-striped table-bordered table-hover" id="dataTables-example">
+                                <thead>
+                                    <tr>
+                                        <th>النوع</th>
+                                        <th>الرقم</th>
+                                        <th>التاريخ</th>
+                                        @*<th>المدين</th>
+                                        <th>الدائن</th>*@
+                                        <th style="width: 40%">البيان</th>
+                                        <th>مشاهدة</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                @foreach (var item in Model.Grid)
+                                {
+                                    <tr class="odd gradeX">
+                                        <td>@Html.DisplayFor(modelItem => item.Type)</td>
+                                        <td>@item.GetNumber()</td>
+                                        <td>@Html.DisplayFor(modelItem => item.Date)</td>
+                                        @*<td>@Html.DisplayFor(modelItem => item.Debt)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.Credit)</td>*@
+                                        <td>@item.Statement.Ellipsis(100)</td>
+                                        <td>
+                                            @Html.ActionLink("مشاهدة", "Edit", "NewEntry", new {id = item.EntryId}, new {@class = "btn btn-info",target="_blank"  })
+                                        </td>
+                                    </tr>
+                                }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /.panel -->

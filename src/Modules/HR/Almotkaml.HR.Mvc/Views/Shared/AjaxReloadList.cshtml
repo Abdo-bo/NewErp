@@ -1,0 +1,56 @@
+﻿@model AlmotkamlArchive.AjaxReload
+
+@{
+    string JavaName = "Fill" + Model.ListName + "()";
+    string firstOption = "<option value=\"\">--اختر--</option>";
+    string listValue = "aja.ID";
+    if (Model.StringMenu)
+    {
+        firstOption = "";
+        listValue = "aja." + Model.DisplayName;
+    }
+}
+
+@if (Model.Permission)
+{
+    <div class="field_text_add" onclick="addFocus_@JavaName">
+        <a target="_blank" href="~/@Model.Controller/@Model.Action" class="btn btn-info btn-circle">
+            <i class="fa fa-plus"></i>
+        </a>
+    </div>
+}
+
+<script type="text/javascript">
+    function addFocus_@JavaName
+    {
+        document.getElementById('@Model.FirstId').setAttribute("onfocus", "@JavaName");
+    }
+</script>
+
+<script type="text/javascript">
+    function @JavaName
+    {
+        var Id = $('#@Model.SecondId').val();
+        var con = "?con=@Html.Controller()";
+        if(Id > 0)
+        {
+            $.ajax({
+                url: '@Url.Action("Populate" + Model.ListNames + "DropDownList", Model.AjaxController)/' + Id + con,
+                type: "GET",
+                dataType: "JSON",
+                data: { State: Id },
+                success: function (@Model.ListNames.ToLower()) {
+                    $("#@Model.FirstId").html('@Html.Raw(firstOption)'); // clear before appending new list
+                    $.each(@Model.ListNames.ToLower(), function (i, aja) {
+                        $("#@Model.FirstId").append(
+                        $('<option></option>').val(@listValue).html(aja.@Model.DisplayName));
+                    });
+                }
+                });
+        }
+        else
+        {
+            $("#@Model.FirstId").html('@Html.Raw(firstOption)'); // clear before appending new list
+        }
+    }
+</script>

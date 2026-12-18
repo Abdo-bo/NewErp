@@ -1,0 +1,50 @@
+﻿@model LoginModel
+
+@{
+    ViewBag.Title = "تسجيل الدخول";
+    Layout = "~/Views/Shared/_Login.cshtml";
+}
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.SavedModel(Model)
+    <div class="limiter">
+        <div class="container-login100">
+            <div class="wrap-login100 p-t-0 p-b-20">
+                <form class="login100-form validate-form">
+                    <span class="login100-form-title p-b-20">تسجيل الدخول</span>
+                    <span class="login100-form-avatar">
+                        @{
+                            var info = Html.GetCompanyInfo();
+                            var infoName = info.LongName ?? info.ShortName ?? "شركة المتكامل لإدارة وخدمات تقنية المعلومات";
+                        }
+                        @if (info.LogoPath != null)
+                        {
+                            <img  src="@Url.Content("~/" + info.LogoPath)">
+                        }
+                        else
+                        {
+                            <img src="@Url.Content("~/images/Almotkaml.png")">
+                        }
+                     </span>
+                      <span class="login100-form-titleLogin p-b-10">@infoName</span>
+                    <div class="note">@Html.Application().Message</div>
+                    <div class="wrap-input100 validate-input m-t-20 m-b-35">
+                        @Html.TextBoxFor(model => model.UserName, new { @class = " input100 form-control", placeholder = "اسم الدخول", autofocus = "" })
+                        <span class="focus-input100"></span>
+                    </div>
+                    <div class="wrap-input100 validate-input m-b-40">
+                        @Html.PasswordFor(model => model.Password, new { @class = "input100  form-control", placeholder = "كلمة المرور", value = "" })
+                        <span class="focus-input100"></span>
+                    </div>
+                    <div class="container-login100-form-btn">
+                        <button class="login100-form-btn">
+                            دخول 
+                        </button>
+                    </div>             
+                </form>
+            </div>
+        </div>
+    </div>
+}

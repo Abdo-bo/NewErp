@@ -1,0 +1,343 @@
+﻿@using Almotkaml.Extensions
+@using Almotkaml.HR
+@model SalaryInfoFormModel
+<div class="panel-body">
+    @Html.AntiForgeryToken()
+    @Html.SavedModel(Model)
+    <div>
+        @Html.AjaxNote()
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <fieldset class="almotkaml-fieldset-three">
+                <legend>البيانات الأساسية للموظف</legend>
+                <br />
+
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.EmployeeName)
+                        @Html.TextBoxFor(model => model.EmployeeName, new { @class = "field_text form-control", ReadOnly = "ReadOnly" })
+                        @Html.ValidationMessageFor(model => model.EmployeeName)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.Label("شؤون الموظفين ( درجة / علاوة)")
+                        <br />
+                        @Html.TextBoxFor(model => model.DegreeNow, new { @class = "field_min form-control", style = "display:inline; width=120px", disabled = "disabled" }) /
+                        @Html.TextBoxFor(model => model.Bouns, new { @class = "field_min form-control", style = "display:inline; width=200px", disabled = "disabled" })
+                        @Html.ValidationMessage("")
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.Label("الشؤون المالية ( درجة / علاوة)")
+                        <br />
+                        @Html.TextBoxFor(model => model.FinancialDegree, new { @class = "field_min form-control", style = "display:inline; width=120px" }) /
+                        @Html.TextBoxFor(model => model.FinancialBouns, new { @class = "field_min form-control", style = "display:inline; width=200px" })
+                        @Html.ValidationMessage("")
+                    </div>
+                </div>
+                <br />
+                <input type="button" value="تم تسوية وضعه مع الخزانة" name="updateDialog" class="btn btn-success btn-outline" data-toggle="modal" data-target="#updateModal" style="margin-bottom: 24px;" />
+            </fieldset>
+        </div>
+        <div class="col-lg-12">
+            <fieldset class="almotkaml-fieldset-three">
+                <legend>البيانات المصرفية والضمانية</legend>
+                <br />
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.BankId)
+                        @Html.DropDownListFor(model => model.BankId, new SelectList(Model.BankList, nameof(BankListItem.BankId), nameof(BankListItem.Name)), "--اختر--", new { @class = "field_menu form-control js-select2", onchange = "$(this.form).submit()" })
+                        @Html.ValidationMessageFor(model => model.BankId)
+
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.BankBranchId)
+                        @Html.DropDownListFor(model => model.BankBranchId, new SelectList(Model.BankBranchList, nameof(BankBranchListItem.BankBranchId), nameof(BankBranchListItem.Name)), "--اختر--", new { @class = "field_menu form-control js-select2" })
+                        @Html.ValidationMessageFor(model => model.BankBranchId)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.BondNumber)
+                        @Html.TextBoxFor(model => model.BondNumber, new { @class = "field_text form-control" })
+                        @Html.ValidationMessageFor(model => model.BondNumber)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.SecurityNumber)
+                        @Html.TextBoxFor(model => model.SecurityNumber, new { @class = "field_text form-control" })
+                        @Html.ValidationMessageFor(model => model.SecurityNumber)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FinancialNumber)
+                        @Html.TextBoxFor(model => model.FinancialNumber, new { @class = "field_text form-control" })
+                        @Html.ValidationMessageFor(model => model.FinancialNumber)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FileNumber)
+                        @Html.TextBoxFor(model => model.FileNumber, new { @class = "field_text form-control" })
+                        @Html.ValidationMessageFor(model => model.FileNumber)
+                    </div>
+                </div>
+
+            </fieldset>
+        </div>
+        @*<div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.DegreeNow)
+                    @Html.TextBoxFor(model => model.DegreeNow, new { @class = "field_text form-control", disabled = "disabled" })
+                    @Html.ValidationMessageFor(model => model.DegreeNow)
+                </div>
+            </div>*@
+        @*<div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Bouns)
+                    @Html.TextBoxFor(model => model.Bouns, new { @class = "field_text form-control" })
+                    @Html.ValidationMessageFor(model => model.Bouns)
+                </div>
+            </div>*@
+        <div class="col-lg-12">
+            <fieldset class="almotkaml-fieldset-three">
+                <legend>إعدادات قوانين حساب المرتب</legend>
+                <br />
+                @Html.HiddenFor(model => model.SalayClassification)
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.SalayClassification)
+                        @Html.TextBoxFor(model => model.SalayClassification, new { @class = "field_text form-control", disabled = "disabled" })
+                        @Html.ValidationMessageFor(model => model.SalayClassification)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.GuaranteeTypeSafe, new { @class = "control-label" })
+                        @Html.EnumDropDownListFor(model => model.GuaranteeTypeSafe, new { @class = "field_menu form-control js-select2" })
+                        @Html.ValidationMessageFor(model => model.GuaranteeTypeSafe, null, new { @class = "has_error" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.GuaranteeType, new { @class = "control-label" })
+                        @Html.EnumDropDownListFor(model => model.GuaranteeType, new { @class = "field_menu form-control js-select2" })
+                        @Html.ValidationMessageFor(model => model.GuaranteeType, null, new { @class = "has_error" })
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-lg-12">
+            <fieldset class="almotkaml-fieldset-three">
+                <legend>المرتب الأساسي</legend>
+                <br />
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.BasicSalary)
+                        @if (Model.IsDesignation)
+                        {
+                            @Html.HiddenFor(model => model.BasicSalary)
+                            @Html.TextBoxFor(model => model.BasicSalary, new { @class = "field_text form-control", disabled = "disabled" })
+                        }
+                        else
+                        {
+                            @Html.TextBoxFor(model => model.BasicSalary, new { @class = "field_text form-control" })
+                        }
+                        @Html.ValidationMessageFor(model => model.BasicSalary)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ExtraValueBasicSalary)
+                        @Html.TextBoxFor(model => model.ExtraValueBasicSalary, new { @class = "field_text form-control" })
+                        @Html.ValidationMessageFor(model => model.ExtraValueBasicSalary)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.DiscountValueBasicSalary)
+                        @Html.TextBoxFor(model => model.DiscountValueBasicSalary, new { @class = "field_text form-control" })
+                        @Html.ValidationMessageFor(model => model.DiscountValueBasicSalary)
+                    </div>
+                </div>
+                @Html.HiddenFor(model => model.ExtraValue)
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ExtraValue)
+                        @Html.TextBoxFor(model => model.ExtraValue, new { @class = "field_text form-control", disabled = "disabled" })
+                        @Html.ValidationMessageFor(model => model.ExtraValue)
+                    </div>
+                </div>
+                @Html.HiddenFor(model => model.ExtraGeneralValue)
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ExtraGeneralValue)
+                        @Html.TextBoxFor(model => model.ExtraGeneralValue, new { @class = "field_text form-control", disabled = "disabled" })
+                        @Html.ValidationMessageFor(model => model.ExtraGeneralValue)
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+
+        <div class="col-lg-12">
+            <fieldset class="almotkaml-fieldset-three">
+                <legend>النفقة الشرعية</legend>
+                <br />
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.CourtId)
+                        @Html.DropDownListFor(model => model.CourtId, new SelectList(Model.CourtList, nameof(CourtListItem.CourtId), nameof(CourtListItem.CourtName)), "--اختر--", new { @class = "field_menu form-control   js-select2" })
+                        @Html.ValidationMessageFor(model => model.CourtId)
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Alimony, new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.Alimony, new { @class = "field_text form-control" })
+                        @Html.ValidationMessageFor(model => model.Alimony, null, new { @class = "has_error" })
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <br />
+    <fieldset class="almotkaml-fieldset-two">
+        <legend>العلاوات والخصميات الغير مؤقتة</legend>
+        <br />
+        @{
+            var f = 0;
+        }
+        @foreach (var item in Model.TemporaryList)
+        {
+            if (Model.TemporaryPremiumListItem.All(e => e.PremiumId != item.PremiumId))
+            {
+                var premium = Model.TemporaryPremiumListItem.FirstOrDefault(e => e.PremiumId == item.PremiumId);
+
+                Model.TemporaryPremiumListItem.Add(new TemporaryPremmiumListItem()
+                {
+                    Value = premium?.Value ?? 0,
+                    PremiumId = item.PremiumId,
+                    ISAdvancePremmium = item.ISAdvancePremmium,
+                    IsTemporary = item.IsTemporary,
+                });
+                Model.TemporaryPremiumListItem = Model.TemporaryPremiumListItem/*.OrderBy(a => a.PremiumId)*/.ToList();
+            }
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="form-group">
+                    @Html.Label(item.Name, new { @class = "control-label" })
+                    @Html.HiddenFor(model => Model.TemporaryPremiumListItem[f].PremiumId)
+                    @Html.TextBoxFor(model => Model.TemporaryPremiumListItem[f].Value, new { @class = "field_text form-control", style = "color:red;" })
+                    @Html.ValidationMessageFor(model => Model.TemporaryPremiumListItem[f].Value)
+                </div>
+            </div>
+
+            f++;
+        }
+    </fieldset>
+
+    <br />
+    @*<br />
+        <fieldset class="almotkaml-fieldset-two">
+            <legend>العلاوات والخصميات الغير مؤقتة</legend>
+            @{
+                var uu = 0;
+                foreach (var item in Model.GeneralorSinglePremium)
+                {
+                    if (Model.GeneralorSinglePremiumListItem.All(e => e.PremiumId != item.PremiumId))
+                    {
+                        var premium = Model.GeneralorSinglePremiumListItem.FirstOrDefault(e => e.PremiumId == item.PremiumId);
+
+                        Model.GeneralorSinglePremiumListItem.Add(new GeneralorSinglePremiumListItem()
+                        {
+                            Value = premium?.Value ?? 0,
+                            PremiumId = item.PremiumId,
+                          GeneralorSingle = premium?.GeneralorSingle ?? 0,
+                        });
+                        Model.GeneralorSinglePremiumListItem = Model.GeneralorSinglePremiumListItem.OrderBy(a => a.PremiumId).ToList();
+                    }
+                    if (Model.GeneralorSinglePremiumListItem.Any(e => e.PremiumId == item.PremiumId))
+                    {
+                        var premium = Model.GeneralorSinglePremiumListItem.FirstOrDefault(e => e.PremiumId == item.PremiumId);
+
+                        Model.GeneralorSinglePremiumListItem.Add(new GeneralorSinglePremiumListItem()
+                        {
+                            Value = premium?.Value ?? 0,
+                            PremiumId = item.PremiumId,
+                           GeneralorSingle = premium?.GeneralorSingle??0,
+                        });
+                    }
+                    if (Model.GeneralorSinglePremiumListItem[uu].GeneralorSingle == GeneralorSingle.General)
+                    {
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            @Html.Label(item.Name, new { @class = "control-label" })
+                            @Html.HiddenFor(model => Model.GeneralorSinglePremiumListItem[uu].PremiumId)
+                            @Html.TextBoxFor(model => Model.GeneralorSinglePremiumListItem[uu].Value, new { @class = "field_text form-control", disabled = "disabled", style = "color:red;" })
+                            @Html.ValidationMessageFor(model => Model.GeneralorSinglePremiumListItem[uu].Value)
+                        </div>
+                    </div>
+                    }
+                    if (Model.GeneralorSinglePremiumListItem[uu].GeneralorSingle == GeneralorSingle.Single)
+                    {
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                @Html.Label(item.Name, new { @class = "control-label" })
+                                @Html.HiddenFor(model => Model.GeneralorSinglePremiumListItem[uu].PremiumId)
+                                @Html.TextBoxFor(model => Model.GeneralorSinglePremiumListItem[uu].Value, new { @class = "field_text form-control", style = "color:red;" })
+                                @Html.ValidationMessageFor(model => Model.GeneralorSinglePremiumListItem[uu].Value)
+                            </div>
+                        </div>
+
+                    }
+
+                    uu++;
+
+                }
+            }
+        </fieldset>*@
+    <br />
+    <fieldset class="almotkaml-fieldset-two">
+        <legend>السلف</legend>
+        <br />
+        @{
+            var p = 0;
+
+            foreach (var item in Model.AdvanseListItem)
+            {
+                if (Model.AdvancPremiumList.All(e => e.PremiumId != item.PremiumId))
+                {
+                    var premium = Model.AdvancPremiumList.FirstOrDefault(e => e.PremiumId == item.PremiumId);
+
+                    Model.AdvancPremiumList.Add(new EmployeeAdvancePymentListItem()
+                    {
+                        Value = premium?.Value ?? 0,
+                        PremiumId = item.PremiumId,
+                    });
+                    Model.AdvancPremiumList = Model.AdvancPremiumList.OrderBy(a => a.PremiumId).ToList();
+                }
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="form-group">
+                        @Html.Label(item.Name, new { @class = "control-label" })
+                        @Html.HiddenFor(model => Model.AdvancPremiumList[p].PremiumId)
+                        @Html.TextBoxFor(model => Model.AdvancPremiumList[p].Value, new { @class = "field_text form-control", disabled = "disabled" })
+                        @Html.ValidationMessageFor(model => Model.AdvancPremiumList[p].Value)
+                    </div>
+                </div>
+                p++;
+            }
+        }
+    </fieldset>
+
+</div>
+<script>
+    $(function () {
+        $(".js-select2").select2();
+    });
+</script>

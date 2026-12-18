@@ -1,0 +1,148 @@
+﻿@using Almotkaml.Extensions
+@model CanceledBondsModel
+@{
+    ViewBag.Title = "الصكوك الملغية";
+}
+
+@Html.AntiForgeryToken()
+@Html.SavedModel(Model)
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="panel panel-default">
+            <div class="panel-heading"> @ViewBag.Title </div>
+            <div class="panel-body">
+                <fieldset>
+                    <legend>بحث</legend>
+                    <div class="panel-body">
+                        <div>
+                            @Html.AjaxNote()
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DateFrom)
+                                    @Html.DatePickerFor(model => model.DateFrom)
+                                    @Html.ValidationMessageFor(model => model.DateFrom)
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DateTo)
+                                    @Html.DatePickerFor(model => model.DateTo)
+                                    @Html.ValidationMessageFor(model => model.DateTo)
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.BankAccountId)
+                                    @Html.DropDownListFor(model => model.BankAccountId, new SelectList(Model.BankAccountList, nameof(AccountingManualListItem.AccountingManualId), nameof(AccountingManualListItem.NameAndNumber)), "-- اختر --", new
+                                    { style = "width:inherit!important",
+                                   @class = "form-control field_menu"  })
+                                    @Html.ValidationMessageFor(model => model.BankAccountId)
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.BondNumber)
+                                    @Html.TextBoxFor(model => model.BondNumber, new { @class = "field_text form-control" })
+                                    @Html.ValidationMessageFor(model => model.BondNumber)
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <input name="search" type="submit" value="بحث" class="btn btn-warning" />
+                                    <input name="print" type="button" value="طباعة" class="btn btn-info" onclick="this.form.submit()" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <br />
+</div>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="panel panel-default">
+            <div class="panel-heading">عرض الصكوك الملغية</div>
+            <div class="panel-body">
+
+                        <div class="table-responsive">
+                            <table data-order='[]' class="table table-striped table-bordered table-hover" id="dataTables-example">
+                                <thead>
+                                    <tr>
+                                        <th>ر.ت</th>
+                                        <th>رقم الصك</th>
+                                        <th>المصرف</th>
+                                        <th>تاريخ الصك</th>
+                                        <th>الجهة</th>
+                                        <th>القيمة</th>
+                                        <th>تاريخ إلغاء الصك</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        var count = 0;
+                                    }
+                                    @foreach (var item in Model.CanceledBondsGrid)
+                                    {
+                                        count++;
+                                        <tr class="odd gradeX">
+                                            <td>@count</td>
+                                            <td>@Html.DisplayFor(modelItem => item.BondNumber)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.BankAccountName)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.Date)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.Receiver)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.Value)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.CancelDate)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+
+                            </table>
+                        </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /.panel -->
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#dataTables-example7').DataTable({
+            "footerCallback": function () {
+                var api = this.api();
+
+                // Remove the formatting to get integer data for summation
+                var intVal = function (i) {
+                    return typeof i === 'string' ?
+                        i.replace(/[\$,]/g, '') * 1 :
+                        typeof i === 'number' ?
+                        i : 0;
+                };
+
+                // Total over all pages
+                var total = api
+                    .column(3)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                // Update footer
+                $(api.column(3).footer()).html(
+                    total
+                );
+            }
+        });
+    });
+</script>

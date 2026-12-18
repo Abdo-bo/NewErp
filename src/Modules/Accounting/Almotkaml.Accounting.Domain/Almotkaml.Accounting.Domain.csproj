@@ -1,0 +1,205 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <MinimumVisualStudioVersion>11.0</MinimumVisualStudioVersion>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{FA7C1C43-20EE-4643-80F8-FF6F2C2BE54C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Almotkaml.Accounting.Domain</RootNamespace>
+    <AssemblyName>Almotkaml.Accounting.Domain</AssemblyName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{786C830F-07A1-408B-BD7F-6EE04809D6DB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <TargetFrameworkProfile>Profile111</TargetFrameworkProfile>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="AccountingLevel.cs" />
+    <Compile Include="AccountingManualFactory\AccountingManualBuilder.cs" />
+    <Compile Include="AccountingManualFactory\AccountingManualModifier.cs" />
+    <Compile Include="AccountingManualFactory\Interfaces.cs" />
+    <Compile Include="AccountStatement.cs" />
+    <Compile Include="Activity.cs" />
+    <Compile Include="Asset.cs" />
+    <Compile Include="AssetFactory\AssetBuilder.cs" />
+    <Compile Include="AssetFactory\AssetModifier.cs" />
+    <Compile Include="AssetFactory\Interfaces.cs" />
+    <Compile Include="AssetField.cs" />
+    <Compile Include="AssetGroup.cs" />
+    <Compile Include="AssetGroupField.cs" />
+    <Compile Include="AssetGroups.cs" />
+    <Compile Include="AuthorizationTransferDetail.cs" />
+    <Compile Include="AuthorizationTransfer.cs" />
+    <Compile Include="AuthorizationTransferDetailFactory\AuthorizationTransferDetailBuilder.cs" />
+    <Compile Include="AuthorizationTransferDetailFactory\AuthorizationTransferDetailModifier.cs" />
+    <Compile Include="AuthorizationTransferDetailFactory\Interfaces.cs" />
+    <Compile Include="AuthorizationTransferFactory\AuthorizationTransferBuilder.cs" />
+    <Compile Include="AuthorizationTransferFactory\AuthorizationTransferModifier.cs" />
+    <Compile Include="AuthorizationTransferFactory\Interfaces.cs" />
+    <Compile Include="BankReconciliation.cs" />
+    <Compile Include="BankReconciliationDetail.cs" />
+    <Compile Include="BankReconciliationFactory\BankReconciliationModifier.cs" />
+    <Compile Include="BankReconciliationFactory\BankReconciliationBuilder.cs" />
+    <Compile Include="BankReconciliationFactory\Interfaces.cs" />
+    <Compile Include="BaseAuthorization.cs" />
+    <Compile Include="Authorization.cs" />
+    <Compile Include="BaseAuthorizationDetail.cs" />
+    <Compile Include="AuthorizationDetail.cs" />
+    <Compile Include="CanceledBondes.cs" />
+    <Compile Include="CanceledBondesTemp.cs" />
+    <Compile Include="EntryImage.cs" />
+    <Compile Include="Cashflowstatement.cs" />
+    <Compile Include="CashflowstatementDetail.cs" />
+    <Compile Include="ExpensesWithoutNotice.cs" />
+    <Compile Include="GovernmentBillDebtReconcilable.cs" />
+    <Compile Include="GovernmentBillDetail.cs" />
+    <Compile Include="GovernmentBillDetailFactory\GovernmentBillDetailBuilder.cs" />
+    <Compile Include="GovernmentBillDetailFactory\GovernmentBillDetailModifier.cs" />
+    <Compile Include="GovernmentBillDetailFactory\Interfaces.cs" />
+    <Compile Include="SaleInvoiceFactory\SaleInvoiceBuilder.cs" />
+    <Compile Include="SaleInvoiceFactory\SaleInvoiceModifier.cs" />
+    <Compile Include="SaleInvoiceFactory\Interfaces.cs" />
+    <Compile Include="GovernmentBillImage.cs" />
+    <Compile Include="GovernmentCustody.cs" />
+    <Compile Include="GovernmentBillFactory\GovernmentBillModifier.cs" />
+    <Compile Include="GovernmentBillFactory\GovernmentBillBuilder.cs" />
+    <Compile Include="GovernmentBillFactory\Interfaces.cs" />
+    <Compile Include="GovernmentBill.cs" />
+    <Compile Include="CustodyDetailFactory\CustodyDetailBuilder.cs" />
+    <Compile Include="CustodyDetailFactory\CustodyDetailModifier.cs" />
+    <Compile Include="CustodyDetailFactory\Interfaces.cs" />
+    <Compile Include="CustodyFactory\CustodyBuilder.cs" />
+    <Compile Include="CustodyFactory\CustodyModifier.cs" />
+    <Compile Include="CustodyFactory\Interfaces.cs" />
+    <Compile Include="Custody.cs" />
+    <Compile Include="CustodyDetail.cs" />
+    <Compile Include="BillCashDetail.cs" />
+    <Compile Include="BillCash.cs" />
+    <Compile Include="BillBond.cs" />
+    <Compile Include="BillBondDetail.cs" />
+    <Compile Include="BillCashDetailFactory\BillCashDetailBuilder.cs" />
+    <Compile Include="BillCashDetailFactory\BillCashDetailModifier.cs" />
+    <Compile Include="BillCashDetailFactory\Interfaces.cs" />
+    <Compile Include="BillBondDetailFactory\BillBondDetailBuilder.cs" />
+    <Compile Include="BillBondDetailFactory\BillBondDetailModifier.cs" />
+    <Compile Include="BillBondDetailFactory\Interfaces.cs" />
+    <Compile Include="BillBondFactory\BillBondBuilder.cs" />
+    <Compile Include="BillBondFactory\BillBondModifier.cs" />
+    <Compile Include="BillBondFactory\Interfaces.cs" />
+    <Compile Include="BillCashFactory\BillCashBuilder.cs" />
+    <Compile Include="BillCashFactory\BillCashModifier.cs" />
+    <Compile Include="BillCashFactory\Interfaces.cs" />
+    <Compile Include="AccountingManual.cs" />
+    <Compile Include="CompanyInfo.cs" />
+    <Compile Include="CostCenter.cs" />
+    <Compile Include="EntryDetail.cs" />
+    <Compile Include="EntryDetailFactory\EntryDetailBuilder.cs" />
+    <Compile Include="EntryDetailFactory\EntryDetailModifier.cs" />
+    <Compile Include="EntryDetailFactory\Interfaces.cs" />
+    <Compile Include="EstimatedBudget.cs" />
+    <Compile Include="EstimatedBudgetDetail.cs" />
+    <Compile Include="FiscalYear.cs" />
+    <Compile Include="GovernmentCustodyDetail.cs" />
+    <Compile Include="GovernmentCustodyDetailFactory\GovernmentCustodyDetailModifier.cs" />
+    <Compile Include="GovernmentCustodyDetailFactory\GovernmentCustodyDetailBuilder.cs" />
+    <Compile Include="GovernmentCustodyDetailFactory\Interfaces.cs" />
+    <Compile Include="GovernmentCustodyFactory\GovernmentCustodyModifier.cs" />
+    <Compile Include="GovernmentCustodyFactory\GovernmentCustodyBuilder.cs" />
+    <Compile Include="GovernmentCustodyFactory\Interfaces.cs" />
+    <Compile Include="GovernmentCustodyImage.cs" />
+    <Compile Include="IAccountable.cs" />
+    <Compile Include="IBankBondSequence.cs" />
+    <Compile Include="ICloseable.cs" />
+    <Compile Include="IReconcilable.cs" />
+    <Compile Include="Notification.cs" />
+    <Compile Include="Entry.cs" />
+    <Compile Include="NotificationGroup.cs" />
+    <Compile Include="PastSuspendedBond.cs" />
+    <Compile Include="PastSuspendedBondFactory\Interfaces.cs" />
+    <Compile Include="PastSuspendedBondFactory\PastSuspendedBondModifier.cs" />
+    <Compile Include="PastSuspendedBondFactory\PastSuspendedBondBuilder.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReceiptBond.cs" />
+    <Compile Include="ReceiptCash.cs" />
+    <Compile Include="ReceiptCashDetail.cs" />
+    <Compile Include="ReceiptBondDetail.cs" />
+    <Compile Include="ReceiptCashDetailFactory\Interfaces.cs" />
+    <Compile Include="ReceiptCashDetailFactory\ReceiptCashDetailBuilder.cs" />
+    <Compile Include="ReceiptCashDetailFactory\ReceiptCashDetailModifier.cs" />
+    <Compile Include="ReceiptBondDetailFactory\Interfaces.cs" />
+    <Compile Include="ReceiptBondDetailFactory\ReceiptBondDetailBuilder.cs" />
+    <Compile Include="ReceiptBondDetailFactory\ReceiptBondDetailModifier.cs" />
+    <Compile Include="ReceiptCashFactory\Interfaces.cs" />
+    <Compile Include="ReceiptCashFactory\ReceiptCashBuilder.cs" />
+    <Compile Include="ReceiptCashFactory\ReceiptCashModifier.cs" />
+    <Compile Include="ReceiptBondFactory\Interfaces.cs" />
+    <Compile Include="ReceiptBondFactory\ReceiptBondBuilder.cs" />
+    <Compile Include="ReceiptBondFactory\ReceiptBondModifier.cs" />
+    <Compile Include="Resources\Phrases.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Phrases.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Revenue.cs" />
+    <Compile Include="SaleInvoice.cs" />
+    <Compile Include="Settings.cs" />
+    <Compile Include="User.cs" />
+    <Compile Include="UserFactory\Interfaces.cs" />
+    <Compile Include="UserFactory\UserBuilder.cs" />
+    <Compile Include="UserFactory\UserModifier.cs" />
+    <Compile Include="UserGroup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Phrases.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Phrases.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Erp\Almotkaml.Erp\Almotkaml.Erp\Almotkaml.Erp.csproj">
+      <Project>{e47785b3-fa10-48b8-925c-619ffbcc4291}</Project>
+      <Name>Almotkaml.Erp</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Shared\Almotkaml\Almotkaml\Almotkaml.csproj">
+      <Project>{7a1e5f14-ed60-45e6-819c-83c9d3470349}</Project>
+      <Name>Almotkaml</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Almotkaml.Accounting\Almotkaml.Accounting.csproj">
+      <Project>{94255ddb-a7c6-446a-a350-81804c7a3074}</Project>
+      <Name>Almotkaml.Accounting</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.ComponentModel.DataAnnotations">
+      <HintPath>..\..\Shared\System.ComponentModel.DataAnnotations.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\Portable\$(TargetFrameworkVersion)\Microsoft.Portable.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

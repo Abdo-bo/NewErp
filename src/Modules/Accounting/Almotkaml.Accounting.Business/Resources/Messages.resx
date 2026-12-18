@@ -1,0 +1,378 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccountingManualNotFound" xml:space="preserve">
+    <value>الحساب الذي اخترته لم يعد موجود .</value>
+  </data>
+  <data name="AnalyticalAccountShouldSelected" xml:space="preserve">
+    <value>يجب اختيار حساب تحليلي .</value>
+  </data>
+  <data name="AssetGroupGroupSaved" xml:space="preserve">
+    <value>تم حفظ الحقل بنجاح .</value>
+  </data>
+  <data name="AssetIsUsedAndCantDeleted" xml:space="preserve">
+    <value>لقد بنيت عمليات على هذا الأصل ولا يمكن حذفه .</value>
+  </data>
+  <data name="AssetIsUsedAndNotModified" xml:space="preserve">
+    <value>لم يتم تعديل كل الحقول , لقد بنيت بعض العمليات على هذا الأصل .</value>
+  </data>
+  <data name="AuthorizationNumberNoBalance" xml:space="preserve">
+    <value>رقم الاعتماد المدخل ليس به رصيد</value>
+  </data>
+  <data name="AuthorizationOutOfRange" xml:space="preserve">
+    <value>يوجد بالفعل تفويضات أخرى ضمن نفس الشهر .</value>
+  </data>
+  <data name="BondNumberIsCanceled" xml:space="preserve">
+    <value>رقم الصك المدخل قد تم تسجيله على أنه ملغي , هل تريد المتابعة بهذا الرقم ؟</value>
+  </data>
+  <data name="BondNumberNotSet" xml:space="preserve">
+    <value>يجب إدخال رقم بداية ونهاية لتسلسل الصكوك</value>
+  </data>
+  <data name="BondNumberOutOfRange" xml:space="preserve">
+    <value>يجب تحديث تسلسل رقم الصك</value>
+  </data>
+  <data name="BondNumberSequenceInterrupted" xml:space="preserve">
+    <value>رقم الصك {0} أصبح شاغراً وغير مستعمل , سيتم تسجيله على أنه ملغي .</value>
+  </data>
+  <data name="BondNumberSequenceInterrupted1" xml:space="preserve">
+    <value>رقم الصك {0} أصبح شاغراً وغير مستعمل , سيتم استبداله بصك {1}  .</value>
+  </data>
+  <data name="BondNumberUsed" xml:space="preserve">
+    <value>رقم الصك الذي أدخلته مستعمل مسبقاً .</value>
+  </data>
+  <data name="BondSequenceUpdated" xml:space="preserve">
+    <value>تم تحديث رقم تسلسل الصك بنجاح</value>
+  </data>
+  <data name="CannotDeleteBaseAuthorization" xml:space="preserve">
+    <value>لا يمكنك حذف قائمة التفويضات لهذا الباب .</value>
+  </data>
+  <data name="CannotDeleteCanceledRow" xml:space="preserve">
+    <value>لا يمكنك حذف عنصر قد تم إلغاؤه .</value>
+  </data>
+  <data name="CannotDeleteClosedDocument" xml:space="preserve">
+    <value>لا يمكنك حذف مستند مقفل .</value>
+  </data>
+  <data name="CannotEditClosedBill" xml:space="preserve">
+    <value>لا يمكنك تعديل إذن صرف مقفل</value>
+  </data>
+  <data name="CannotEditClosedCustody" xml:space="preserve">
+    <value>لا يمكنك تعديل عهدة مقفلة .</value>
+  </data>
+  <data name="CannotEditClosedReceipt" xml:space="preserve">
+    <value>لا يمكنك تعديل سند قبض مقفل</value>
+  </data>
+  <data name="CannotModifyAutoEntries" xml:space="preserve">
+    <value>لا يمكنك تعديل قيد أوتوماتيكي .</value>
+  </data>
+  <data name="CannotModifyDeportedEntry" xml:space="preserve">
+    <value>لا يمكنك تعديل قيد مرحل</value>
+  </data>
+  <data name="CannotModifyDocumentsOnThisYear" xml:space="preserve">
+    <value>لا يمكنك إدخال أي حركة في سنة مالية مغلقة أو غير مسجلة .</value>
+  </data>
+  <data name="CannotRestoreMoreThan2Items" xml:space="preserve">
+    <value>عند استعادة السجلات الملغية , يجب اختيار عنصرين متطابقين قبل المتابعة .</value>
+  </data>
+  <data name="CannotSelectItemWithValidBondNumber" xml:space="preserve">
+    <value>لا يمكنك المطابقة مع سجل يحمل رقم صك صحيح .</value>
+  </data>
+  <data name="CannotSelectMoreThan2ReconciliationItems" xml:space="preserve">
+    <value>لا يمكنك مطابقة أكثر من عنصرين .</value>
+  </data>
+  <data name="ChildAccountExisted" xml:space="preserve">
+    <value>يوجد هناك حسابات فرعية عن الحساب المحدد .</value>
+  </data>
+  <data name="ClosingEntry" xml:space="preserve">
+    <value>قيد إقفال</value>
+  </data>
+  <data name="ConfirmAddLevel" xml:space="preserve">
+    <value>توجد لديك حسابات في الدليل المحاسبي , القيام بإضافة مستوى آخر قد يؤثر على توزيع الحسابات في الدليل , هل تريد المتابعة ؟</value>
+  </data>
+  <data name="ConfirmNameIsExisted" xml:space="preserve">
+    <value>اسم الحساب الذي أدخلته مستعمل مسبقاً , هل تريد المتابعة ؟</value>
+  </data>
+  <data name="CostCenterNotFound" xml:space="preserve">
+    <value>مركز التكلفة غير موجود</value>
+  </data>
+  <data name="DepreciationEntryCreated" xml:space="preserve">
+    <value>تمت إضافة قيد إهلاك بنجاح .</value>
+  </data>
+  <data name="DetailNotFound" xml:space="preserve">
+    <value>السجل غير موجود</value>
+  </data>
+  <data name="DocumentNumberExisted" xml:space="preserve">
+    <value>رقم المستند الذي أدخلته موجود مسبقاً , اضغط حفظ إذا كنت تريد المتابعة</value>
+  </data>
+  <data name="EarnsLossesAnalytical" xml:space="preserve">
+    <value>حساب الأرباح والخسائر يجب أن يكون تحليلي .</value>
+  </data>
+  <data name="EntryAlreadyDeported" xml:space="preserve">
+    <value>هذا القيد مرحل سابقاً</value>
+  </data>
+  <data name="EntryDifferentialShouldBeZero" xml:space="preserve">
+    <value>الفارق في القيود بين المدين والدائن يجب أن يكون صفر</value>
+  </data>
+  <data name="ErrorClose" xml:space="preserve">
+    <value>حدث خطأ أثناء محاولة إقفال المستند .</value>
+  </data>
+  <data name="ErrorOpen" xml:space="preserve">
+    <value>حدث خطأ أثناء محاولة إلغاء قفل المستند.</value>
+  </data>
+  <data name="FailedDeport" xml:space="preserve">
+    <value>حدث خطأ أثناء محاولة ترحيل القيد</value>
+  </data>
+  <data name="FailedReopen" xml:space="preserve">
+    <value>حدث خطأ أثناء محاولة إلغاء قفل المستند</value>
+  </data>
+  <data name="FiscalYearClosed" xml:space="preserve">
+    <value>تم إغلاق السنة المالية بنجاح .</value>
+  </data>
+  <data name="FiscalYearExisted" xml:space="preserve">
+    <value>السنة المالية المدخلة موجودة بالفعل .</value>
+  </data>
+  <data name="FiscalYearIsNotEmpty" xml:space="preserve">
+    <value>هناك حركات داخلة ضمن هذه السنة , لا يمكنك الحذف .</value>
+  </data>
+  <data name="FiscalYearNotExisted" xml:space="preserve">
+    <value>السنة المالية المحددة غير مسجلة .</value>
+  </data>
+  <data name="FiscalYearOpened" xml:space="preserve">
+    <value>تم إعادة فتح السنة المالية .</value>
+  </data>
+  <data name="InvalidAccountingNumber" xml:space="preserve">
+    <value>رقم الحساب المدخل غير صحيح</value>
+  </data>
+  <data name="InvalidPassword" xml:space="preserve">
+    <value>كلمة المرور التي أدخلتها غير صحيحة .</value>
+  </data>
+  <data name="IsNotGovernmentBill" xml:space="preserve">
+    <value>إذن الصرف هذا ليس إذن صرف حكومي .</value>
+  </data>
+  <data name="MatchingIsDone" xml:space="preserve">
+    <value>تمت المطابقة بنجاح .</value>
+  </data>
+  <data name="MoreThanOneReconciliationRecordExisted" xml:space="preserve">
+    <value>يوجد أكثر من صك بالرقم {0} يحمل نفس القيمة , يرجى التأكد من الإدخال .</value>
+  </data>
+  <data name="NameOrDigitsExisted" xml:space="preserve">
+    <value>يوجد هناك مستوى آخر بنفس الاسم أو بنفس عدد الخانات .</value>
+  </data>
+  <data name="NoAuthorizationForThisAccount" xml:space="preserve">
+    <value>لا يوجد تفويض مسجل لهذا البند .</value>
+  </data>
+  <data name="NoDataForClosingEntry" xml:space="preserve">
+    <value>لا توجد بيانات لإنشاء قيد الإقفال .</value>
+  </data>
+  <data name="NoDataForDeportEntry" xml:space="preserve">
+    <value>لا توجد بيانات لإنشاء قيد ترحيل .</value>
+  </data>
+  <data name="NoEntrySelected" xml:space="preserve">
+    <value>يجب اختيار قيد واحد على الأقل قبل المتابعة .</value>
+  </data>
+  <data name="NoItemsInComparisonGrid" xml:space="preserve">
+    <value>لا توجد أي عناصر في جدول المقارنة .</value>
+  </data>
+  <data name="NoMoreLevel" xml:space="preserve">
+    <value>لا يوجد مستوى يصلح لهذا الحساب</value>
+  </data>
+  <data name="NoResults" xml:space="preserve">
+    <value>لا توجد أي نتائج بحث</value>
+  </data>
+  <data name="NoValueForDepreciationEntry" xml:space="preserve">
+    <value>لا توجد قيم لتكوين قيد إهلاك .</value>
+  </data>
+  <data name="NumberIsExisted" xml:space="preserve">
+    <value>رقم الحساب المدخل مستعمل سابقاً .</value>
+  </data>
+  <data name="NumberOutOfRange" xml:space="preserve">
+    <value>رقم الحساب المدخل ليس بالطول المناسب</value>
+  </data>
+  <data name="OneOfItemsAlreadyCanceled" xml:space="preserve">
+    <value>إحدى العنصرين الذين اخترتهما قد تم إلغاؤه مسبقاً .</value>
+  </data>
+  <data name="OneOfItemsAlreadyRestored" xml:space="preserve">
+    <value>إحدى العنصرين الذين اخترتهما قد تم استعادته مسبقاً .</value>
+  </data>
+  <data name="ParentNotFound" xml:space="preserve">
+    <value>الحساب الأب الذي أدخلته غير موجود</value>
+  </data>
+  <data name="PastEarnsLossesAnalytical" xml:space="preserve">
+    <value>حساب الأرباح والخسائر للسنوات الماضية يجب أن يكون تحليلي .</value>
+  </data>
+  <data name="PastSuspendedBondIsReconciled" xml:space="preserve">
+    <value>هذا الصك قد تم تسويته بالفعل , هل أنت متأكد من أنك تريد المتابعة ؟</value>
+  </data>
+  <data name="ReconciliationDone" xml:space="preserve">
+    <value>تمت تسوية جميع السجلات بنجاح .</value>
+  </data>
+  <data name="ReconciliationRecordAlreadyReconciled" xml:space="preserve">
+    <value>رقم الصك {0} تمت تسويته بالفعل .</value>
+  </data>
+  <data name="ReconciliationRecordNotFound" xml:space="preserve">
+    <value>رقم الصك {0} غير موجود في سجلات التسوية .</value>
+  </data>
+  <data name="ReconciliationRecordValueError" xml:space="preserve">
+    <value>رقم الصك {0} يحمل قيمة مختلفة , القيمة الأصلية {1} , القيمة المدخلة {2} .</value>
+  </data>
+  <data name="SelectedItemHaveExistedBondNumber" xml:space="preserve">
+    <value>الصك رقم {0} مسجل في المنظومة , لا يمكنك تجاهله وإلغاؤه .</value>
+  </data>
+  <data name="SelectedItemsHaveNoSimilarValues" xml:space="preserve">
+    <value>العنصرين الذان اخترتهما لا يحملان نفس القيمة .</value>
+  </data>
+  <data name="ShouldSelect2Items" xml:space="preserve">
+    <value>يجب اختيار عنصرين قبل المتابعة .</value>
+  </data>
+  <data name="SmallerLevelsUsed" xml:space="preserve">
+    <value>يوجد هناك حسابات أصغر من المستوى المراد إضافته , لا يمكنك المتابعة .</value>
+  </data>
+  <data name="SpecialAccountsNotDeclared" xml:space="preserve">
+    <value>يجب تحديد الحسابات التالية في إعدادات المنظومة , حساب الإيرادات ,المصروفات , الأرباح والخسائر والأرباح والخسائر للسنوات الماضية .</value>
+  </data>
+  <data name="SucceedDeport" xml:space="preserve">
+    <value>تم ترحيل القيد بنجاح</value>
+  </data>
+  <data name="SucceedMultiDeport" xml:space="preserve">
+    <value>تم ترحيل عدد {0} قيد بنجاح .</value>
+  </data>
+  <data name="SucceedReDeport" xml:space="preserve">
+    <value>تم إلغاء الترحيل بنجاح</value>
+  </data>
+  <data name="SucceedReopen" xml:space="preserve">
+    <value>تم إلغاء قفل المستند</value>
+  </data>
+  <data name="SuccessApproval" xml:space="preserve">
+    <value>تم اعتماد اذن الصرف، يمكنك عرضه في شاشة اذونات الصرف الرئيسية.</value>
+  </data>
+  <data name="SuccessClose" xml:space="preserve">
+    <value>تم إقفال المستند , يمكنك زيارة القيود الأوتوماتيكية ومراجعة القيد قبل الترحيل .</value>
+  </data>
+  <data name="SuccessOpened" xml:space="preserve">
+    <value>تم إلغاء قفل المستند وحذف القيد الخاص به .</value>
+  </data>
+  <data name="SuccessRestoreReconciliationItems" xml:space="preserve">
+    <value>تم استعادة العنصرين بنجاح .</value>
+  </data>
+  <data name="TaxAccountNotSet" xml:space="preserve">
+    <value>يجب تحديد حساب الضرائب في الإعدادات قبل المتابعة .</value>
+  </data>
+  <data name="ThereIsAlreadyAccountsInThisLevel" xml:space="preserve">
+    <value>يوجد بالفعل حسابات تحت هذا المستوى , لا يمكنك حذفه أو التعديل في عدد خاناته .</value>
+  </data>
+</root>

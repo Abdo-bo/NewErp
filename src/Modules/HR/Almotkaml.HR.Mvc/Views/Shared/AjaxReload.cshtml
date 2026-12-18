@@ -1,0 +1,67 @@
+﻿@model AlmotkamlArchive.AjaxReload
+
+@{
+    string JavaName = "Fill" + Model.ListName + "()";
+    string firstOption = "<option value=\"\">--اختر--</option>";
+    string listValue = "aja.ID";
+    if (Model.StringMenu)
+    {
+        firstOption = "";
+        listValue = "aja." + Model.DisplayName;
+    }
+}
+<style>
+    .btn-quick {
+        background-color: transparent;
+        width: 32px;
+        height: 32px;
+        padding: 8px;
+        margin-top: 8px;
+    }
+
+        .btn-quick:hover,
+        .btn-quick:focus,
+        .btn-quick:active,
+        .btn-quick.active,
+        .open .dropdown-toggle.btn-quick {
+            background-color: whitesmoke;
+            border-color: #e8e8ec;
+        }
+</style>
+
+@if (Model.Permission)
+{
+    <div class="field_text_add" onclick="addFocus_@JavaName">
+        <a target="_blank" href="~/@Model.Controller/@Model.Action" class="btn btn-quick no-border">
+            <i class="fa fa-plus" style="color:#135364"></i>
+        </a>
+    </div>
+}
+
+<script type="text/javascript">
+    function addFocus_@JavaName
+    {
+        document.getElementById('@Model.FirstId').setAttribute("onfocus", "@JavaName");
+    }
+</script>
+
+<script type="text/javascript">
+    function @JavaName
+    {
+        var Id = 0;
+        var con = "?con=@Html.Controller()";
+            $.ajax({
+        url: '@Url.Action("Populate" + Model.ListNames + "DropDownList", Model.AjaxController)/' + Id + con,
+                type: "GET",
+                dataType: "JSON",
+                data: { State: Id },
+                success: function (@Model.ListNames.ToLower()) {
+                    $("#@Model.FirstId").html('@Html.Raw(firstOption)'); // clear before appending new list
+                    $.each(@Model.ListNames.ToLower(), function (i, aja) {
+                        $("#@Model.FirstId").append(
+                        $('<option></option>').val(@listValue).html(aja.@Model.DisplayName));
+                    });
+                }
+                });
+    }
+</script>
