@@ -1,4 +1,4 @@
-﻿using Almotkaml.Repository;
+using Almotkaml.Repository;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -30,5 +30,19 @@ namespace Almotkaml.Accounting.EntityCore
             => Context.Set<TDomain>().AddRange(domains);
 
         public int LimitReached() => Context.Set<TDomain>().Count();
+        #region Accountig DB (منقولة من وحدة الموارد البشرية لتوحيد النواة)
+        public void AddAccountig(TDomain domain) => AContext.Set<TDomain>().Add(domain);
+
+        public virtual TDomain FindAccountig(object id) => AContext.Set<TDomain>().Find(id);
+
+        public virtual IEnumerable<TDomain> GetAllAccountig() => AContext.Set<TDomain>();
+
+        public virtual void RemoveAccountig(TDomain domain) => AContext.Set<TDomain>().Remove(domain);
+
+        public virtual void RemoveRangeAccountig(IEnumerable<TDomain> domains)
+            => AContext.Set<TDomain>().RemoveRange(domains);
+
+        public virtual void AddRangeAccountig(IEnumerable<TDomain> domains) => AContext.Set<TDomain>().AddRange(domains);
+        #endregion
     }
 }

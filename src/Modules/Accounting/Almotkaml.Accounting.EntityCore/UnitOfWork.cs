@@ -1,4 +1,4 @@
-﻿using Almotkaml.Accounting.Domain;
+using Almotkaml.Accounting.Domain;
 using Almotkaml.Accounting.EntityCore.Repositories;
 using Almotkaml.Accounting.EntityCore.Resources;
 using Almotkaml.Accounting.Repository;
@@ -767,5 +767,22 @@ namespace Almotkaml.Accounting.EntityCore
             }
         }
 
+        public void Complete(Expression<Func<Notify, bool>> expression, string description)
+        {
+            if (expression != null)
+                DbContext.Activities.Add(Activity.New(DbContext.LoggedInUserId, expression.ToExpressionTarget(), DateTime.Now, description));
+
+            Complete();
+        }
+
+        public bool TryComplete(Expression<Func<Notify, bool>> expression, string description)
+        {
+            if (expression != null)
+            {
+                DbContext.Activities.Add(Activity.New(DbContext.LoggedInUserId, expression.ToExpressionTarget(), DateTime.Now.Date, description));
+            }
+
+            return TryComplete();
+        }
     }
 }
