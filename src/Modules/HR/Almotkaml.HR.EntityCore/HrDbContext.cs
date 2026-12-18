@@ -1,4 +1,4 @@
-﻿using Almotkaml.Extensions;
+using Almotkaml.Extensions;
 using Almotkaml.HR.Domain;
 using Almotkaml.HR.EntityCore.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -20,6 +20,12 @@ namespace Almotkaml.HR.EntityCore
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             ModelCreating(modelBuilder);
+            modelBuilder.Entity<UserGroup>().ToTable("HrUserGroups");
+            modelBuilder.Entity<User>().ToTable("HrUsers");
+            modelBuilder.Entity<Activity>().ToTable("HrActivities");
+            modelBuilder.Entity<Notification>().ToTable("HrNotifications");
+            modelBuilder.Entity<Setting>().ToTable("HrSettings");
+            modelBuilder.Entity<Info>().ToTable("HrInfo");
         }
 
         protected virtual void ModelCreating(ModelBuilder modelBuilder)

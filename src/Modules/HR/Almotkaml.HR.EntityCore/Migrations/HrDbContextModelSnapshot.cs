@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
@@ -71,7 +71,7 @@ namespace Almotkaml.HR.EntityCore.Migrations
 
                     b.HasIndex("FiredBy_UserId");
 
-                    b.ToTable("Activities");
+                    b.ToTable("HrActivities");
                 });
 
             modelBuilder.Entity("Almotkaml.HR.Domain.AdjectiveEmployee", b =>
@@ -1803,7 +1803,7 @@ namespace Almotkaml.HR.EntityCore.Migrations
 
                     b.HasIndex("Receiver_UserId");
 
-                    b.ToTable("Notifications");
+                    b.ToTable("HrNotifications");
                 });
 
             modelBuilder.Entity("Almotkaml.HR.Domain.Passport", b =>
@@ -3152,7 +3152,7 @@ namespace Almotkaml.HR.EntityCore.Migrations
 
                     b.HasIndex("UserGroupId");
 
-                    b.ToTable("Users");
+                    b.ToTable("HrUsers");
                 });
 
             modelBuilder.Entity("Almotkaml.HR.Domain.UserGroup", b =>
@@ -3177,7 +3177,7 @@ namespace Almotkaml.HR.EntityCore.Migrations
 
                     b.HasKey("UserGroupId");
 
-                    b.ToTable("UserGroups");
+                    b.ToTable("HrUserGroups");
                 });
 
             modelBuilder.Entity("Almotkaml.HR.Domain.Vacation", b =>
@@ -3356,7 +3356,7 @@ namespace Almotkaml.HR.EntityCore.Migrations
 
                     b.HasKey("Name");
 
-                    b.ToTable("Info");
+                    b.ToTable("HrInfo");
                 });
 
             modelBuilder.Entity("Almotkaml.HR.EntityCore.Entities.Setting", b =>
@@ -3368,7 +3368,7 @@ namespace Almotkaml.HR.EntityCore.Migrations
 
                     b.HasKey("Name");
 
-                    b.ToTable("Settings");
+                    b.ToTable("HrSettings");
                 });
 
             modelBuilder.Entity("Almotkaml.HR.Domain.Absence", b =>

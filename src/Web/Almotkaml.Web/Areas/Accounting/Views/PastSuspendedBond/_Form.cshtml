@@ -1,0 +1,160 @@
+﻿@using Almotkaml.Extensions
+@model PastSuspendedBondModel
+@{
+    ViewBag.Title = "الصكوك المعلقة السابقة";
+    Html.EnableClientValidation(false);
+}
+
+@Html.AntiForgeryToken()
+@{
+    var color = string.IsNullOrWhiteSpace(Html.Application().Message) ? "inherit" : "#ffeedd";
+}
+<div class="panel-body" style="background-color: @color">
+    @Html.SavedModel(Model)
+    <div>
+        @Html.AjaxNote()
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-default">
+                    <div class="panel-heading">إدخال صك</div>
+                    <div class="panel-body">
+                        @Html.SavedModel(Model)
+
+                        @if ((Model.CanCreate && Model.PastSuspendedBondId == 0) || Model.CanEdit && Model.PastSuspendedBondId > 0)
+                {
+                <fieldset>
+                    <legend>إدخال</legend>
+                    @Html.AjaxNote()
+                    @Html.HiddenFor(model => model.PastSuspendedBondId)
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Date)
+                                    @Html.DatePickerFor(model => model.Date)
+                                    @Html.ValidationMessageFor(model => model.Date)
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.BankAccountId)
+                                    @Html.DropDownListFor(model => model.BankAccountId, new SelectList(Model.BankAccountList, nameof(AccountingManualListItem.AccountingManualId), nameof(AccountingManualListItem.NameAndNumber)), "-- اختر --", new { style = "width:inherit!important", @class = "form-control field_menu", onchange = "$(this.form).submit();" })
+                                    @Html.ValidationMessageFor(model => model.BankAccountId)
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.BondNumber)
+                                    @Html.TextBoxFor(model => model.BondNumber, new {@class = "field_text form-control"})
+                                    @Html.ValidationMessageFor(model => model.BondNumber)
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Value)
+                                    @Html.TextBoxFor(model => model.Value, new {@class = "field_text form-control" })
+                                    @Html.ValidationMessageFor(model => model.Value)
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Note)
+                                    @Html.TextAreaFor(model => model.Note, new {@class = "field_area form-control" })
+                                    @Html.ValidationMessageFor(model => model.Note)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <div class="side_by_side">
+                                        <input name="save" type="submit" value="حفظ" class="btn btn-success" />
+                                    </div>
+                                    @*<div class="side_by_side">
+                                            <input class="form-control" style="padding: 0" type="file" name="file" accept=".xlsx" />
+                                            @Html.ValidationMessage("")
+                                        </div>*@
+                                    @*<div class="side_by_side">*@
+                                    @*<input name="import" type="submit" value="استيراد" class="btn btn-success js-submit" />*@
+                                    @*<input id="importFile" name="import" type="hidden" value="" />
+                                        <input onclick="SendValue(this, 'importFile', 'استيراد')" type="button" value="استيراد" class="btn btn-success js-submit" />*@
+
+                                    @*</div>*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                }
+                        <div class="row">
+
+                        </div>
+
+                        
+                    </div>
+                </div>
+            </div>
+        </div>@*endrow*@
+        <div class="panel panel-default">
+            <div class="panel-heading">@ViewBag.Title</div>
+            <div class="panel-body">
+                <div class="form-group">
+                    <div class="table-responsive">
+                        <table data-order='[]' class="table table-striped table-bordered table-hover" id="dataTables-example">
+                            <thead>
+                                <tr>
+                                    <th>ر.ت</th>
+                                    <th>التاريخ</th>
+                                    <th>المصرف</th>
+                                    <th>رقم الصك</th>
+                                    <th>القيمة</th>
+                                    <th>ملاحظات</th>
+                                    @if (Model.CanEdit)
+                                    {
+                                    <th>تعديل</th>
+                                    }
+                                    @if (Model.CanDelete)
+                                    {
+                                    <th>حذف</th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    var count = 0;
+                                }
+                                @foreach (var item in Model.Grid.ToList())
+                                {
+                                    count++;
+                                    <tr class="odd gradeX">
+                                        <td>@count</td>
+                                        <td>@Html.DisplayFor(modelItem => item.Date)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.BankAccount)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.BondNumber)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.Value)</td>
+                                        <td title="@item.Note">@item.Note.Ellipsis()</td>
+                                        @if (Model.CanEdit)
+                                        {
+                                        <td>
+                                            <button name="editPastSuspendedBondId" value="@item.PastSuspendedBondId" class="btn btn-info">تعديل</button>
+                                        </td>
+                                        }
+                                        @if (Model.CanDelete)
+                                        {
+                                        <td>
+                                            @Html.Partial("_DeleteDialog", new DeleteDialog(nameof(item.PastSuspendedBondId), item.PastSuspendedBondId))
+                                        </td>
+                                        }
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>@*end panel panel-default*@
+    </div>
+</div>
+
+<!-- /.panel -->

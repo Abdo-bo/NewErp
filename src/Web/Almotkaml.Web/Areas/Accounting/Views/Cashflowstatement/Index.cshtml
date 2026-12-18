@@ -1,0 +1,25 @@
+﻿@model CashflowstatementModel
+@{
+    ViewBag.Title = "قائمة التدفقات النقدية";
+}
+
+@using (Ajax.BeginForm(new AjaxOptions()
+{
+    UpdateTargetId = "ajax-form",
+    OnSuccess = "DoNothing()",
+    OnBegin = "OnBegin()",
+    LoadingElementId = "divLoading"
+}))
+{
+    @Html.AntiForgeryToken()
+    @Html.SavedModel(Model)
+    <div id="ajax-form">
+        @Html.Partial("_Form", Model, ViewData)
+    </div>
+    @*@if (Model.CanSubmit)
+        {*@
+    @*<button name="save" value="save" class="btn btn-primary">حفظ</button>*@
+    @*@Html.ActionLink("طباعة", "Print", new { id = Model.CashflowstatementId }, new { @class = "btn btn-warning", target = "_blank" })*@
+
+    @*}*@
+}

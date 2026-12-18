@@ -1,0 +1,19 @@
+﻿@using Almotkaml.Extensions
+@using Almotkaml.HR
+@model EndServicesIndexModel
+@{
+    ViewBag.Title = "إنهاء الخدمات";
+}
+
+@using (Ajax.BeginForm("Index", null, new AjaxOptions()
+{
+    UpdateTargetId = "ajax-form",
+    OnSuccess = "RedirectToIndex()",
+    OnBegin = "OnBegin()",
+    LoadingElementId = "divLoading"
+}, new { target = "_blank" }))
+{
+    <div id="ajax-form">
+        @Html.Partial("_IndexForm", Model, ViewData)
+    </div>
+}

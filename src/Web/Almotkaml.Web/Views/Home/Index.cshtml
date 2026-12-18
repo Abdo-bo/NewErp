@@ -1,0 +1,20 @@
+@{
+    ViewBag.Title = "النظام المتكامل";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="hero">
+    <h1>نظام ERP المتكامل</h1>
+    <p class="sub">نظام واحد يجمع المحاسبة والموارد البشرية — اختر القسم للبدء</p>
+    <div class="cards">
+        <a class="card acc" href="@Url.Action("Index", "Home", new { area = "Accounting" })">
+            <div class="icon">₪</div>
+            <h2>المحاسبة</h2>
+            <p>القيود والفواتير والتقارير المالية</p>
+        </a>
+        <a class="card hr" href="@Url.Action("Index", "Home", new { area = "HR" })">
+            <div class="icon">👥</div>
+            <h2>الموارد البشرية</h2>
+            <p>الموظفون والرواتب والغيابات</p>
+        </a>
+    </div>
+</div>

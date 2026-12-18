@@ -33,14 +33,13 @@ jobs:
       - name: Build solution (Release)
         run: msbuild AlmotkamlERP.sln /p:Configuration=Release /m /v:m /nologo
 
-      # ── تجميع موقعَي النشر (Accounting + HR) ──
+      # ── تجميع موقع النشر الموحّد ──
       - name: Assemble publish sites
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
           $sites = [ordered]@{
-            "Accounting" = "src/Modules/Accounting/Almotkaml.Accounting.Mvc"
-            "HR"         = "src/Modules/HR/Almotkaml.HR.Mvc"
+            "AlmotkamlERP" = "src/Web/Almotkaml.Web"
           }
           foreach ($k in $sites.Keys) {
             $proj = $sites[$k]
@@ -82,8 +81,7 @@ jobs:
           name: "حزمة النشر — آخر بناء ناجح"
           prerelease: true
           body: |
-            حزمة IIS جاهزة — افكّ الملف وضِع كل مجلد في موقع IIS.
-            المحتوى:
-            - `Accounting/` — موقع المحاسبة
-            - `HR/` — موقع الموارد البشرية
+            حزمة IIS جاهزة — افكّ الملف وضِع مجلد `AlmotkamlERP` في موقع IIS.
+            نظام واحد بمنطقتين: المحاسبة + الموارد البشرية (تطبيق واحد).
+            قاعدة البيانات: `AlmotkamlERP` (تُنشأ تلقائيًا عند أول تشغيل).
           files: NewErp-publish.zip

@@ -1,4 +1,4 @@
-﻿Microsoft Visual Studio Solution File, Format Version 12.00
+Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
@@ -16,7 +16,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.Accounting.Entity
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.Accounting.Models", "src\Modules\Accounting\Almotkaml.Accounting.Models\Almotkaml.Accounting.Models.csproj", "{7DF9BA4E-B866-45CE-9536-22AC1064C40A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.Accounting.Mvc", "src\Modules\Accounting\Almotkaml.Accounting.Mvc\Almotkaml.Accounting.Mvc.csproj", "{1D70CD0E-5656-4EBB-9F76-C186D19723AF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.Web", "src\Web\Almotkaml.Web\Almotkaml.Web.csproj", "{EF3D10A9-8D88-493E-9AEE-BDCDDE49B1F1}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.Accounting.Reports", "src\Modules\Accounting\Almotkaml.Accounting.Reports\Almotkaml.Accounting.Reports.csproj", "{A8FB252C-B0B0-4768-B214-35570EBB9BAB}"
 EndProject
@@ -33,8 +33,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.HR.EntityCore", "src\Modules\HR\Almotkaml.HR.EntityCore\Almotkaml.HR.EntityCore.csproj", "{14B7EBF2-A77C-4134-BF67-B6EB886500FA}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.HR.Models", "src\Modules\HR\Almotkaml.HR.Models\Almotkaml.HR.Models.csproj", "{E87B541A-3936-4D30-9E36-9DE7D220039D}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.HR.Mvc", "src\Modules\HR\Almotkaml.HR.Mvc\Almotkaml.HR.Mvc.csproj", "{8DAEC741-7971-4015-BAB6-3DB2F6103E33}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Almotkaml.HR.Others", "src\Modules\HR\Almotkaml.HR.Others\Almotkaml.HR.Others.csproj", "{CF80820F-CD0F-4BEF-8674-BD64025BCA69}"
 EndProject
@@ -114,10 +112,6 @@ Global
 		{E87B541A-3936-4D30-9E36-9DE7D220039D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E87B541A-3936-4D30-9E36-9DE7D220039D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E87B541A-3936-4D30-9E36-9DE7D220039D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{8DAEC741-7971-4015-BAB6-3DB2F6103E33}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{8DAEC741-7971-4015-BAB6-3DB2F6103E33}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{8DAEC741-7971-4015-BAB6-3DB2F6103E33}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{8DAEC741-7971-4015-BAB6-3DB2F6103E33}.Release|Any CPU.Build.0 = Release|Any CPU
 		{CF80820F-CD0F-4BEF-8674-BD64025BCA69}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{CF80820F-CD0F-4BEF-8674-BD64025BCA69}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CF80820F-CD0F-4BEF-8674-BD64025BCA69}.Release|Any CPU.ActiveCfg = Release|Any CPU
