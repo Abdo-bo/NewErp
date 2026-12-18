@@ -31,7 +31,7 @@ jobs:
         run: nuget restore AlmotkamlERP.sln -NonInteractive
 
       - name: Build solution (Release)
-        run: msbuild AlmotkamlERP.sln /p:Configuration=Release /m /v:m /nologo "/clp:ErrorsOnly;Summary"
+        run: msbuild AlmotkamlERP.sln /p:Configuration=Release /m /v:m /nologo
 
       # ── تجميع موقعَي النشر (Accounting + HR) ──
       - name: Assemble publish sites
