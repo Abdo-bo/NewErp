@@ -63,6 +63,7 @@ jobs:
       - name: Package as ZIP
         shell: pwsh
         run: |
+          Copy-Item deploy/NewErp-Deploy.cmd, deploy/NewErp-Deploy.ps1, deploy/README.md publish\ -Force
           Compress-Archive -Path publish\* -DestinationPath NewErp-publish.zip -Force
           Get-Item NewErp-publish.zip | Format-List Name, Length
 
