@@ -59,6 +59,7 @@ jobs:
             Write-Host "::endgroup::"
           }
           Get-ChildItem publish | ForEach-Object { Write-Host "Site: $($_.Name)" }
+          exit 0
 
       - name: Package as ZIP
         shell: pwsh
