@@ -35,6 +35,16 @@
     <IntermediateOutputPath>C:\Users\M32D5~1.ABD\AppData\Local\Temp\vs8B8D.tmp\Release\</IntermediateOutputPath>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Configuration" />
     <Compile Include="Absence.cs" />
     <Compile Include="AccountingDomain\AccountingManual.cs" />
     <Compile Include="AccountingDomain\CostCenter.cs" />
@@ -224,11 +234,13 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\Core\Almotkaml\Almotkaml\Almotkaml.csproj">
-      <Project>{7a1e5f14-ed60-45e6-819c-83c9d3470349}</Project>
+      <Project>{7a1e5f14-ed60-45e6-819c-83c9d3470349}  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
       <Name>Almotkaml</Name>
     </ProjectReference>
     <ProjectReference Include="..\Almotkaml.HR\Almotkaml.HR.csproj">
-      <Project>{8e46249c-7bd0-4bb3-bec8-41b4a8ee1b2c}</Project>
+      <Project>{8e46249c-7bd0-4bb3-bec8-41b4a8ee1b2c}  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
       <Name>Almotkaml.HR</Name>
     </ProjectReference>
   </ItemGroup>
@@ -262,4 +274,5 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

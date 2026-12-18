@@ -33,6 +33,16 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Configuration" />
     <Compile Include="AccountingLevel.cs" />
     <Compile Include="AccountingManualFactory\AccountingManualBuilder.cs" />
     <Compile Include="AccountingManualFactory\AccountingManualModifier.cs" />
@@ -176,15 +186,18 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\Core\Almotkaml.Erp\Almotkaml.Erp\Almotkaml.Erp.csproj">
-      <Project>{e47785b3-fa10-48b8-925c-619ffbcc4291}</Project>
+      <Project>{e47785b3-fa10-48b8-925c-619ffbcc4291}  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
       <Name>Almotkaml.Erp</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\..\Core\Almotkaml\Almotkaml\Almotkaml.csproj">
-      <Project>{7a1e5f14-ed60-45e6-819c-83c9d3470349}</Project>
+      <Project>{7a1e5f14-ed60-45e6-819c-83c9d3470349}  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
       <Name>Almotkaml</Name>
     </ProjectReference>
     <ProjectReference Include="..\Almotkaml.Accounting\Almotkaml.Accounting.csproj">
-      <Project>{94255ddb-a7c6-446a-a350-81804c7a3074}</Project>
+      <Project>{94255ddb-a7c6-446a-a350-81804c7a3074}  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
       <Name>Almotkaml.Accounting</Name>
     </ProjectReference>
   </ItemGroup>
@@ -199,4 +212,5 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
