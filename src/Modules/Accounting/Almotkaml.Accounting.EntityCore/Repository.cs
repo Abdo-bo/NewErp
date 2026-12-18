@@ -31,18 +31,18 @@ namespace Almotkaml.Accounting.EntityCore
 
         public int LimitReached() => Context.Set<TDomain>().Count();
         #region Accountig DB (منقولة من وحدة الموارد البشرية لتوحيد النواة)
-        public void AddAccountig(TDomain domain) => AContext.Set<TDomain>().Add(domain);
+        public void AddAccountig(TDomain domain) => Context.Set<TDomain>().Add(domain);
 
-        public virtual TDomain FindAccountig(object id) => AContext.Set<TDomain>().Find(id);
+        public virtual TDomain FindAccountig(object id) => Context.Set<TDomain>().Find(id);
 
-        public virtual IEnumerable<TDomain> GetAllAccountig() => AContext.Set<TDomain>();
+        public virtual IEnumerable<TDomain> GetAllAccountig() => Context.Set<TDomain>();
 
-        public virtual void RemoveAccountig(TDomain domain) => AContext.Set<TDomain>().Remove(domain);
+        public virtual void RemoveAccountig(TDomain domain) => Context.Set<TDomain>().Remove(domain);
 
         public virtual void RemoveRangeAccountig(IEnumerable<TDomain> domains)
-            => AContext.Set<TDomain>().RemoveRange(domains);
+            => Context.Set<TDomain>().RemoveRange(domains);
 
-        public virtual void AddRangeAccountig(IEnumerable<TDomain> domains) => AContext.Set<TDomain>().AddRange(domains);
+        public virtual void AddRangeAccountig(IEnumerable<TDomain> domains) => Context.Set<TDomain>().AddRange(domains);
         #endregion
     }
 }
