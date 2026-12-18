@@ -770,7 +770,7 @@ namespace Almotkaml.Accounting.EntityCore
         public void Complete(Expression<Func<Notify, bool>> expression, string description)
         {
             if (expression != null)
-                DbContext.Activities.Add(Activity.New(DbContext.LoggedInUserId, expression.ToExpressionTarget(), DateTime.Now, description));
+                DbContext.Activities.Add(Activity.New(DbContext.LoggedInUserId, expression.ToExpressionTarget()));
 
             Complete();
         }
@@ -779,7 +779,7 @@ namespace Almotkaml.Accounting.EntityCore
         {
             if (expression != null)
             {
-                DbContext.Activities.Add(Activity.New(DbContext.LoggedInUserId, expression.ToExpressionTarget(), DateTime.Now.Date, description));
+                DbContext.Activities.Add(Activity.New(DbContext.LoggedInUserId, expression.ToExpressionTarget()));
             }
 
             return TryComplete();
