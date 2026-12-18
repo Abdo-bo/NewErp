@@ -101,28 +101,23 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\Core\Almotkaml.Erp\Almotkaml.Erp\Almotkaml.Erp.csproj">
-      <Project>{e47785b3-fa10-48b8-925c-619ffbcc4291}  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-</Project>
+      <Project>{e47785b3-fa10-48b8-925c-619ffbcc4291}</Project>
       <Name>Almotkaml.Erp</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\..\Core\Almotkaml\Almotkaml\Almotkaml.csproj">
-      <Project>{7a1e5f14-ed60-45e6-819c-83c9d3470349}  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-</Project>
+      <Project>{7a1e5f14-ed60-45e6-819c-83c9d3470349}</Project>
       <Name>Almotkaml</Name>
     </ProjectReference>
     <ProjectReference Include="..\Almotkaml.Accounting.Domain\Almotkaml.Accounting.Domain.csproj">
-      <Project>{fa7c1c43-20ee-4643-80f8-ff6f2c2be54c}  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-</Project>
+      <Project>{fa7c1c43-20ee-4643-80f8-ff6f2c2be54c}</Project>
       <Name>Almotkaml.Accounting.Domain</Name>
     </ProjectReference>
     <ProjectReference Include="..\Almotkaml.Accounting.Models\Almotkaml.Accounting.Models.csproj">
-      <Project>{7DF9BA4E-B866-45CE-9536-22AC1064C40A}  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-</Project>
+      <Project>{7DF9BA4E-B866-45CE-9536-22AC1064C40A}</Project>
       <Name>Almotkaml.Accounting.Models</Name>
     </ProjectReference>
     <ProjectReference Include="..\Almotkaml.Accounting\Almotkaml.Accounting.csproj">
-      <Project>{94255ddb-a7c6-446a-a350-81804c7a3074}  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-</Project>
+      <Project>{94255ddb-a7c6-446a-a350-81804c7a3074}</Project>
       <Name>Almotkaml.Accounting</Name>
     </ProjectReference>
   </ItemGroup>
