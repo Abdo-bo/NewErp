@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Configuration;
 using System.Data.SqlClient;
 using System.Reflection;
@@ -9,6 +9,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage;
 using Almotkaml.Extensions;
+using System.Linq;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Almotkaml.Web.Infrastructure
 {
@@ -49,7 +51,44 @@ namespace Almotkaml.Web.Infrastructure
                 CreateTablesGuarded(new HrDbContext(hrConn, 0), accConn);
             }
 
+            // EF يُشغّل Migrate() عند أول طلب — نسجّل كل الترحيلات كمُطبَّقة
+            // لأن الجداول أُنشئت أصلًا بسكربتاتنا (وإلا فشل بقول "الجدول موجود")
+            MarkMigrationsApplied(accConn, typeof(AccountingDbContext).Assembly);
+            MarkMigrationsApplied(accConn, typeof(HrDbContext).Assembly);
+
             SeedIfEmpty(accConn);
+        }
+
+        /// <summary>
+        /// تسجيل كل ترحيلات EF المجمّدة في المشروع كمُطبَّقة مسبقًا في
+        /// __EFMigrationsHistory — لأن الجداول أُنشئت بسكربتاتنا المحمية،
+        /// وبذلك يصبح Database.Migrate() (الذي يُستدعى عند أول طلب) بلا عمل.
+        /// </summary>
+        private static void MarkMigrationsApplied(string connectionString, Assembly migrationsAssembly)
+        {
+            ExecuteSql(connectionString,
+                "IF OBJECT_ID(N'[dbo].[__EFMigrationsHistory]') IS NULL " +
+                "CREATE TABLE [dbo].[__EFMigrationsHistory] (" +
+                "[MigrationId] nvarchar(150) NOT NULL, " +
+                "[ProductVersion] nvarchar(32) NOT NULL, " +
+                "CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId]))");
+
+            Type[] types;
+            try { types = migrationsAssembly.GetTypes(); }
+            catch (ReflectionTypeLoadException ex) { types = ex.Types.Where(x => x != null).ToArray(); }
+
+            foreach (var type in types)
+            {
+                if (type.IsAbstract || !typeof(Migration).IsAssignableFrom(type))
+                    continue;
+                var attr = (MigrationAttribute)Attribute.GetCustomAttribute(type, typeof(MigrationAttribute));
+                if (attr == null || string.IsNullOrEmpty(attr.Id))
+                    continue;
+                ExecuteSql(connectionString,
+                    "IF NOT EXISTS (SELECT 1 FROM [dbo].[__EFMigrationsHistory] WHERE [MigrationId] = @n) " +
+                    "INSERT INTO [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (@n, N'1.1.0')",
+                    attr.Id);
+            }
         }
 
         /// <summary>
