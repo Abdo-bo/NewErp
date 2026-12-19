@@ -1,28 +1,13 @@
-﻿<!DOCTYPE html>
-<html lang="ar">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
 
 <head>
-
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <title>@(ViewBag.Title ?? "تسجيل الدخول")</title>
+    <script>try { var t = localStorage.getItem('dash26-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
 
-    @{
-        try
-        {
-            <title>@ViewBag.Title</title>
-        }
-        catch
-        {
-            <title>@ViewBag.Title</title>
-        }
-    }
-
-    <!-- Bootstrap Core CSS -->
-    <link href="@Url.Content("~/Contents/Main.css")" rel="stylesheet">
-    <link href="~/Contents/css/bootstrap.min.css" rel="stylesheet">
     <link href="@Url.Content("~/Contents/css/droidarabickufi.css")" rel="stylesheet" type="text/css" />
     <style type="text/css">
         * {
@@ -35,26 +20,31 @@
         }
     </style>
 
-
-    <!-- MetisMenu CSS -->
-    <link href="~/Contents/css/plugins/metisMenu/metisMenu.min.css" rel="stylesheet">
-
-    <!-- Custom CSS -->
-    <link href="~/Contents/css/sb-admin-2.css" rel="stylesheet">
-
-    <!-- Custom Fonts -->
-    <link href="~/Contents/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-
+    <link href="@Url.Content("~/Contents/Main.css")" rel="stylesheet">
+    <link href="@Url.Content("~/Contents/css/adminator/adminator.css")" rel="stylesheet">
+    <link href="@Url.Content("~/Contents/css/adminator/auth-forms.css")" rel="stylesheet">
+    <link href="@Url.Content("~/Contents/css/adminator/erp-auth.css")" rel="stylesheet">
 </head>
-<body>
-    @RenderBody()
-    @Html.Partial("_Footer")
+
+<body data-auth-page="signin">
+    <div class="auth-shell">
+        <aside class="auth-aside">
+            <div class="auth-brand">
+                <div class="logo"><img src="@Url.Content("~/Images/Almotkaml.png")" alt="شعار" /></div>
+                <div class="name">منظومة الموارد البشرية</div>
+            </div>
+            <p class="auth-aside-slogan">نظام المتكامل لإدارة وخدمات تقنية المعلومات — شؤون موظفين ورواتب وحضور وإجازات بواجهة عربية متكاملة.</p>
+            <div class="auth-aside-footer">© المتكامل لإدارة وتقنية المعلومات</div>
+        </aside>
+        <main class="auth-main">
+            <div class="auth-card">
+                @RenderBody()
+            </div>
+            <div class="erp-auth-footer">
+                @Html.Partial("_Footer")
+            </div>
+        </main>
+    </div>
 </body>
+
 </html>

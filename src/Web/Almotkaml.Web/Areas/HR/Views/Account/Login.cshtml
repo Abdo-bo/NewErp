@@ -1,50 +1,40 @@
-﻿@model LoginModel
+@model LoginModel
 
 @{
     ViewBag.Title = "تسجيل الدخول";
-    Layout = "~/Areas/HR/Views/Shared/_Login.cshtml";
+    Layout = "~/Areas/HR/Views/Shared/_OutSystem.cshtml";
 }
 
 @using (Html.BeginForm())
 {
     @Html.AntiForgeryToken()
     @Html.SavedModel(Model)
-    <div class="limiter">
-        <div class="container-login100">
-            <div class="wrap-login100 p-t-0 p-b-20">
-                <form class="login100-form validate-form">
-                    <span class="login100-form-title p-b-20">تسجيل الدخول</span>
-                    <span class="login100-form-avatar">
-                        @{
-                            var info = Html.GetCompanyInfo();
-                            var infoName = info.LongName ?? info.ShortName ?? "شركة المتكامل لإدارة وخدمات تقنية المعلومات";
-                        }
-                        @if (info.LogoPath != null)
-                        {
-                            <img  src="@Url.Content("~/" + info.LogoPath)">
-                        }
-                        else
-                        {
-                            <img src="@Url.Content("~/images/Almotkaml.png")">
-                        }
-                     </span>
-                      <span class="login100-form-titleLogin p-b-10">@infoName</span>
-                    <div class="note">@Html.Application().Message</div>
-                    <div class="wrap-input100 validate-input m-t-20 m-b-35">
-                        @Html.TextBoxFor(model => model.UserName, new { @class = " input100 form-control", placeholder = "اسم الدخول", autofocus = "" })
-                        <span class="focus-input100"></span>
-                    </div>
-                    <div class="wrap-input100 validate-input m-b-40">
-                        @Html.PasswordFor(model => model.Password, new { @class = "input100  form-control", placeholder = "كلمة المرور", value = "" })
-                        <span class="focus-input100"></span>
-                    </div>
-                    <div class="container-login100-form-btn">
-                        <button class="login100-form-btn">
-                            دخول 
-                        </button>
-                    </div>             
-                </form>
-            </div>
-        </div>
+    <h1>تسجيل الدخول</h1>
+    @{
+        var info = Html.GetCompanyInfo();
+        var infoName = info.LongName ?? info.ShortName ?? "شركة المتكامل لإدارة وخدمات تقنية المعلومات";
+    }
+    <div class="erp-login-brand">
+        @if (info.LogoPath != null)
+        {
+            <img src="@Url.Content("~/"+info.LogoPath)" alt="" />
+        }
+        else
+        {
+            <img src="@Url.Content("~/images/Almotkaml.png")" alt="" />
+        }
+        <span>@infoName</span>
     </div>
+    <div class="note">@Html.Application().Message</div>
+    <fieldset class="auth-fields">
+        <div class="field">
+            <label class="field-label" for="UserName">اسم الدخول</label>
+            @Html.TextBoxFor(model => model.UserName, new { @class = "input", placeholder = "اسم الدخول", autofocus = "" })
+        </div>
+        <div class="field">
+            <label class="field-label" for="Password">كلمة المرور</label>
+            @Html.PasswordFor(model => model.Password, new { @class = "input", placeholder = "كلمة المرور", value = "" })
+        </div>
+        <button type="submit" class="btn btn--primary auth-submit">دخول</button>
+    </fieldset>
 }
