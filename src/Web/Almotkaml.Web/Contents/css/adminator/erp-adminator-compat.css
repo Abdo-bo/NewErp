@@ -1,0 +1,171 @@
+/* ============================================================
+   Almotkaml ERP × Adminator 4.5 — طبقة توافق
+   تُحمَّل بعد adminator.css و Main.css لتأمين التوافق مع شاشات
+   النظام القائمة على Bootstrap 3 و FontAwesome 4.
+   ============================================================ */
+
+/* 1) خط النظام العربي يبقى كما هو */
+body {
+	font-family: 'Droid Arabic Kufi', 'Inter', 'Open Sans', sans-serif;
+}
+
+/* 2) أيقونات FontAwesome داخل عناصر القائمة/Adminator */
+.d-sidebar .nav-link .fa {
+	font-size: 15px;
+	width: 20px;
+	text-align: center;
+	margin-inline-end: 4px;
+}
+.nav-submenu .fa {
+	width: 18px;
+	text-align: center;
+}
+.icon-btn .fa,
+.dd-item .fa {
+	font-size: 14px;
+}
+
+/* 3) حالات التفعيل عندما ترسل الشاشات class="active" (نمط النظام القديم) */
+.nav-link.active {
+	background: var(--primary-soft);
+	box-shadow: inset var(--active-edge, 3px) 0 0 var(--primary);
+	color: var(--primary);
+}
+.nav-submenu a.active {
+	background: var(--primary-soft);
+	color: var(--primary);
+	font-weight: 600;
+}
+
+/* 4) القوائم الفرعية العربية قد تتجاوز 400px — لا يُقصّ محتواها */
+.nav-item-group.is-open .nav-submenu {
+	max-height: 2400px;
+}
+
+/* 5) شعار النظام داخل .brand-logo بدلاً من SVG القالب */
+.brand-logo img {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+	border-radius: 6px;
+	background: #fff;
+}
+
+/* 6) ترويسة المنشأة أعلى المحتوى */
+.erp-company-head {
+	align-items: center;
+	display: flex;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+.erp-company-head img {
+	width: 40px;
+	height: 40px;
+	object-fit: contain;
+}
+.erp-company-head .erp-company-name {
+	color: var(--t-base);
+	font-size: 20px;
+	font-weight: 600;
+}
+
+/* 7) عناصر نصية في الشريط العلوي */
+.erp-meta {
+	align-items: center;
+	color: var(--t-muted);
+	display: flex;
+	font-size: 12.5px;
+	gap: 6px;
+	white-space: nowrap;
+}
+.erp-demo {
+	background: #fee2e2;
+	border: 1px solid #fecaca;
+	border-radius: 999px;
+	color: #b91c1c;
+	font-size: 11px;
+	font-weight: 700;
+	padding: 3px 10px;
+}
+
+/* 8) زر الوضع الليلي: أيقونة الشمس تظهر في الوضع الداكن فقط */
+.theme-btn .ic-sun {
+	display: none;
+}
+html[data-theme="dark"] .theme-btn .ic-sun {
+	display: block;
+}
+html[data-theme="dark"] .theme-btn .ic-moon {
+	display: none;
+}
+
+/* 9) عناصر قائمة الحساب المنسدلة */
+.dd-menu .dd-item {
+	align-items: center;
+	color: var(--t-base);
+	display: flex;
+	font-size: 13.5px;
+	gap: 8px;
+	padding: 9px 12px;
+	text-decoration: none;
+}
+.dd-menu .dd-item:hover {
+	background: var(--bg-hover);
+	color: var(--t-base);
+}
+.dd-menu .dd-item .fa {
+	color: var(--t-muted);
+}
+.dd-menu .dd-head {
+	color: var(--t-muted);
+	font-size: 12.5px;
+	font-weight: 600;
+	padding: 10px 12px;
+}
+
+/* 10) صندوق المستخدم أسفل القائمة */
+.workspace-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* 11) تذييل الصفحة */
+.erp-footer {
+	color: var(--t-light);
+	font-size: 12.5px;
+	text-align: center;
+}
+
+/* 12) عناصر Bootstrap القديمة تعيش ضمن الحاوية الجديدة */
+.content .panel,
+.content .well {
+	border-color: var(--border);
+}
+.content .page-header {
+	border-color: var(--border);
+	color: var(--t-base);
+}
+.content table.table > thead > tr > th {
+	border-bottom-color: var(--border);
+	color: var(--t-muted);
+	font-weight: 600;
+}
+.content .btn {
+	vertical-align: middle;
+}
+.content img {
+	max-width: 100%;
+}
+
+/* 13) التنبيهات القديمة (NotificationFx) أعلى كل شيء */
+.ns-show,
+.ns-box {
+	z-index: 4000;
+}
+
+/* 14) Toastr / select2 فوق القوائم المنسدلة */
+.toastify,
+.select2-container--open {
+	z-index: 3500;
+}
