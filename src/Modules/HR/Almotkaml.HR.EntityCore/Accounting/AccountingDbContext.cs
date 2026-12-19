@@ -1,4 +1,4 @@
-﻿using Almotkaml.HR.Domain.AccountingDomain;
+using Almotkaml.HR.Domain.AccountingDomain;
 using Almotkaml.HR.EntityCore;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -20,7 +20,7 @@ namespace Almotkaml.Accounting
         {
             if (_connectionString == null)
             {
-                optionsBuilder.UseSqlServer("Server=.; Database=AlmotkamlAccountingOptics; Integrated security=false;User ID = sa; Password = !QA2ws3ed");
+                optionsBuilder.UseSqlServer("Server=.; Database=AlmotkamlERP; Integrated security=false;User ID = sa; Password = !QA2ws3ed");
                 return;
             }
             optionsBuilder.UseSqlServer(_connectionString);

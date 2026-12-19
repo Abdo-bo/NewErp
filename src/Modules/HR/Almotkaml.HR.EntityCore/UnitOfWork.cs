@@ -1,4 +1,4 @@
-﻿using Almotkaml.Accounting;
+using Almotkaml.Accounting;
 using Almotkaml.Extensions;
 using Almotkaml.HR.Domain;
 using Almotkaml.HR.EntityCore.Repositories;
@@ -109,8 +109,7 @@ namespace Almotkaml.HR.EntityCore
             Check.NotNull(appConfig, nameof(appConfig));
             Context = new HrDbContext(appConfig.ConnectionString, loggedInUserId);
 
-            appConfig.ConnectionString = "Server=.; Database=AlmotkamlAccountingOptics; Integrated security=false;User=sa; Password=!QA2ws3ed;";
-            AContext = new AccountingDbContext(appConfig.ConnectionString, loggedInUserId);// new AccountingDbContext();
+            AContext = new AccountingDbContext(appConfig.ConnectionString, loggedInUserId);
 
 
             if (!Context.Database.GetPendingMigrations().Any())
