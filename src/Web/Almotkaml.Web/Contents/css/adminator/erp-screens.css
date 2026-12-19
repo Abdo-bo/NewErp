@@ -1,0 +1,281 @@
+/* ============================================================
+   Almotkaml ERP × Adminator — توحيد شكل جميع الشاشات
+   يُحمَّل بعد adminator.css ويمنح مكوّنات Bootstrap 3
+   (المستخدمة في كل شاشات النظام) مظهر Adminator الموحّد.
+   ============================================================ */
+
+/* ---------- اللوحات (Panels → بطاقات) ---------- */
+.panel {
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+	margin-bottom: 20px;
+}
+.panel-heading {
+	background: transparent;
+	border-bottom: 1px solid var(--border-soft);
+	border-radius: 12px 12px 0 0;
+	padding: 14px 18px;
+}
+.panel-title {
+	color: var(--t-base);
+	font-size: 14.5px;
+	font-weight: 700;
+}
+.panel-body {
+	padding: 18px;
+}
+.panel-footer {
+	background: var(--bg-muted);
+	border-top: 1px solid var(--border-soft);
+	border-radius: 0 0 12px 12px;
+	padding: 12px 18px;
+}
+.panel-primary { border-top: 3px solid var(--primary); }
+.panel-success { border-top: 3px solid var(--success); }
+.panel-danger { border-top: 3px solid var(--danger); }
+.panel-warning { border-top: 3px solid var(--warning); }
+.panel-info { border-top: 3px solid var(--info); }
+
+/* ---------- الأزرار (شكل Adminator + ألوان النظام) ---------- */
+.btn {
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 600;
+	padding: 8px 16px;
+	transition: all .18s ease;
+}
+.btn-lg {
+	border-radius: 9px;
+	font-size: 14px;
+	padding: 11px 22px;
+}
+.btn-sm {
+	border-radius: 7px;
+	font-size: 12px;
+	padding: 5px 12px;
+}
+.btn-xs {
+	border-radius: 6px;
+	font-size: 11px;
+	padding: 3px 9px;
+}
+.btn-default {
+	background: var(--bg-card);
+	border-color: var(--border);
+	color: var(--t-base);
+}
+.btn-default:hover,
+.btn-default:focus {
+	background: var(--bg-hover);
+	border-color: var(--border);
+	color: var(--t-base);
+}
+.btn-block { display: block; width: 100%; }
+
+/* ---------- النماذج ---------- */
+.form-control {
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	color: var(--t-base);
+	font-size: 14px;
+	padding: 8px 12px;
+	transition: border-color .18s, box-shadow .18s;
+}
+.form-control:focus {
+	border-color: var(--primary);
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+	outline: 0;
+}
+select.form-control,
+select.input { height: 38px; }
+textarea.form-control { min-height: 90px; }
+.form-group { margin-bottom: 16px; }
+.help-block {
+	color: var(--t-muted);
+	font-size: 12.5px;
+	margin-top: 6px;
+}
+.input-group-addon {
+	background: var(--bg-muted);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	color: var(--t-muted);
+}
+.input-group .form-control { border-radius: 8px; }
+
+/* ---------- التسميات والشارات ---------- */
+.label,
+.badge {
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 3px 10px;
+}
+
+/* ---------- الجداول ---------- */
+.table > thead > tr > th {
+	background: var(--bg-muted);
+	border-bottom: 1px solid var(--border);
+	color: var(--t-muted);
+	font-size: 12.5px;
+	font-weight: 600;
+	padding: 10px 12px;
+	vertical-align: middle;
+}
+.table > tbody > tr > td {
+	border-top: 1px solid var(--border-soft);
+	color: var(--t-base);
+	padding: 10px 12px;
+	vertical-align: middle;
+}
+.table-striped > tbody > tr:nth-of-type(odd) { background: var(--bg-muted); }
+.table-hover > tbody > tr:hover { background: var(--bg-hover); }
+.table-bordered { border-color: var(--border); }
+.table-bordered > thead > tr > th,
+.table-bordered > tbody > tr > td { border-color: var(--border); }
+
+/* ---------- الآبار والتنبيهات ---------- */
+.well {
+	background: var(--bg-muted);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	box-shadow: none;
+}
+.alert { border-radius: 10px; }
+.alert-success { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+.alert-danger { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+.alert-warning { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+.alert-info { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+
+/* ---------- النوافذ المنبثقة ---------- */
+.modal-content {
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	box-shadow: 0 20px 50px -12px rgba(15, 23, 42, .35);
+	color: var(--t-base);
+}
+.modal-header {
+	border-bottom: 1px solid var(--border-soft);
+	padding: 16px 20px;
+}
+.modal-title {
+	color: var(--t-base);
+	font-size: 16px;
+	font-weight: 700;
+}
+.modal-body { padding: 20px; }
+.modal-footer {
+	border-top: 1px solid var(--border-soft);
+	padding: 14px 20px;
+}
+.modal-backdrop.in { opacity: .5; }
+
+/* ---------- التبويبات ---------- */
+.nav-tabs {
+	border-bottom: 1px solid var(--border);
+}
+.nav-tabs > li > a {
+	border-radius: 8px 8px 0 0;
+	color: var(--t-muted);
+	margin-right: 4px;
+}
+.nav-tabs > li.active > a,
+.nav-tabs > li.active > a:hover,
+.nav-tabs > li.active > a:focus {
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-bottom-color: var(--bg-card);
+	color: var(--primary);
+	font-weight: 600;
+}
+.tab-content { padding-top: 16px; }
+
+/* ---------- الترقيم (Pagination) ---------- */
+.pagination > li > a,
+.pagination > li > span {
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	color: var(--t-base);
+	margin: 0 3px;
+}
+.pagination > li > a:hover {
+	background: var(--bg-hover);
+	border-color: var(--border);
+	color: var(--primary);
+}
+.pagination > .active > a,
+.pagination > .active > span {
+	background: var(--primary);
+	border-color: var(--primary);
+	color: #fff;
+}
+.pagination > .disabled > a { color: var(--t-light); }
+
+/* ---------- عناوين الشاشات ---------- */
+.page-header {
+	border-bottom: 1px solid var(--border);
+	color: var(--t-base);
+	font-size: 20px;
+	font-weight: 700;
+	padding-bottom: 10px;
+}
+.page-header small { color: var(--t-muted); font-weight: 400; }
+
+/* ---------- قوائم الاختيار المنسدلة (Bootstrap) ---------- */
+.dropdown-menu {
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	box-shadow: 0 12px 30px -8px rgba(15, 23, 42, .25);
+	padding: 6px;
+}
+.dropdown-menu > li > a {
+	border-radius: 6px;
+	color: var(--t-base);
+	font-size: 13.5px;
+	padding: 7px 12px;
+}
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus {
+	background: var(--bg-hover);
+	color: var(--t-base);
+}
+.dropdown-menu .divider { background: var(--border-soft); margin: 5px 0; }
+
+/* ---------- شريط التقدم ---------- */
+.progress {
+	background: var(--bg-muted);
+	border-radius: 999px;
+	box-shadow: none;
+}
+.progress-bar { border-radius: 999px; }
+
+/* ---------- المسارات (Breadcrumb) ---------- */
+.breadcrumb {
+	background: var(--bg-muted);
+	border-radius: 8px;
+	margin-bottom: 18px;
+	padding: 8px 14px;
+}
+.breadcrumb > li > a { color: var(--t-muted); }
+.breadcrumb > .active { color: var(--t-base); }
+
+/* ---------- مجموعات العناصر ---------- */
+.list-group-item {
+	background: var(--bg-card);
+	border-color: var(--border-soft);
+	color: var(--t-base);
+}
+.list-group-item.active {
+	background: var(--primary);
+	border-color: var(--primary);
+}
+
+/* ---------- فاصل مزدوج ونصوص مساعدة ---------- */
+hr { border-color: var(--border-soft); }
+.text-muted { color: var(--t-muted) !important; }

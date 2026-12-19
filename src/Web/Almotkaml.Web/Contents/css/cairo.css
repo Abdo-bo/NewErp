@@ -1,0 +1,43 @@
+/* ============================================================
+   خط Cairo — الخط الرسمي لمنظومة المتكامل
+   متغيّر الوزن (200–900) · عربي + لاتيني
+   ============================================================ */
+@font-face {
+	font-family: 'Cairo';
+	src: url('../fonts/cairo/Cairo.ttf') format('truetype-variations'),
+		url('../fonts/cairo/Cairo.ttf') format('truetype');
+	font-weight: 200 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* أوزان صريحة للمتصفحات التي لا تدعم الخطوط المتغيّرة */
+@font-face {
+	font-family: 'Cairo';
+	src: url('../fonts/cairo/Cairo.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Cairo';
+	src: url('../fonts/cairo/Cairo.ttf') format('truetype');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Cairo';
+	src: url('../fonts/cairo/Cairo.ttf') format('truetype');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* تفعيل Cairo داخل متغيّرات قالب Adminator */
+:root {
+	--font-body: 'Cairo', 'Droid Arabic Kufi', sans-serif;
+	--font-display: 'Cairo', 'Droid Arabic Kufi', sans-serif;
+}

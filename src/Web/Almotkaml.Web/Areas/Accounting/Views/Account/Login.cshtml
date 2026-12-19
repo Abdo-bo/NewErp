@@ -2,31 +2,17 @@
 
 @{
     ViewBag.Title = "تسجيل الدخول";
-    Layout = "~/Areas/Accounting/Views/Shared/_OutSystem.cshtml";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+    var info = Html.GetCompanyInfo();
+    ViewData["CompanyName"] = info != null ? (info.LongName ?? info.ShortName ?? "شركة المتكامل لإدارة وخدمات تقنية المعلومات") : null;
+    ViewData["CompanyLogo"] = info != null && info.LogoPath != null ? Url.Content(info.LogoPath) : Url.Content("~/Images/Almotkaml.png");
+    ViewData["LoginMessage"] = Model.ValidationMessage;
+    ViewData["Years"] = new SelectList(Model.YearsList, Model.Year);
 }
 
 @using (Html.BeginForm())
 {
     @Html.AntiForgeryToken()
     @Html.SavedModel(Model)
-    <h1>تسجيل الدخول</h1>
-    <p class="sub">أدخل بياناتك للوصول إلى منظومة المحاسبة العامة</p>
-    <div class="note">@Model.ValidationMessage</div>
-    @Html.ValidationSummary(false, "", new { @class = "note" })
-    <fieldset class="auth-fields">
-        <div class="field">
-            <label class="field-label" for="UserName">اسم الدخول</label>
-            @Html.TextBoxFor(model => model.UserName, new { @class = "input", placeholder = "اسم الدخول", autofocus = "" })
-        </div>
-        <div class="field">
-            <label class="field-label" for="Password">كلمة المرور</label>
-            @Html.PasswordFor(model => model.Password, new { @class = "input", placeholder = "كلمة المرور", value = "" })
-        </div>
-        <div class="field">
-            <label class="field-label" for="Year">السنة المالية</label>
-            @Html.DropDownListFor(model => model.Year, new SelectList(Model.YearsList)
-                , new { @class = "input", style = "width: 100%" })
-        </div>
-        <input type="submit" name="submit" value="دخول" class="btn btn--primary auth-submit" />
-    </fieldset>
+    @Html.Partial("~/Views/Shared/_LoginForm.cshtml")
 }

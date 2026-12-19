@@ -1,0 +1,47 @@
+@* ============================================================
+    نموذج تسجيل الدخول الموحّد — صفحة واحدة لكل المنطقتين
+    (بدون @model: تُمرَّر البيانات من واجهة المنطقة عبر ViewData)
+    ============================================================ *@
+
+<h1>تسجيل الدخول</h1>
+
+@{
+    var loginMessage = ViewData["LoginMessage"] as string;
+    var companyName = ViewData["CompanyName"] as string;
+    var companyLogo = ViewData["CompanyLogo"] as string;
+}
+@if (!string.IsNullOrEmpty(companyName))
+{
+    <div class="erp-login-brand">
+        @if (!string.IsNullOrEmpty(companyLogo))
+        {
+            <img src="@companyLogo" alt="" />
+        }
+        <span>@companyName</span>
+    </div>
+}
+<p class="sub">أدخل بياناتك للوصول إلى النظام</p>
+@if (!string.IsNullOrEmpty(loginMessage))
+{
+    <div class="note">@loginMessage</div>
+}
+@Html.ValidationSummary(false, "", new { @class = "note" })
+
+<fieldset class="auth-fields">
+    <div class="field">
+        <label class="field-label" for="UserName">اسم الدخول</label>
+        @Html.TextBox("UserName", null, new { @class = "input", placeholder = "اسم الدخول", autofocus = "" })
+    </div>
+    <div class="field">
+        <label class="field-label" for="Password">كلمة المرور</label>
+        @Html.Password("Password", null, new { @class = "input", placeholder = "كلمة المرور" })
+    </div>
+    @if (ViewData["Years"] != null)
+    {
+        <div class="field">
+            <label class="field-label" for="Year">السنة المالية</label>
+            @Html.DropDownList("Year", (IEnumerable<SelectListItem>)ViewData["Years"], new { @class = "input" })
+        </div>
+    }
+    <button type="submit" class="btn btn--primary auth-submit">دخول</button>
+</fieldset>

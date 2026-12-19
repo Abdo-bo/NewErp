@@ -5,7 +5,7 @@
 
 /* خط النظام العربي */
 body[data-auth-page] {
-	font-family: 'Droid Arabic Kufi', 'Inter', sans-serif;
+	font-family: 'Cairo', 'Droid Arabic Kufi', 'Inter', sans-serif;
 }
 
 /* شعار النظام داخل صندوق الشعار الزجاجي */
