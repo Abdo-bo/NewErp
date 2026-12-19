@@ -42,12 +42,12 @@ namespace Almotkaml.Accounting.Mvc.Library
         }
 
         public static MvcHtmlString Note(this HtmlHelper htmlHelper)
-            => htmlHelper.Partial("~/Views/Shared/Note.cshtml");
+            => htmlHelper.Partial("Note");
 
         public static string Show(this HtmlHelper htmlHelper, bool canEdit) => canEdit ? "تعديل" : "مشاهدة";
 
         public static MvcHtmlString AjaxNote(this HtmlHelper htmlHelper)
-            => htmlHelper.Partial("~/Views/Shared/_AjaxNote.cshtml");
+            => htmlHelper.Partial("_AjaxNote");
 
         public static MvcHtmlString Create(this HtmlHelper htmlHelper, bool permission, string text = "إضافة جديد", string actionName = "Create")
         {
@@ -86,7 +86,7 @@ namespace Almotkaml.Accounting.Mvc.Library
                 ButtonName = name
             };
 
-            return htmlHelper.Partial("~/Views/Shared/_ButtonFor.cshtml", buttonFor);
+            return htmlHelper.Partial("_ButtonFor", buttonFor);
         }
         public static MvcHtmlString DatePickerFor<TModel, TProperty>(this HtmlHelper<TModel> htmlHelper, Expression<Func<TModel, TProperty>> expression, object htmlAttributes = null)
         {
@@ -123,7 +123,7 @@ namespace Almotkaml.Accounting.Mvc.Library
                 IdName = name.Replace('.', '_')
             };
 
-            return htmlHelper.Partial("~/Views/Shared/DatePicker.cshtml", datepick);
+            return htmlHelper.Partial("DatePicker", datepick);
         }
 
         public static MvcHtmlString DatePicker(this HtmlHelper htmlHelper, string name, string value, object htmlAttributes = null)
@@ -142,7 +142,7 @@ namespace Almotkaml.Accounting.Mvc.Library
             };
 
 
-            return htmlHelper.Partial("~/Views/Shared/DatePicker.cshtml", datepick);
+            return htmlHelper.Partial("DatePicker", datepick);
         }
 
         public static ISettings GetSettings(this HtmlHelper htmlHelper)
@@ -160,7 +160,7 @@ namespace Almotkaml.Accounting.Mvc.Library
             => htmlHelper.ViewBag.ApplicationModel as IApplication;
 
         public static MvcHtmlString SavedModel(this HtmlHelper htmlHelper, object model)
-            => htmlHelper.Partial("~/Views/Shared/_SavedModel.cshtml");
+            => htmlHelper.Partial("_SavedModel");
 
         //public static MvcHtmlString AjaxReloadListFor<TModel, TPropertyFirst, TPropertySecond>(this HtmlHelper<TModel> htmlHelper, Expression<Func<TModel, TPropertyFirst>> expressionFirst, Expression<Func<TModel, TPropertySecond>> expressionSecond, string listName, bool permission, string displayName = null, string listNames = null, string ajaxController = null, string controller = null, string action = null, bool stringMenu = false)
         //{
@@ -212,7 +212,7 @@ namespace Almotkaml.Accounting.Mvc.Library
         //        ajax.Controller = controller;
         //    }
 
-        //    return PartialExtensions.Partial(htmlHelper, "~/Views/Shared/AjaxReloadList.cshtml", ajax);
+        //    return PartialExtensions.Partial(htmlHelper, "AjaxReloadList", ajax);
         //}
 
         //public static MvcHtmlString AjaxReloadFor<TModel, TProperty>(this HtmlHelper<TModel> htmlHelper, Expression<Func<TModel, TProperty>> expression, string listName, bool permission, string displayName = null, string listNames = null, string ajaxController = null, string controller = null, string action = null, bool stringMenu = false)
@@ -257,7 +257,7 @@ namespace Almotkaml.Accounting.Mvc.Library
         //        ajax.Controller = controller;
         //    }
 
-        //    return PartialExtensions.Partial(htmlHelper, "~/Views/Shared/AjaxReload.cshtml", ajax);
+        //    return PartialExtensions.Partial(htmlHelper, "AjaxReload", ajax);
         //}
     }
 }
