@@ -7,8 +7,8 @@
     else if (Model.HrSettingAllowed) { activeTab = "hr"; }
 }
 
-<link href="~/Content/select2.min.css" rel="stylesheet" />
-<script src="~/Content/select2.min.js"></script>
+<link href="@Url.Content("~/Content/select2.min.css")" rel="stylesheet" />
+<script src="@Url.Content("~/Content/select2.min.js")"></script>
 <script type="text/javascript">
     function ManageSuccess() {
         window.DoNothing();

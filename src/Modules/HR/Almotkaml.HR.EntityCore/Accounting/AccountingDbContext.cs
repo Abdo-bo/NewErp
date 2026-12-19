@@ -1,4 +1,4 @@
-using Almotkaml.HR.Domain.AccountingDomain;
+﻿using Almotkaml.HR.Domain.AccountingDomain;
 using Almotkaml.HR.EntityCore;
 using Microsoft.EntityFrameworkCore;
 using System;

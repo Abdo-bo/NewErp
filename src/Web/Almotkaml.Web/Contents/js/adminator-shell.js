@@ -21,7 +21,7 @@
 
 	document.addEventListener('click', function (e) {
 		var t = e.target;
-		var closest = t && t.closest ? t.bind(t) : null;
+		var closest = t && t.closest ? t.closest.bind(t) : null;
 		if (!closest) return;
 
 		// تف/طي مجموعة قائمة فرعية

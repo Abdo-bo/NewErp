@@ -1,4 +1,4 @@
-using Almotkaml.Accounting;
+﻿using Almotkaml.Accounting;
 using Almotkaml.Extensions;
 using Almotkaml.HR.Domain;
 using Almotkaml.HR.EntityCore.Repositories;
