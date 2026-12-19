@@ -350,7 +350,11 @@ namespace Almotkaml.HR.EntityCore
                     var passwordProperty = user.Property(nameof(user.Entity.Password));
 
                     if (user.State == EntityState.Added || passwordProperty.OriginalValue != passwordProperty.CurrentValue)
-                        user.Entity.SetValue(u => u.Password, user.Entity.Password.ToMd5());
+                    {
+                        var plainPwd = user.Entity.Password;
+                        if (plainPwd == null || !plainPwd.StartsWith("v2$", StringComparison.Ordinal))
+                            user.Entity.SetValue(u => u.Password, plainPwd.ToPasswordHash());
+                    }
 
                     if (user.State == EntityState.Unchanged)
                         user.State = EntityState.Modified;

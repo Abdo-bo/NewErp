@@ -30,19 +30,26 @@ namespace Almotkaml.Accounting.EntityCore.Repositories
 
             foreach (var user in users)
             {
-                user.SetValue(nameof(user.Password), user.Password.ToMd5());
+                user.SetValue(nameof(user.Password), user.Password.ToPasswordHash());
             }
             base.AddRange(users);
         }
 
-        public User GetByNameAndPassword(string name, string password)
+                private void UpgradePassword(int userId, string plainPassword)
         {
-            var encryptedPassword = password?.ToMd5();
+            var entity = Context.Users.FirstOrDefault(u => u.UserId == userId);
+            if (entity == null)
+                return;
+            entity.Password = plainPassword.ToPasswordHash();
+            Context.SaveChanges();
+        }
 
+public User GetByNameAndPassword(string name, string password)
+        {
             var user = Context.Users
                 .Include(u => u.UserGroup)
                 .AsNoTracking()
-                .Where(u => u.UserName == name && u.Password == encryptedPassword)
+                .Where(u => u.UserName == name)
                 .Select(u => UserBuilder.Existed()
                     .WithUserId(u.UserId)
                     .WithUserName(u.UserName)
@@ -55,8 +62,11 @@ namespace Almotkaml.Accounting.EntityCore.Repositories
                     .Biuld())
                 .FirstOrDefault();
 
-            if (user == null)
+            if (user == null || string.IsNullOrEmpty(password) || !user.Password.IsPasswordValid(password))
                 return null;
+
+            if (user.Password.NeedsRehash())
+                UpgradePassword(user.UserId, password);
 
             Detache(user);
 

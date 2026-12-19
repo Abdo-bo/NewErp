@@ -41,6 +41,46 @@ namespace Almotkaml.HR.EntityCore
             }
             return s.ToString();
         }
+        /// <summary>PBKDF2-SHA256 مع ملح عشوائي — الصيغة v2$ iterations$ salt$ hash</summary>
+        public static string ToPasswordHash(this string value)
+        {
+            if (value == null) return null;
+            var salt = new byte[16];
+            using (var rng = new RNGCryptoServiceProvider())
+                rng.GetBytes(salt);
+            using (var pbkdf2 = new Rfc2898DeriveBytes(value, salt, 100000, HashAlgorithmName.SHA256))
+            {
+                var hash = pbkdf2.GetBytes(32);
+                return "v2$100000$" + Convert.ToBase64String(salt) + "$" + Convert.ToBase64String(hash);
+            }
+        }
+
+        public static bool IsPasswordValid(this string stored, string attempt)
+        {
+            if (string.IsNullOrEmpty(stored)) return false;
+            if (stored.StartsWith("v2$", StringComparison.Ordinal))
+            {
+                var parts = stored.Split('$');
+                int iterations;
+                if (parts.Length != 4 || !int.TryParse(parts[1], out iterations)) return false;
+                byte[] given;
+                try { given = Convert.FromBase64String(parts[3]); }
+                catch { return false; }
+                using (var pbkdf2 = new Rfc2898DeriveBytes(attempt, Convert.FromBase64String(parts[2]), iterations, HashAlgorithmName.SHA256))
+                {
+                    var calc = pbkdf2.GetBytes(given.Length);
+                    var diff = 0;
+                    for (var i = 0; i < calc.Length; i++) diff |= calc[i] ^ given[i];
+                    return diff == 0;
+                }
+            }
+            // كلمة قديمة بصيغة MD5
+            return string.Equals(stored, attempt?.ToMd5(), StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static bool NeedsRehash(this string stored)
+            => string.IsNullOrEmpty(stored) || !stored.StartsWith("v2$", StringComparison.Ordinal);
+
 
         #endregion
 

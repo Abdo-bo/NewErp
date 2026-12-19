@@ -60,10 +60,11 @@ namespace Almotkaml.Web.Infrastructure
 
             // إصلاح القاعدة المزروعة مسبقًا: كلمة المرور كانت نصًا صريحًا
             // والاستعلام يقارن بـ MD5 — نُحوّل 'admin' النصية فقط (آمن ومحسوب)
+            var adminHash = "admin".ToPasswordHash();
             ExecuteSql(accConn,
-                "IF EXISTS (SELECT 1 FROM [dbo].[Users] WHERE [UserName] = N'admin' AND [Password] = N'admin') " +
-                "UPDATE [dbo].[Users] SET [Password] = N'21232f297a57a5a743894a0e4a801fc3' " +
-                "WHERE [UserName] = N'admin' AND [Password] = N'admin'");
+                "IF EXISTS (SELECT 1 FROM [dbo].[Users] WHERE [UserName] = N'admin' AND ([Password] = N'admin' OR [Password] = N'21232f297a57a5a743894a0e4a801fc3')) " +
+                "UPDATE [dbo].[Users] SET [Password] = N'" + adminHash + "' " +
+                "WHERE [UserName] = N'admin' AND ([Password] = N'admin' OR [Password] = N'21232f297a57a5a743894a0e4a801fc3')");
         }
 
         /// <summary>
@@ -132,10 +133,11 @@ namespace Almotkaml.Web.Infrastructure
                 "VALUES (N'المدير الكامل', @p, 0, GETDATE(), GETDATE(), 0); SELECT SCOPE_IDENTITY();", hrPermJson);
 
             // المستخدم التجريبي في الجدول المشترك
+            var adminHashSeed = "admin".ToPasswordHash();
             ExecuteSql(connectionString,
                 "INSERT INTO Users (Title, UserName, Password, UserGroupId, HrUserGroupId, CheckUserPerm, TechnicalSupport, " +
                 "_CreatedBy, _DateCreated, _DateModified, _ModifiedBy, _Notify) " +
-                "VALUES (N'مدير النظام', 'admin', '21232f297a57a5a743894a0e4a801fc3', " + accGroupId + ", " + hrGroupId + ", 0, 0, 0, GETDATE(), GETDATE(), 0, @n)",
+                "VALUES (N'مدير النظام', 'admin', '" + adminHashSeed + "', " + accGroupId + ", " + hrGroupId + ", 0, 0, 0, GETDATE(), GETDATE(), 0, @n)",
                 notifyJson);
         }
 
