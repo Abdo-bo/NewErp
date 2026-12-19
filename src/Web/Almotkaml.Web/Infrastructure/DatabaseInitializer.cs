@@ -60,7 +60,7 @@ namespace Almotkaml.Web.Infrastructure
 
             // إصلاح القاعدة المزروعة مسبقًا: كلمة المرور كانت نصًا صريحًا
             // والاستعلام يقارن بـ MD5 — نُحوّل 'admin' النصية فقط (آمن ومحسوب)
-            var adminHash = "admin".ToPasswordHash();
+            var adminHash = Almotkaml.Accounting.EntityCore.Configurations.ToPasswordHash("admin");
             ExecuteSql(accConn,
                 "IF EXISTS (SELECT 1 FROM [dbo].[Users] WHERE [UserName] = N'admin' AND ([Password] = N'admin' OR [Password] = N'21232f297a57a5a743894a0e4a801fc3')) " +
                 "UPDATE [dbo].[Users] SET [Password] = N'" + adminHash + "' " +
@@ -133,7 +133,7 @@ namespace Almotkaml.Web.Infrastructure
                 "VALUES (N'المدير الكامل', @p, 0, GETDATE(), GETDATE(), 0); SELECT SCOPE_IDENTITY();", hrPermJson);
 
             // المستخدم التجريبي في الجدول المشترك
-            var adminHashSeed = "admin".ToPasswordHash();
+            var adminHashSeed = Almotkaml.Accounting.EntityCore.Configurations.ToPasswordHash("admin");
             ExecuteSql(connectionString,
                 "INSERT INTO Users (Title, UserName, Password, UserGroupId, HrUserGroupId, CheckUserPerm, TechnicalSupport, " +
                 "_CreatedBy, _DateCreated, _DateModified, _ModifiedBy, _Notify) " +
