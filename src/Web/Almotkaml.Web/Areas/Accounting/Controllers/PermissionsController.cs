@@ -4,6 +4,7 @@ using Almotkaml.HR.Abstraction;
 using Almotkaml.HR.Business;
 using Almotkaml.HR.Mvc;
 using Almotkaml.Web.Models;
+using System.Linq;
 using System.Web.Mvc;
 using HrForm = Almotkaml.HR.Models.UserGroupFormModel;
 using HrLogin = Almotkaml.HR.Models.LoginModel;
