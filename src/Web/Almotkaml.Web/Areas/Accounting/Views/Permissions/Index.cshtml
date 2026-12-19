@@ -1,0 +1,62 @@
+@model Almotkaml.Web.Models.UnifiedPermissionsModel
+@{
+    ViewBag.Title = "الصلاحيات الموحدة";
+    Layout = "~/Areas/Accounting/Views/Shared/_Layout.cshtml";
+}
+
+<br />
+@Html.Note()
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <i class="fa fa-calculator fa-fw"></i> صلاحيات المحاسبة
+            </div>
+            <div class="panel-body">
+                @if (!Model.AccAllowed)
+                {
+                    <div class="alert alert-warning" style="margin-bottom:0">ليست لديك صلاحية لعرض صلاحيات المحاسبة</div>
+                }
+                else if (Model.AccGroups.Count == 0)
+                {
+                    <div class="alert alert-info" style="margin-bottom:0">لا توجد مجموعات مستخدمين في المحاسبة</div>
+                }
+                else
+                {
+                    foreach (var group in Model.AccGroups)
+                    {
+                        @Html.Partial("_AccGroup", group)
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <i class="fa fa-users fa-fw"></i> صلاحيات الموارد البشرية
+            </div>
+            <div class="panel-body">
+                @if (!Model.HrAllowed)
+                {
+                    <div class="alert alert-warning" style="margin-bottom:0">ليست لديك صلاحية لعرض صلاحيات الموارد البشرية</div>
+                }
+                else if (Model.HrGroups.Count == 0)
+                {
+                    <div class="alert alert-info" style="margin-bottom:0">لا توجد مجموعات مستخدمين في الموارد البشرية</div>
+                }
+                else
+                {
+                    foreach (var group in Model.HrGroups)
+                    {
+                        @Html.Partial("_HrGroup", group)
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

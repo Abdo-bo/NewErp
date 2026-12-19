@@ -1,0 +1,109 @@
+@using Almotkaml.HR
+@using Almotkaml.HR.Mvc.Global
+@model Almotkaml.Web.Models.UnifiedGroupModel<Almotkaml.HR.Models.UserGroupFormModel>
+@{
+    var form = Model.Form;
+    var prefix = "h" + Model.Id + "_";
+}
+
+<div class="panel panel-success" style="margin-bottom: 15px">
+    <div class="panel-heading">
+        <i class="fa fa-folder-open fa-fw"></i> @form.Name
+        <span class="pull-left" style="font-size:12px">مجموعة موظفين</span>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("SaveHr", "Permissions", new { area = "Accounting", id = Model.Id }, FormMethod.Post, new { }))
+        {
+            @Html.AntiForgeryToken()
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label class="control-label">اسم المجموعة</label>
+                        @Html.TextBox("Name", form.Name, new { @class = "field_text form-control" })
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                @{
+                    var backGroundColor = "#ddd";
+                    var cycle = 0;
+                }
+                @foreach (var baseCategory in new Category().GetCategories(Html))
+                {
+                    <br />
+                    <div class="panel-heading" style="background-color: #fff; border-bottom-color: #fff">@baseCategory.Title :</div>
+                    foreach (var category in baseCategory.Categories)
+                    {
+                        if (!category.IsActive)
+                        {
+                            continue;
+                        }
+
+                        var propertyInfos = typeof(Permission).GetProperties().Where(p => p.Name == category.ControllerName || p.Name.StartsWith(category.ControllerName + "_"))
+                            .ToList();
+                        var checkAll = new AllTrue();
+
+                        foreach (var permission in propertyInfos)
+                        {
+                            checkAll.AreTrue = InfoDisplay.GetValue(permission.Name, form.Permissions);
+                        }
+                        foreach (var addedPermission in category.AddedPermissions)
+                        {
+                            checkAll.AreTrue = InfoDisplay.GetValue(addedPermission, form.Permissions);
+                        }
+                        backGroundColor = backGroundColor == "#ddd" ? "#fff" : "#ddd";
+                        cycle++;
+                        var selectAll = prefix + "sel" + cycle;
+                        var checkBox = prefix + "cb" + cycle;
+                        <div style="background-color: @backGroundColor; border: solid 1px #aaa">
+                            <div class="side_by_side" style="width: 20%">
+                                <span>@category.Title : </span>
+                                @Html.CheckBox("false", checkAll.AreTrue, new { id = selectAll, onclick = "toggleAll('" + checkBox + "', this.checked)" })
+                            </div>
+                            @foreach (var permission in propertyInfos)
+                            {
+                                var value = InfoDisplay.GetValue(permission.Name, form.Permissions);
+                                var phrase = "";
+                                if (permission.Name == category.ControllerName)
+                                {
+                                    phrase = "مشاهدة";
+                                }
+                                else if (permission.Name.Contains('_'))
+                                {
+                                    phrase = Category.GetPermissionPhrase(permission.Name, form.Permissions);
+                                }
+                                <div class="side_by_side">
+                                    @Html.CheckBox("Permissions." + permission.Name, value, new { @class = checkBox })
+                                    <span>@phrase</span>
+                                </div>
+                            }
+                            @foreach (var addedPermission in category.AddedPermissions)
+                            {
+                                var phrase = Category.GetPermissionPhrase(addedPermission, form.Permissions);
+                                var value = InfoDisplay.GetValue(addedPermission, form.Permissions);
+                                <div class="side_by_side">
+                                    @Html.CheckBox("Permissions." + addedPermission, value, new { @class = checkBox })
+                                    <span>@phrase</span>
+                                </div>
+                            }
+                        </div>
+                    }
+                }
+            </div>
+            <br />
+            if (form.CanSubmit)
+            {
+                <div class="form-group">
+                    <input name="save" type="submit" value="حفظ" class="btn btn-default" />
+                    <input type="reset" value="استعادة" class="btn btn-default" />
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<script>
+    function toggleAll(cls, val) {
+        $('.' + cls).prop('checked', val);
+    }
+</script>
