@@ -550,6 +550,9 @@
 							<li>
 								<a style="font-size: 14px" href="@Url.Action("Index", "Home", new {c = "open"})"><i style="margin-left: 10px" class="fa fa-home fa-fw"></i>الرئيسية </a>
 							</li>
+							<li>
+								<a style="font-size: 14px" href="@Url.Content("~/HR/Home/Index")"><i style="margin-left: 10px" class="fa fa-users fa-fw"></i>الموارد البشرية </a>
+							</li>
 							@{
 								var baseCategories = new Category().GetCategories(Html);
 							}
