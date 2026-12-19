@@ -335,6 +335,9 @@
 							<li>
 							<a style="font-size: 14px" href="@Url.Action("Index", "Permissions", new { area = "Accounting", c = "open" })"><i style="margin-left: 10px" class="fa fa-key fa-fw"></i>صلاحيات المستخدمين </a>
 							</li>
+							<li>
+							<a style="font-size: 14px" href="@Url.Action("Index", "Settings", new { area = "Accounting", c = "open" })"><i style="margin-left: 10px" class="fa fa-cog fa-fw"></i>الإعدادات العامة </a>
+							</li>
                             <li>
                                 <a style="font-size: 14px" href="@Url.Content("~/")"><i style="margin-left: 10px" class="fa fa-calculator fa-fw"></i>المحاسبة </a>
                             </li>
@@ -387,6 +390,9 @@
                             </li>
 							<li>
 							<a style="font-size: 14px" href="@Url.Action("Index", "Permissions", new { area = "Accounting", c = "open" })"><i style="margin-left: 10px" class="fa fa-key fa-fw"></i> </a>
+							</li>
+							<li>
+							<a style="font-size: 14px" href="@Url.Action("Index", "Settings", new { area = "Accounting", c = "open" })"><i style="margin-left: 10px" class="fa fa-cog fa-fw"></i> </a>
 							</li>
                             @foreach (var baseCategory in baseCategories)
                             {

@@ -104,14 +104,14 @@ namespace Almotkaml.Accounting.Mvc.Global
                             Title = "إعدادات المنظومة",
                             ControllerName = nameof(SettingController),
                             Icon = "cog",
-                            IsVisible = permissions.Setting,
+                            IsVisible = false,
                         },
                         new Categry()
                         {
                             Title = "بيانات الجهة",
                             ControllerName = nameof(CompanyInfoController),
                             Icon = "info",
-                            IsVisible = permissions.CompanyInfo,
+                            IsVisible = false,
                         },
                         new Categry()
                         {
@@ -139,7 +139,7 @@ namespace Almotkaml.Accounting.Mvc.Global
                             Title = "النسخ الاحتياطي",
                             ControllerName = nameof(BackUpRestoreController),
                             Icon = "database",
-                            IsVisible = permissions.BackUp || permissions.Restore,
+                            IsVisible = false,
                             AddedPermissions = {nameof(permissions.BackUp), nameof(permissions.Restore)}
                         },
                     },

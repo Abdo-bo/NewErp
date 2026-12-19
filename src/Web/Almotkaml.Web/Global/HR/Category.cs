@@ -115,7 +115,7 @@ namespace Almotkaml.HR.Mvc.Global
                                 ControllerName = nameof(SettingController),
                                 ActoinName=nameof(SettingController.Index ),
                                 Icon = "cog",
-                                IsVisible = permissions.Setting,
+                                IsVisible = false,
                             },
                             new Categry()
                             {
@@ -123,7 +123,7 @@ namespace Almotkaml.HR.Mvc.Global
                                 ControllerName = nameof(CompanyInfoController),
                                 ActoinName=nameof(CompanyInfoController.Index ),
                                 Icon = "info",
-                                IsVisible = permissions.CompanyInfo,
+                                IsVisible = false,
                             },
                             //new Categry()
                             //{
@@ -155,7 +155,7 @@ namespace Almotkaml.HR.Mvc.Global
                                 ControllerName = nameof(BackUpRestoreController),
                                 ActoinName=nameof(BackUpRestoreController.Index ),
                                 Icon = "database",
-                                IsVisible = permissions.BackUp || permissions.Restore,
+                                IsVisible = false,
                                 AddedPermissions = {nameof(permissions.BackUp), nameof(permissions.Restore)}
                             },
                         },

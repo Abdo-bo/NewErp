@@ -1,0 +1,375 @@
+@model Almotkaml.Web.Models.UnifiedSettingsModel
+@{
+    ViewBag.Title = "الإعدادات العامة";
+    var activeTab = "backup";
+    if (Model.CompanyAllowed) { activeTab = "company"; }
+    else if (Model.AccSettingAllowed) { activeTab = "acc"; }
+    else if (Model.HrSettingAllowed) { activeTab = "hr"; }
+}
+
+<link href="~/Content/select2.min.css" rel="stylesheet" />
+<script src="~/Content/select2.min.js"></script>
+<script type="text/javascript">
+    function ManageSuccess() {
+        window.DoNothing();
+        if (window.jQuery && jQuery.fn.select2) { jQuery('.js-select2').select2(); }
+    }
+    jQuery(function () {
+        if (window.jQuery && jQuery.fn.select2) { jQuery('.js-select2').select2(); }
+    });
+</script>
+<div id="divLoading" style="display: none"></div>
+
+<br />
+@Html.Note()
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <i class="fa fa-cog fa-fw"></i> @ViewBag.Title
+            </div>
+            <div class="panel-body">
+                <ul class="nav nav-tabs">
+                    @if (Model.CompanyAllowed)
+                    {
+                        <li class="@(activeTab == "company" ? "active" : "")">
+                            <a href="#pane-company" data-toggle="tab">بيانات المنشأة</a>
+                        </li>
+                    }
+                    @if (Model.AccSettingAllowed)
+                    {
+                        <li class="@(activeTab == "acc" ? "active" : "")">
+                            <a href="#pane-acc" data-toggle="tab">إعدادات المحاسبة</a>
+                        </li>
+                    }
+                    @if (Model.HrSettingAllowed)
+                    {
+                        <li class="@(activeTab == "hr" ? "active" : "")">
+                            <a href="#pane-hr" data-toggle="tab">إعدادات الموظفين</a>
+                        </li>
+                    }
+                    @if (Model.BackUpAllowed)
+                    {
+                        <li class="@(activeTab == "backup" ? "active" : "")">
+                            <a href="#pane-backup" data-toggle="tab">النسخ الاحتياطي والاستعادة</a>
+                        </li>
+                    }
+                </ul>
+
+                <div class="tab-content">
+
+                    @* ═════════ التبويب1: بيانات المنشأة ═════════ *@
+                    @if (Model.CompanyAllowed)
+                    {
+                        <div class="tab-pane fade in @(activeTab == "company" ? "active" : "")" id="pane-company">
+                            <br />
+                            @using (Html.BeginForm("SaveCompany", "Settings", new { area = "Accounting" }, FormMethod.Post, new { enctype = "multipart/form-data" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                @Html.Hidden("LogoPath", Model.Company.Company.LogoPath)
+                                @Html.Hidden("accUpdate", Model.Company.Company.CanSubmit ? "1" : "0")
+                                @Html.Hidden("hrUpdate", Model.Company.HrCanSave ? "1" : "0")
+
+                                <div class="row">
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label">الاسم المختصر <span style="color: red">*</span></label>
+                                            @Html.TextBox("ShortName", Model.Company.Company.ShortName, new { @class = "field_text form-control" })
+                                            @Html.ValidationMessage("ShortName")
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label">الاسم الطويل <span style="color: red">*</span></label>
+                                            @Html.TextBox("LongName", Model.Company.Company.LongName, new { @class = "field_text form-control" })
+                                            @Html.ValidationMessage("LongName")
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label">الاسم الإنجليزي</label>
+                                            @Html.TextBox("EnglishName", Model.Company.Company.EnglishName, new { @class = "field_text form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label">القسم الحكومي</label>
+                                            @Html.TextBox("DivisionInGovernment", Model.Company.Company.DivisionInGovernment, new { @class = "field_text form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label">الهاتف <span style="color: red">*</span></label>
+                                            @Html.TextBox("Phone", Model.Company.Company.Phone, new { @class = "field_text form-control" })
+                                            @Html.ValidationMessage("Phone")
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label">الجوال</label>
+                                            @Html.TextBox("Mobile", Model.Company.Company.Mobile, new { @class = "field_text form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label">البريد الإلكتروني</label>
+                                            @Html.TextBox("Email", Model.Company.Company.Email, new { @class = "field_text form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label">العنوان</label>
+                                            @Html.TextBox("Address", Model.Company.Company.Address, new { @class = "field_text form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label">الموقع الإلكتروني</label>
+                                            @Html.TextBox("Website", Model.Company.Company.Website, new { @class = "field_text form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label">الشعار</label>
+                                            <input class="form-control" style="padding: 0" type="file" name="file" accept=".jpeg, .jpg, .png" />
+                                            @if (!string.IsNullOrWhiteSpace(Model.Company.Company.LogoPath))
+                                            {
+                                                <img src="@Url.Content(Model.Company.Company.LogoPath)" alt="الشعار" style="max-height: 45px; margin-top: 6px" />
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                @if (Model.Company.HrAllowed)
+                                {
+                                    <hr />
+                                    <h5><i class="fa fa-users"></i> بيانات إضافية (الموارد البشرية)</h5>
+                                    <div class="row">
+                                        <div class="col-lg-4 col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label">وحدة المرتبات</label>
+                                                @Html.TextBox("PayrollUnit", Model.Company.PayrollUnit, new { @class = "field_text form-control" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label">المراجع</label>
+                                                @Html.TextBox("References", Model.Company.References, new { @class = "field_text form-control" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label">المراقب المالي</label>
+                                                @Html.TextBox("FinancialAuditor", Model.Company.FinancialAuditor, new { @class = "field_text form-control" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label">الشئون المالية</label>
+                                                @Html.TextBox("FinancialAffairs", Model.Company.FinancialAffairs, new { @class = "field_text form-control" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label">القسم</label>
+                                                @Html.TextBox("Department", Model.Company.Department, new { @class = "field_text form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+
+                                <div class="form-group">
+                                    @if (Model.Company.Company.CanSubmit || Model.Company.HrCanSave)
+                                    {
+                                        <input name="save" type="submit" value="حفظ" class="btn btn-success js-submit" />
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+
+                    @* ═════════ التبويب2: إعدادات المحاسبة ═════════ *@
+                    @if (Model.AccSettingAllowed)
+                    {
+                        <div class="tab-pane fade in @(activeTab == "acc" ? "active" : "")" id="pane-acc">
+                            <br />
+                            @using (Ajax.BeginForm("Index", "Setting", new { area = "Accounting" }, new AjaxOptions()
+                            {
+                                UpdateTargetId = "ajax-form",
+                                OnSuccess = "RedirectToIndex()",
+                                OnBegin = "OnBegin()",
+                                LoadingElementId = "divLoading"
+                            }))
+                            {
+                                <fieldset class="no-border">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="panel panel-default">
+                                                <div class="panel-heading">إعدادات المنظومة المحاسبية</div>
+                                                <div id="ajax-form">
+                                                    @Html.Partial("~/Areas/Accounting/Views/Setting/_Form.cshtml", Model.AccSettings, new ViewDataDictionary(ViewData) { { "SerializedModel", Model.AccSerialized } })
+                                                </div>
+                                                <div class="panel-body">
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            @if (Model.AccSettings.CanSubmit)
+                                                            {
+                                                                <input name="save" type="submit" value="حفظ" class="btn btn-success js-submit" />
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            }
+                        </div>
+                    }
+
+                    @* ═════════ التبويب3: إعدادات الموظفين ═════════ *@
+                    @if (Model.HrSettingAllowed)
+                    {
+                        <div class="tab-pane fade in @(activeTab == "hr" ? "active" : "")" id="pane-hr">
+                            <br />
+                            <div class="panel panel-default">
+                                <div class="panel-heading">إعدادات المنظومة — الموارد البشرية</div>
+                                <div class="panel-body">
+                                    <ul class="nav nav-tabs">
+                                        <li class="active"><a href="#hr-general" data-toggle="tab">إعدادات عامة</a></li>
+                                        <li><a href="#hr-reports" data-toggle="tab">إعدادات تقارير</a></li>
+                                        <li><a href="#hr-accounting" data-toggle="tab">إعدادات حسابات المرتبات</a></li>
+                                    </ul>
+                                    <div class="tab-content">
+                                        <div class="tab-pane fade in active" id="hr-general">
+                                            <br />
+                                            @using (Ajax.BeginForm("IndexSetting", "Setting", new { area = "HR" }, new AjaxOptions()
+                                            {
+                                                UpdateTargetId = "hr-form",
+                                                OnSuccess = "ManageSuccess()",
+                                                OnBegin = "OnBegin()",
+                                                LoadingElementId = "divLoading"
+                                            }))
+                                            {
+                                                <div id="hr-form">
+                                                    @Html.Partial("~/Areas/HR/Views/Setting/_FormSettings.cshtml", Model.HrSettings.SettingsModel, ViewData)
+                                                </div>
+                                                <div class="panel-body">
+                                                    <div class="form-group">
+                                                        @if (Model.HrSettings.SettingsModel.CanSubmit)
+                                                        {
+                                                            <input name="save" type="submit" value="حفظ" class="btn btn-success js-submit" />
+                                                        }
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div class="tab-pane fade in" id="hr-reports">
+                                            <br />
+                                            @using (Ajax.BeginForm("IndexReport", "Setting", new { area = "HR" }, new AjaxOptions()
+                                            {
+                                                UpdateTargetId = "hr-form-report",
+                                                OnSuccess = "ManageSuccess()",
+                                                OnBegin = "OnBegin()",
+                                                LoadingElementId = "divLoading"
+                                            }))
+                                            {
+                                                <div id="hr-form-report">
+                                                    @Html.Partial("~/Areas/HR/Views/Setting/_FormReports.cshtml", Model.HrSettings.SettingsReportsModel, ViewData)
+                                                </div>
+                                                <div class="panel-body">
+                                                    <div class="form-group">
+                                                        @if (Model.HrSettings.SettingsReportsModel.CanSubmit)
+                                                        {
+                                                            <input name="save" type="submit" value="حفظ" class="btn btn-success js-submit" />
+                                                        }
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div class="tab-pane fade in" id="hr-accounting">
+                                            <br />
+                                            @using (Ajax.BeginForm("IndexAccounting", "Setting", new { area = "HR" }, new AjaxOptions()
+                                            {
+                                                UpdateTargetId = "hr-form-accounting",
+                                                OnSuccess = "ManageSuccess()",
+                                                OnBegin = "OnBegin()",
+                                                LoadingElementId = "divLoading"
+                                            }))
+                                            {
+                                                <div id="hr-form-accounting">
+                                                    @Html.Partial("~/Areas/HR/Views/Setting/_FormAccounting.cshtml", Model.HrSettings.SettingsAccountingModel, ViewData)
+                                                </div>
+                                                <div class="panel-body">
+                                                    <div class="form-group">
+                                                        @if (Model.HrSettings.SettingsAccountingModel.CanSubmit)
+                                                        {
+                                                            <input name="save" type="submit" value="حفظ" class="btn btn-success js-submit" />
+                                                        }
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @* ═════════ التبويب4: النسخ الاحتياطي والاستعادة ═════════ *@
+                    @if (Model.BackUpAllowed)
+                    {
+                        <div class="tab-pane fade in @(activeTab == "backup" ? "active" : "")" id="pane-backup">
+                            <br />
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="panel panel-success">
+                                        <div class="panel-heading"><i class="fa fa-download fa-fw"></i> إنشاء نسخة احتياطية</div>
+                                        <div class="panel-body">
+                                            @using (Html.BeginForm("DoBackup", "Settings", new { area = "Accounting" }, FormMethod.Post, new { }))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                <div class="form-group">
+                                                    <label class="control-label">مسار حفظ النسخة (ملف ‎.bak)</label>
+                                                    @Html.TextBox("backUpPath", Model.DefaultBackUpPath, new { @class = "field_text form-control", dir = "ltr" })
+                                                    <span class="help-block">يُنشأ المجلد تلقائيًا إن لم يكن موجودًا</span>
+                                                </div>
+                                                if (Model.CanBackUp)
+                                                {
+                                                    <input name="save" type="submit" value="إنشاء نسخة احتياطية الآن" class="btn btn-success" />
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="panel panel-danger">
+                                        <div class="panel-heading"><i class="fa fa-upload fa-fw"></i> استعادة نسخة احتياطية</div>
+                                        <div class="panel-body">
+                                            @using (Html.BeginForm("DoRestore", "Settings", new { area = "Accounting" }, FormMethod.Post, new { onsubmit = "return confirm('الاستعادة ستحلّ ملف النسخة محل كل البيانات الحالية! هل أنت متأكد تمامًا؟');" }))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                <div class="form-group">
+                                                    <label class="control-label">مسار ملف النسخة المحفوظة (‎.bak)</label>
+                                                    @Html.TextBox("restorePath", "", new { @class = "field_text form-control", dir = "ltr", placeholder = @"d:\NewErpBackUp\AlmotkamlERP_261216153000.bak" })
+                                                    <span class="help-block" style="color: #a94442">تحذير: الاستعادة تُلغي كل البيانات الحالية وتستبدلها بمحتوى النسخة</span>
+                                                </div>
+                                                if (Model.CanRestore)
+                                                {
+                                                    <input name="save" type="submit" value="استعادة النسخة" class="btn btn-danger" />
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+                <!-- /.tab-content -->
+            </div>
+        </div>
+    </div>
+</div>

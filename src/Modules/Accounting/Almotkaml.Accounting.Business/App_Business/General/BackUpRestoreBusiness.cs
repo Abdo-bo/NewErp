@@ -21,12 +21,7 @@ namespace Almotkaml.Accounting.Business.App_Business.General
 
         public bool Restore(string path)
         {
-            return false;
-
-            //if (UnitOfWork.Restore(path))
-            //    return "Succeed";
-
-            //return "Failed";
+            return UnitOfWork.Restore(path);
         }
     }
 }
