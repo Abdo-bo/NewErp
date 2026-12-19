@@ -45,14 +45,7 @@
                     <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M6 18 18 6" /></svg>
                 </button>
             </div>
-            <nav class="nav-section" aria-label="أقسام القائمة">
-                <div class="nav-label">الأقسام</div>
-                <a class="nav-link is-active" href="@Url.Action("Index", "Home")"><i class="fa fa-home fa-fw"></i><span>الرئيسية</span></a>
-                <a class="nav-link" href="@Url.Action("Index", "Home", new { area = "Accounting" })"><i class="fa fa-book fa-fw"></i><span>المحاسبة</span></a>
-                <a class="nav-link" href="@Url.Action("Index", "Home", new { area = "HR" })"><i class="fa fa-users fa-fw"></i><span>الموارد البشرية</span></a>
-                <a class="nav-link" href="@Url.Action("Index", "Permissions", new { area = "Accounting" })"><i class="fa fa-key fa-fw"></i><span>صلاحيات المستخدمين</span></a>
-                <a class="nav-link" href="@Url.Action("Index", "Settings", new { area = "Accounting" })"><i class="fa fa-cog fa-fw"></i><span>الإعدادات العامة</span></a>
-            </nav>
+            @Html.Partial("_SideMenu")
         </aside>
         <div class="main">
             <header class="d-topbar">
@@ -75,8 +68,8 @@
                         </button>
                         <div class="dd-menu dd-profile" role="menu">
                             <div class="dd-head">النظام المتكامل</div>
-                            <a class="dd-item" href="@Url.Action("Index", "Home", new { area = "Accounting" })"><i class="fa fa-book fa-fw"></i> دخول المحاسبة</a>
-                            <a class="dd-item" href="@Url.Action("Index", "Home", new { area = "HR" })"><i class="fa fa-users fa-fw"></i> دخول الموارد البشرية</a>
+                            <a class="dd-item" href="@Url.Action("Index", "Permissions", new { area = "Accounting" })"><i class="fa fa-key fa-fw"></i> صلاحيات المستخدمين</a>
+                            <a class="dd-item" href="@Url.Action("Index", "Settings", new { area = "Accounting" })"><i class="fa fa-cog fa-fw"></i> الإعدادات العامة</a>
                         </div>
                     </div>
                 </div>

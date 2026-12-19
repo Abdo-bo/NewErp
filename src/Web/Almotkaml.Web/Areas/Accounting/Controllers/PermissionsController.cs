@@ -64,7 +64,7 @@ namespace Almotkaml.Accounting.Mvc.Controllers
                     }
                 }
 
-                foreach (var row in accIndex.UserGroupGrid.ToList())
+                foreach (var row in accIndex.UserGroupGrid.OrderBy(r => r.Name).ToList())
                 {
                     var form = Accounting.UserGroup.Find(row.UserGroupId);
                     if (form == null)
@@ -102,7 +102,7 @@ namespace Almotkaml.Accounting.Mvc.Controllers
                         }
                     }
 
-                    foreach (var row in hrIndex.UserGroupGrid.ToList())
+                    foreach (var row in hrIndex.UserGroupGrid.OrderBy(r => r.Name).ToList())
                     {
                         var form = HumanResource.UserGroup.Find(row.UserGroupId);
                         if (form == null)

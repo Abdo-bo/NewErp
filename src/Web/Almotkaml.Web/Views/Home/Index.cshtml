@@ -1,30 +1,40 @@
 ﻿@{
-    ViewBag.Title = "النظام المتكامل";
+    ViewBag.Title = "لوحة التحكم";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 <style>
-    .portal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 24px; }
-    .portal-card { display: block; padding: 34px 28px; border-radius: 14px; background: var(--bg-card, #fff); border: 1px solid var(--border, #e4e8ef); box-shadow: var(--shadow-card, 0 1px 3px rgba(0,0,0,.06)); text-decoration: none; color: var(--t-base, #1e293b); transition: transform .15s, box-shadow .15s; border-top: 4px solid var(--primary, #2563eb); }
-    .portal-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0,0,0,.1)); text-decoration: none; color: var(--t-base, #1e293b); }
-    .portal-card.acc { border-top-color: #10b981; }
-    .portal-card.hr { border-top-color: #2563eb; }
-    .portal-card .icon { font-size: 40px; margin-bottom: 12px; }
-    .portal-card h2 { font-size: 22px; margin-bottom: 8px; }
-    .portal-card p { color: var(--t-muted, #52637a); font-size: 14px; margin: 0; }
+    .portal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 20px; }
+    .portal-card { display: block; padding: 22px 20px; border-radius: 12px; background: var(--bg-card, #fff); border: 1px solid var(--border, #e4e8ef); box-shadow: 0 1px 2px rgba(15,23,42,.04); text-decoration: none; color: var(--t-base, #1e293b); transition: transform .15s, box-shadow .15s; }
+    .portal-card:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,.1); text-decoration: none; color: var(--primary, #2563eb); }
+    .portal-card .icon { font-size: 26px; margin-bottom: 8px; }
+    .portal-card h3 { font-size: 15.5px; margin: 0 0 4px; font-weight: 700; }
+    .portal-card p { color: var(--t-muted, #52637a); font-size: 12.5px; margin: 0; }
 </style>
-<div class="hero">
-    <h1 style="font-size:30px;margin-bottom:8px">نظام ERP المتكامل</h1>
-    <p style="color:var(--t-muted,#52637a);margin-bottom:8px;font-size:16px">نظام واحد يجمع المحاسبة والموارد البشرية — اختر القسم للبدء</p>
-</div>
+<h1 style="font-size:26px;margin:6px 0 4px">مرحبًا بك في النظام المتكامل</h1>
+<p style="color:var(--t-muted,#52637a);margin:0">نظام واحد يجمع المحاسبة والموارد البشرية — اختر شاشة للبدء</p>
 <div class="portal-grid">
-    <a class="portal-card acc" href="@Url.Action("Index", "Home", new { area = "Accounting" })">
-        <div class="icon">📊</div>
-        <h2>المحاسبة</h2>
-        <p>القيود والفواتير والتقارير المالية</p>
+    <a class="portal-card" href="@Url.Action("Index", "ManualEntry", new { area = "Accounting" })">
+        <div class="icon">📒</div><h3>القيود اليدوية</h3><p>إدخال وتعديل القيود المحاسبية</p>
     </a>
-    <a class="portal-card hr" href="@Url.Action("Index", "Home", new { area = "HR" })">
-        <div class="icon">👥</div>
-        <h2>الموارد البشرية</h2>
-        <p>الموظفون والرواتب والغيابات</p>
+    <a class="portal-card" href="@Url.Action("Index", "SaleInvoice", new { area = "Accounting" })">
+        <div class="icon">🧾</div><h3>فواتير المبيعات</h3><p>إدارة فواتير المبيعات</p>
+    </a>
+    <a class="portal-card" href="@Url.Action("Index", "AccountingManual", new { area = "Accounting" })">
+        <div class="icon">📚</div><h3>الدليل المحاسبي</h3><p>دليل الحسابات ومستوياته</p>
+    </a>
+    <a class="portal-card" href="@Url.Action("Index", "Employee", new { area = "HR" })">
+        <div class="icon">👥</div><h3>الموظفون</h3><p>بيانات الموظفين والملفات</p>
+    </a>
+    <a class="portal-card" href="@Url.Action("Index", "Absence", new { area = "HR" })">
+        <div class="icon">🗓️</div><h3>الغياب</h3><p>تسجيل ومتابعة الغياب</p>
+    </a>
+    <a class="portal-card" href="@Url.Action("Index", "Salary", new { area = "HR" })">
+        <div class="icon">💰</div><h3>المرتبات</h3><p>احتساب المرتبات الشهرية</p>
+    </a>
+    <a class="portal-card" href="@Url.Action("Index", "Permissions", new { area = "Accounting" })">
+        <div class="icon">🔑</div><h3>صلاحيات المستخدمين</h3><p>صلاحيات النظام الموحدة</p>
+    </a>
+    <a class="portal-card" href="@Url.Action("Index", "Settings", new { area = "Accounting" })">
+        <div class="icon">⚙️</div><h3>الإعدادات العامة</h3><p>إعدادات المنظومة والجهة</p>
     </a>
 </div>

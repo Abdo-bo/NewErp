@@ -1,0 +1,81 @@
+﻿@* القائمة الجانبية الموحّدة لنظام واحد: ثابت + المحاسبة + الموارد البشرية *@
+@using AccGlobal = Almotkaml.Accounting.Mvc.Global
+@using HrGlobal = Almotkaml.HR.Mvc.Global
+<nav class="nav-section" aria-label="أقسام القائمة">
+    <div class="nav-label">القائمة الرئيسية</div>
+    <a class="nav-link@(ViewData["ActiveController"] as string == "Home" ? " is-active" : "")" href="@Url.Action("Index", "Home", new { area = "" })"><i class="fa fa-home fa-fw"></i><span>الرئيسية</span></a>
+    <a class="nav-link@(ViewData["ActiveController"] as string == "Permissions" ? " is-active" : "")" href="@Url.Action("Index", "Permissions", new { area = "Accounting" })"><i class="fa fa-key fa-fw"></i><span>صلاحيات المستخدمين</span></a>
+    <a class="nav-link@(ViewData["ActiveController"] as string == "Settings" ? " is-active" : "")" href="@Url.Action("Index", "Settings", new { area = "Accounting" })"><i class="fa fa-cog fa-fw"></i><span>الإعدادات العامة</span></a>
+
+    @{ 
+        ICollection<AccGlobal.BaseCategory> accCategories = null;
+        try { accCategories = new AccGlobal.Category().GetCategories(Html); } catch { }
+    }
+    @if (accCategories != null && accCategories.Any(c => c.Categories.Any(x => x.IsVisible)))
+    {
+        <div class="nav-label" style="margin-top:14px">المحاسبة</div>
+        foreach (var baseCategory in accCategories)
+        {
+            if (baseCategory.Categories.All(c => c.IsVisible == false))
+            {
+                continue;
+            }
+            var title = baseCategory.Title;
+            var icon = baseCategory.Icon;
+            var groupActive = baseCategory.Categories.Any(c => c.ControllerName == (string)ViewData["ActiveController"]);
+            <div class="nav-item-group@(groupActive ? " is-open" : "")" data-nav-group>
+                <button type="button" class="nav-link" data-nav-toggle aria-expanded="@(groupActive ? "true" : "false")">
+                    <i class="fa fa-@icon fa-fw"></i>
+                    <span>@title</span>
+                    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6" /></svg>
+                </button>
+                <div class="nav-submenu">
+                    @foreach (var category in baseCategory.Categories)
+                    {
+                        if (!category.IsVisible || !category.IsActive)
+                        {
+                            continue;
+                        }
+                        <a class="@ViewData[category.ControllerName]" href="@Url.Action("Index", category.ControllerName, new { area = "Accounting", c = "open" })"><i class="fa fa-@category.Icon fa-fw"></i>@category.Title</a>
+                    }
+                </div>
+            </div>
+        }
+    }
+
+    @{ 
+        ICollection<HrGlobal.BaseCategory> hrCategories = null;
+        try { hrCategories = new HrGlobal.Category().GetCategories(Html); } catch { }
+    }
+    @if (hrCategories != null && hrCategories.Any(c => c.Categories.Any(x => x.IsVisible)))
+    {
+        <div class="nav-label" style="margin-top:14px">الموارد البشرية</div>
+        foreach (var baseCategory in hrCategories)
+        {
+            if (baseCategory.Categories.All(c => c.IsVisible == false))
+            {
+                continue;
+            }
+            var title = baseCategory.Title;
+            var icon = baseCategory.Icon;
+            var groupActive = baseCategory.Categories.Any(c => c.ControllerName == (string)ViewData["ActiveController"]);
+            <div class="nav-item-group@(groupActive ? " is-open" : "")" data-nav-group>
+                <button type="button" class="nav-link" data-nav-toggle aria-expanded="@(groupActive ? "true" : "false")">
+                    <i class="fa fa-@icon fa-fw"></i>
+                    <span>@title</span>
+                    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6" /></svg>
+                </button>
+                <div class="nav-submenu">
+                    @foreach (var category in baseCategory.Categories)
+                    {
+                        if (!category.IsVisible || !category.IsActive)
+                        {
+                            continue;
+                        }
+                        <a class="@ViewData[category.ControllerName]" href="@Url.Action(category.ActoinName, category.ControllerName, new { area = "HR", c = "open" })"><i class="fa fa-@category.Icon fa-fw"></i>@category.Title</a>
+                    }
+                </div>
+            </div>
+        }
+    }
+</nav>
