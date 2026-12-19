@@ -41,7 +41,7 @@ namespace Almotkaml.HR.EntityCore.Repositories
             var entity = Context.Users.FirstOrDefault(u => u.UserId == userId);
             if (entity == null)
                 return;
-            entity.Password = plainPassword.ToPasswordHash();
+            entity.SetValue(u => u.Password, plainPassword.ToPasswordHash());
             Context.SaveChanges();
         }
 
