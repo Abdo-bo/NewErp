@@ -188,10 +188,10 @@ namespace Almotkaml.HR.Mvc.Global
                             new Categry()
                             {
                                 Title = "صلاحيات المستخدمين",
-                                ControllerName = nameof(UserGroupController),
-                                ActoinName=nameof(UserGroupController.Index ),
+                                ControllerName = "UserGroup",
+                                ActoinName="Index",
                                 Icon = "users",
-                                IsVisible = permissions.UserGroup,
+                                IsVisible = false,
                             },
                             new Categry()
                             {

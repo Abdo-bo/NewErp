@@ -3,23 +3,33 @@
 @model Almotkaml.Web.Models.UnifiedGroupModel<Almotkaml.HR.Models.UserGroupFormModel>
 @{
     var form = Model.Form;
-    var prefix = "h" + Model.Id + "_";
+    var isCreate = Model.IsCreate;
+    var prefix = (isCreate ? "hc" : "h" + Model.Id) + "_";
+    var heading = isCreate ? "➕ إضافة مجموعة جديدة (موظفون)" : form.Name;
 }
 
-<div class="panel panel-success" style="margin-bottom: 15px">
+<div class="panel @(isCreate ? "panel-warning" : "panel-success")" style="margin-bottom: 15px">
     <div class="panel-heading">
-        <i class="fa fa-folder-open fa-fw"></i> @form.Name
-        <span class="pull-left" style="font-size:12px">مجموعة موظفين</span>
+        <i class="fa fa-folder-open fa-fw"></i> @heading
+        @if (!isCreate)
+        {
+            <span class="pull-left" style="font-size:12px">مجموعة موظفين</span>
+        }
     </div>
     <div class="panel-body">
-        @using (Html.BeginForm("SaveHr", "Permissions", new { area = "Accounting", id = Model.Id }, FormMethod.Post, new { }))
+        @{
+            IDisposable formScope = isCreate
+                ? Html.BeginForm("CreateHr", "Permissions", new { area = "Accounting" }, FormMethod.Post, new { })
+                : Html.BeginForm("SaveHr", "Permissions", new { area = "Accounting", id = Model.Id }, FormMethod.Post, new { });
+        }
+        @using (formScope)
         {
             @Html.AntiForgeryToken()
             <div class="row">
                 <div class="col-lg-4">
                     <div class="form-group">
                         <label class="control-label">اسم المجموعة</label>
-                        @Html.TextBox("Name", form.Name, new { @class = "field_text form-control" })
+                        @Html.TextBox("Name", isCreate ? "" : form.Name, new { @class = "field_text form-control", placeholder = "اسم المجموعة" })
                     </div>
                 </div>
             </div>
@@ -91,11 +101,21 @@
                 }
             </div>
             <br />
-            if (form.CanSubmit)
+            if (isCreate || form.CanSubmit)
             {
                 <div class="form-group">
-                    <input name="save" type="submit" value="حفظ" class="btn btn-default" />
+                    <input name="save" type="submit" value="@(isCreate ? "إنشاء المجموعة" : "حفظ")" class="btn btn-default" />
                     <input type="reset" value="استعادة" class="btn btn-default" />
+                </div>
+            }
+        }
+        @if (!isCreate && Model.CanDelete)
+        {
+            using (Html.BeginForm("DeleteHr", "Permissions", new { area = "Accounting", id = Model.Id }, FormMethod.Post, new { onsubmit = "return confirm('هل تريد حذف مجموعة «" + form.Name + "»؟');" }))
+            {
+                @Html.AntiForgeryToken()
+                <div class="form-group">
+                    <input type="submit" value="حذف المجموعة" class="btn btn-danger btn-sm" />
                 </div>
             }
         }

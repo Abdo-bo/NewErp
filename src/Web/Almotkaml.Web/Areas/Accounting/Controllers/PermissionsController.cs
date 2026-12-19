@@ -10,7 +10,8 @@ using HrLogin = Almotkaml.HR.Models.LoginModel;
 
 namespace Almotkaml.Accounting.Mvc.Controllers
 {
-    // صفحة الصلاحيات الموحدة: مجموعات المحاسبة + مجموعات الموارد البشرية في صفحة واحدة
+    // صلاحيات المستخدمين: مجموعات المحاسبة + مجموعات الموارد البشرية في صفحة واحدة
+    // (حلّت محل الشاشتين القديمتين: UserGroup في المحاسبة والموظفين)
     public class PermissionsController : BaseController
     {
         private IHumanResource HumanResource { get; }
@@ -45,6 +46,23 @@ namespace Almotkaml.Accounting.Mvc.Controllers
             {
                 model.AccAllowed = true;
                 model.AccCanEdit = accIndex.CanEdit;
+                model.AccCanCreate = accIndex.CanCreate;
+                model.AccCanDelete = accIndex.CanDelete;
+
+                if (accIndex.CanCreate)
+                {
+                    var prepare = Accounting.UserGroup.Prepare();
+                    if (prepare != null)
+                    {
+                        model.AccGroups.Add(new UnifiedGroupModel<UserGroupFormModel>
+                        {
+                            Id = 0,
+                            IsCreate = true,
+                            Form = prepare
+                        });
+                    }
+                }
+
                 foreach (var row in accIndex.UserGroupGrid)
                 {
                     var form = Accounting.UserGroup.Find(row.UserGroupId);
@@ -53,7 +71,8 @@ namespace Almotkaml.Accounting.Mvc.Controllers
                     model.AccGroups.Add(new UnifiedGroupModel<UserGroupFormModel>
                     {
                         Id = row.UserGroupId,
-                        Form = form
+                        Form = form,
+                        CanDelete = accIndex.CanDelete
                     });
                 }
             }
@@ -65,6 +84,23 @@ namespace Almotkaml.Accounting.Mvc.Controllers
                 {
                     model.HrAllowed = true;
                     model.HrCanEdit = hrIndex.CanEdit;
+                    model.HrCanCreate = hrIndex.CanCreate;
+                    model.HrCanDelete = hrIndex.CanDelete;
+
+                    if (hrIndex.CanCreate)
+                    {
+                        var prepare = HumanResource.UserGroup.Prepare();
+                        if (prepare != null)
+                        {
+                            model.HrGroups.Add(new UnifiedGroupModel<HrForm>
+                            {
+                                Id = 0,
+                                IsCreate = true,
+                                Form = prepare
+                            });
+                        }
+                    }
+
                     foreach (var row in hrIndex.UserGroupGrid)
                     {
                         var form = HumanResource.UserGroup.Find(row.UserGroupId);
@@ -73,7 +109,8 @@ namespace Almotkaml.Accounting.Mvc.Controllers
                         model.HrGroups.Add(new UnifiedGroupModel<HrForm>
                         {
                             Id = row.UserGroupId,
-                            Form = form
+                            Form = form,
+                            CanDelete = hrIndex.CanDelete
                         });
                     }
                 }
@@ -83,6 +120,34 @@ namespace Almotkaml.Accounting.Mvc.Controllers
                 return AccountingState();
 
             return View(model);
+        }
+
+        // POST: إنشاء مجموعة محاسبة
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult CreateAcc(UserGroupFormModel model, string save)
+        {
+            if (save == null)
+                return RedirectToAction(nameof(Index));
+
+            if (!ModelState.IsValid)
+            {
+                TempData["Note"] = "اسم المجموعة مطلوب";
+                return RedirectToAction(nameof(Index));
+            }
+
+            if (!Accounting.UserGroup.Create(model))
+            {
+                if (Accounting.RequestState == RequestState.NoPermission)
+                    return Content("ليست لديك الصلاحية لإنشاء مجموعات المحاسبة");
+                TempData["Note"] = string.IsNullOrWhiteSpace(Accounting.Message)
+                    ? "تعذر إنشاء المجموعة"
+                    : Accounting.Message;
+                return RedirectToAction(nameof(Index));
+            }
+
+            SuccessNote();
+            return RedirectToAction(nameof(Index));
         }
 
         // POST: حفظ صلاحيات مجموعة محاسبة
@@ -115,6 +180,63 @@ namespace Almotkaml.Accounting.Mvc.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        // POST: حذف مجموعة محاسبة
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult DeleteAcc(int id)
+        {
+            var form = Accounting.UserGroup.Find(id);
+            if (form == null)
+                return AccountingState();
+
+            if (!Accounting.UserGroup.Delete(id, form))
+            {
+                if (Accounting.RequestState == RequestState.NoPermission)
+                    return Content("ليست لديك الصلاحية لحذف مجموعات المحاسبة");
+                TempData["Note"] = string.IsNullOrWhiteSpace(Accounting.Message)
+                    ? "تعذر حذف المجموعة"
+                    : Accounting.Message;
+                return RedirectToAction(nameof(Index));
+            }
+
+            SuccessNote();
+            return RedirectToAction(nameof(Index));
+        }
+
+        // POST: إنشاء مجموعة موظفين
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult CreateHr(HrForm model, string save)
+        {
+            if (save == null)
+                return RedirectToAction(nameof(Index));
+
+            if (!ModelState.IsValid)
+            {
+                TempData["Note"] = "اسم المجموعة مطلوب";
+                return RedirectToAction(nameof(Index));
+            }
+
+            if (HumanResource == null)
+            {
+                TempData["Note"] = "تعذر تحميل وحدة الموارد البشرية";
+                return RedirectToAction(nameof(Index));
+            }
+
+            if (!HumanResource.UserGroup.Create(model))
+            {
+                if (HumanResource.RequestState == RequestState.NoPermission)
+                    return Content("ليست لديك الصلاحية لإنشاء مجموعات الموارد البشرية");
+                TempData["Note"] = string.IsNullOrWhiteSpace(HumanResource.Message)
+                    ? "تعذر إنشاء المجموعة"
+                    : HumanResource.Message;
+                return RedirectToAction(nameof(Index));
+            }
+
+            TempData["Note"] = HumanResource.Message;
+            return RedirectToAction(nameof(Index));
+        }
+
         // POST: حفظ صلاحيات مجموعة موظفين
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -143,6 +265,42 @@ namespace Almotkaml.Accounting.Mvc.Controllers
                     return HttpNotFound();
                 TempData["Note"] = string.IsNullOrWhiteSpace(HumanResource.Message)
                     ? "تعذر حفظ بيانات الموارد البشرية"
+                    : HumanResource.Message;
+                return RedirectToAction(nameof(Index));
+            }
+
+            TempData["Note"] = HumanResource.Message;
+            return RedirectToAction(nameof(Index));
+        }
+
+        // POST: حذف مجموعة موظفين
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult DeleteHr(int id)
+        {
+            if (HumanResource == null)
+            {
+                TempData["Note"] = "تعذر تحميل وحدة الموارد البشرية";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var form = HumanResource.UserGroup.Find(id);
+            if (form == null)
+            {
+                if (HumanResource.RequestState == RequestState.NoPermission)
+                    return Content("ليست لديك الصلاحية لعرض مجموعات الموارد البشرية");
+                if (HumanResource.RequestState == RequestState.NotFound)
+                    return HttpNotFound();
+                TempData["Note"] = "المجموعة غير موجودة";
+                return RedirectToAction(nameof(Index));
+            }
+
+            if (!HumanResource.UserGroup.Delete(id, form))
+            {
+                if (HumanResource.RequestState == RequestState.NoPermission)
+                    return Content("ليست لديك الصلاحية لحذف مجموعات الموارد البشرية");
+                TempData["Note"] = string.IsNullOrWhiteSpace(HumanResource.Message)
+                    ? "تعذر حذف المجموعة"
                     : HumanResource.Message;
                 return RedirectToAction(nameof(Index));
             }

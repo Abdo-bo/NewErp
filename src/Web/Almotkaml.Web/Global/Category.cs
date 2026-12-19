@@ -116,9 +116,9 @@ namespace Almotkaml.Accounting.Mvc.Global
                         new Categry()
                         {
                             Title = "صلاحيات المستخدمين",
-                            ControllerName = nameof(UserGroupController),
+                            ControllerName = "UserGroup",
                             Icon = "users",
-                            IsVisible = permissions.UserGroup,
+                            IsVisible = false,
                         },
                         new Categry()
                         {
