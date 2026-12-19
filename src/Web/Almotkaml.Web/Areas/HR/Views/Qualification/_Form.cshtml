@@ -135,63 +135,61 @@
                     <div class="panel-heading">@ViewBag.Title</div>
                     <div class="panel-body">
                         <div class="form-group">
-                            <div class="table-responsive">
-                                <table data-order='[]' class="table table-striped table-bordered table-hover" id="dataTables-example">
-                                    <thead>
-                                        <tr>
-                                            <th>ر.ت</th>
-                                            <th>الاسم</th>
-                                            <th>المؤهل العلمي</th>
-                                            <th>التاريخ</th>
-                                            <th>بلد التخرج</th>
-                                            <th>المؤسسة المانحة</th>
-                                            <th>التخصص</th>
-                                            <th>التخصص الفرعي</th>
-                                            <th>التخصص الدقيق</th>
-                                            <th>التخصص المكتسب</th>
-                                            <th>@Html.Show(Model.CanEdit)</th>
-                                            @if (Model.CanDelete)
-                                            {
-                                                <th>حذف</th>
-                                            }
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @{
-                                            var count = 0;
-                                        }
-                                        @foreach (var item in Model.QualificationGrid)
+                            <div class="form-group">
+        <input type="text" id="treeSearch" autocomplete="off" class="form-control erp-tree-search" placeholder="بحث في الشجرة: اسم موظف، تخصص، بلد..." style="margin-bottom:14px" />
+        @{
+            var qualTree = Model.QualificationGrid.ToList();
+        }
+        @if (qualTree.Count == 0)
+        {
+            <div class="alert alert-info">لا توجد سجلات للبيانات العلمية</div>
+        }
+        else
+        {
+            <div class="erp-tree" id="qualTree">
+                @foreach (var specGroup in qualTree.GroupBy(x => string.IsNullOrWhiteSpace(x.SpecialtyName) ? "غير محدد" : x.SpecialtyName).OrderBy(g => g.Key))
+                {
+                    <div class="tree-node is-open" data-level="1">
+                        <div class="tree-row"><button type="button" class="tree-toggle" aria-label="طي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6" /></svg></button><i class="fa fa-graduation-cap tree-ico"></i><span class="tree-title">@specGroup.Key</span><span class="tree-count">@specGroup.Count()</span></div>
+                        <div class="tree-children">
+                            @foreach (var subGroup in specGroup.GroupBy(x => string.IsNullOrWhiteSpace(x.SubSpecialtyName) ? "غير محدد" : x.SubSpecialtyName).OrderBy(g => g.Key))
+                            {
+                                <div class="tree-node is-open" data-level="2">
+                                    <div class="tree-row"><button type="button" class="tree-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6" /></svg></button><i class="fa fa-cubes tree-ico"></i><span class="tree-title">@subGroup.Key</span><span class="tree-count">@subGroup.Count()</span></div>
+                                    <div class="tree-children">
+                                        @foreach (var exGroup in subGroup.GroupBy(x => string.IsNullOrWhiteSpace(x.ExactSpecialtyName) ? "غير محدد" : x.ExactSpecialtyName).OrderBy(g => g.Key))
                                         {
-                                            count++;
-                                            <tr class="odd gradeX">
-                                                <td>@count</td>
-                                                <td>@Html.DisplayFor(modelItem => item.EmployeeName)</td>
-                                                <td>@Html.DisplayFor(modelItem => item.QualificationTypeName)</td>
-                                                <td>@Html.DisplayFor(modelItem => item.Date)</td>
-                                                <td>@Html.DisplayFor(modelItem => item.GraduationCountry)</td>
-
-                                                <td>@Html.DisplayFor(modelItem => item.NameDonorFoundation)</td>
-                                                <td>@Html.DisplayFor(modelItem => item.SpecialtyName)</td>
-                                                <td>@Html.DisplayFor(modelItem => item.SubSpecialtyName)</td>
-                                                <td>@Html.DisplayFor(modelItem => item.ExactSpecialtyName)</td>
-                                                <td>@Html.DisplayFor(modelItem => item.AquiredSpecialty)</td>
-                                                <td>
-                                                    @*@Html.ActionLink(Html.Show(Model.CanEdit), "Edit", new { id = item.QualificationId }, new { @class = "btn btn-info" })*@
-                                                    <button name="editQualificationId" value="@item.QualificationId" class="btn btn-info">@Html.Show(Model.CanEdit)</button>
-                                                </td>
-                                                @if (Model.CanDelete)
-                                                {
-                                                    @*<td class="center">@Html.ActionLink("حذف", "Delete", new { id = item.QualificationId }, new { @class = "btn btn-danger" })</td>*@
-                                                    <td>
-                                                        @Html.Partial("_DeleteDialog", new DeleteDialog(nameof(item.QualificationId), item.QualificationId))
-                                                    </td>
-                                                }
-                                            </tr>
+                                            <div class="tree-node is-open" data-level="3">
+                                                <div class="tree-row"><button type="button" class="tree-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6" /></svg></button><i class="fa fa-crosshairs tree-ico"></i><span class="tree-title">@exGroup.Key</span><span class="tree-count">@exGroup.Count()</span></div>
+                                                <div class="tree-children">
+                                                    @foreach (var item in exGroup.OrderBy(x => x.EmployeeName))
+                                                    {
+                                                        <div class="tree-record">
+                                                            <div class="rec-main">
+                                                                <span class="rec-name">@item.EmployeeName</span>
+                                                                <span class="rec-meta">@Html.DisplayFor(modelItem => item.QualificationTypeName) · @Html.DisplayFor(modelItem => item.Date) · @Html.DisplayFor(modelItem => item.GraduationCountry) · @Html.DisplayFor(modelItem => item.NameDonorFoundation)</span>
+                                                            </div>
+                                                            <div class="rec-actions">
+                                                                <button name="editQualificationId" value="@item.QualificationId" class="btn btn-info btn-xs">@Html.Show(Model.CanEdit)</button>
+                                                                @if (Model.CanDelete)
+                                                                {
+                                                                    @Html.Partial("_DeleteDialog", new DeleteDialog(nameof(item.QualificationId), item.QualificationId))
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
                                         }
-                                    </tbody>
-
-                                </table>
-                            </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
                         </div>
                     </div>
                 </div>
@@ -254,5 +252,23 @@
 <script>
     $(function () {
         $(".js-select2").select2();
+    });
+    $(document).off("click.qrtree", ".tree-toggle").on("click.qrtree", ".tree-toggle", function (e) {
+        $(this).closest(".tree-node").toggleClass("is-open");
+        e.stopPropagation();
+    });
+    $(document).off("input.qrtree", "#treeSearch").on("input.qrtree", "#treeSearch", function () {
+        var q = $.trim($(this).val());
+        var $tree = $("#qualTree");
+        if (!$tree.length) return;
+        $tree.find(".tree-record").each(function () {
+            var match = !q || $(this).text().indexOf(q) !== -1;
+            $(this).toggleClass("hidden", !match);
+            if (match && q) { $(this).parents(".tree-node").addClass("is-open"); }
+        });
+        $tree.find(".tree-node[data-level='3']").each(function () {
+            var visible = $(this).find(".tree-record:not(.hidden)").length;
+            $(this).toggleClass("hidden", !!q && visible === 0);
+        });
     });
 </script>
