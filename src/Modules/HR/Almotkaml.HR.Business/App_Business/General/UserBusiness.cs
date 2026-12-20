@@ -28,7 +28,13 @@ namespace Almotkaml.HR.Business.App_Business.General
                 : UnitOfWork.Users.GetUsersWithGroups();
 
             var adminUser = UnitOfWork.Users.Find(ApplicationUser.Id);
-            var UserTechnicalSupport = UnitOfWork.Users.GetAll().Where(u => u.TechnicalSupport == true).FirstOrDefault();
+            if (adminUser == null)
+                return Null<UserIndexModel>(RequestState.NotFound);
+
+            var technicalSupportUser = UnitOfWork.Users.GetAll().FirstOrDefault(u => u.TechnicalSupport);
+            var userGroupList = adminUser.TechnicalSupport || technicalSupportUser == null
+                ? UnitOfWork.UserGroups.GetAll().ToList()
+                : UnitOfWork.UserGroups.GetAll().ToList(technicalSupportUser.UserGroupId);
 
             return new UserIndexModel()
             {
@@ -37,8 +43,7 @@ namespace Almotkaml.HR.Business.App_Business.General
                 CanEdit = ApplicationUser.Permissions.User_Edit,
                 CanDelete = ApplicationUser.Permissions.User_Delete,
                 UserGroupId = userGroupId,
-                UserGroupList = (adminUser.TechnicalSupport) ? UnitOfWork.UserGroups.GetAll().ToList()
-                               : UnitOfWork.UserGroups.GetAll().ToList(UserTechnicalSupport.UserGroupId),
+                UserGroupList = userGroupList,
 
             };
         }
@@ -50,11 +55,13 @@ namespace Almotkaml.HR.Business.App_Business.General
                 return Null<UserCreateModel>(RequestState.NoPermission);
 
             var adminUser = UnitOfWork.Users.Find(ApplicationUser.Id);
-            var UserTechnicalSupport = UnitOfWork.Users.GetAll().Where(u => u.TechnicalSupport == true).FirstOrDefault();
+            if (adminUser == null)
+                return Null<UserCreateModel>(RequestState.NotFound);
 
-
-            var usersGroupList = (adminUser.TechnicalSupport) ? UnitOfWork.UserGroups.GetAll().ToList()
-                               : UnitOfWork.UserGroups.GetAll().ToList(UserTechnicalSupport.UserGroupId);
+            var technicalSupportUser = UnitOfWork.Users.GetAll().FirstOrDefault(u => u.TechnicalSupport);
+            var usersGroupList = adminUser.TechnicalSupport || technicalSupportUser == null
+                ? UnitOfWork.UserGroups.GetAll().ToList()
+                : UnitOfWork.UserGroups.GetAll().ToList(technicalSupportUser.UserGroupId);
 
             return new UserCreateModel()
             {
@@ -124,11 +131,13 @@ namespace Almotkaml.HR.Business.App_Business.General
                 return Null<UserEditModel>(RequestState.NotFound);
 
             var adminUser = UnitOfWork.Users.Find(ApplicationUser.Id);
-            var UserTechnicalSupport = UnitOfWork.Users.GetAll().Where(u => u.TechnicalSupport == true).FirstOrDefault();
+            if (adminUser == null)
+                return Null<UserEditModel>(RequestState.NotFound);
 
-
-            var userGroupList = (adminUser.TechnicalSupport) ? UnitOfWork.UserGroups.GetAll().ToList()
-                               : UnitOfWork.UserGroups.GetAll().ToList(UserTechnicalSupport.UserGroupId);
+            var technicalSupportUser = UnitOfWork.Users.GetAll().FirstOrDefault(u => u.TechnicalSupport);
+            var userGroupList = adminUser.TechnicalSupport || technicalSupportUser == null
+                ? UnitOfWork.UserGroups.GetAll().ToList()
+                : UnitOfWork.UserGroups.GetAll().ToList(technicalSupportUser.UserGroupId);
 
             var employee = UnitOfWork.Employees.Find(user.EmployeeId ?? 0);
             return new UserEditModel()

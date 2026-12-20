@@ -169,3 +169,38 @@ html[data-theme="dark"] .theme-btn .ic-moon {
 .select2-container--open {
 	z-index: 3500;
 }
+
+
+/* ظل ناعم لعناصر القائمة بدل إطار التركيز الافتراضي */
+.d-sidebar .nav-link:focus,
+.d-sidebar .nav-submenu a:focus {
+	outline: none;
+	text-decoration: none;
+	color: var(--t-base);
+}
+
+.d-sidebar .nav-link:hover,
+.d-sidebar .nav-link:focus,
+.d-sidebar .nav-submenu a:hover,
+.d-sidebar .nav-submenu a:focus {
+	text-decoration: none;
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+.d-sidebar .nav-link.is-active:hover,
+.d-sidebar .nav-link.is-active:focus,
+.d-sidebar .nav-link.active:hover,
+.d-sidebar .nav-link.active:focus {
+	box-shadow: inset var(--active-edge, 3px) 0 0 var(--primary), 0 2px 8px rgba(15, 23, 42, 0.12);
+	background: var(--primary-soft);
+	color: var(--primary);
+}
+
+.d-sidebar .nav-submenu a.is-active:hover,
+.d-sidebar .nav-submenu a.is-active:focus,
+.d-sidebar .nav-submenu a.active:hover,
+.d-sidebar .nav-submenu a.active:focus {
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+	background: var(--primary-soft);
+	color: var(--primary);
+}

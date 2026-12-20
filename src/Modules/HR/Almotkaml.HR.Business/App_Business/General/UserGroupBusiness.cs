@@ -22,8 +22,14 @@ namespace Almotkaml.HR.Business.App_Business.General
                 return Null<UserGroupIndexModel>(RequestState.NoPermission);
 
             var adminUser = UnitOfWork.Users.Find(ApplicationUser.Id);
-            var UserTechnicalSupport = UnitOfWork.Users.GetAll().Where(u => u.TechnicalSupport == true).FirstOrDefault();
-            var grid = (adminUser.TechnicalSupport) ? UnitOfWork.UserGroups.GetAll().ToGrid() : UnitOfWork.UserGroups.GetAll().ToGrid(UserTechnicalSupport.UserGroupId);
+            if (adminUser == null)
+                return Null<UserGroupIndexModel>(RequestState.NotFound);
+
+            var technicalSupportUser = UnitOfWork.Users.GetAll().FirstOrDefault(u => u.TechnicalSupport);
+            var userGroups = UnitOfWork.UserGroups.GetAll();
+            var grid = adminUser.TechnicalSupport || technicalSupportUser == null
+                ? userGroups.ToGrid()
+                : userGroups.ToGrid(technicalSupportUser.UserGroupId);
 
             return new UserGroupIndexModel()
             {
